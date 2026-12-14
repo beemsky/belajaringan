@@ -24,7 +24,7 @@
   <section class="hero" aria-labelledby="judul">
     <div class="hero-text">
       <h1 id="judul">Ringkasan belajar jaringan komputer</h1>
-      <p>Catatan saya selama belajar CCNA 200-301. Tiap topik saya susun ulang jadi modul kecil dengan simulasi, jadi konsepnya bisa dicoba langsung di browser.</p>
+      <p>Catatan dan roadmap saya selama belajar CCNA 200-301. Beberapa topik sudah saya susun ulang jadi modul kecil dengan simulasi, jadi konsepnya bisa dicoba langsung di browser.</p>
     </div>
     <figure class="pinout-hero" aria-labelledby="cap-pin">
       <div class="wires" aria-hidden="true">
@@ -61,28 +61,55 @@
       <li class="mod bl soon">
         <span class="swatch" aria-hidden="true"><i></i><i></i></span>
         <div class="mod-body">
-          <h3>Modul berikutnya</h3>
-          <p>Perjalanan sebuah paket: ARP, DNS, dan routing dasar. Sedang disusun.</p>
+          <h3>Packet Quest</h3>
+          <p>Perjalanan sebuah paket: DNS, ARP, dan apa yang berubah di tiap router. Sedang disusun.</p>
         </div>
       </li>
     </ol>
   </section>
 
+  <section class="roadmap" aria-labelledby="h-road">
+    <h2 id="h-road">Roadmap belajar</h2>
+    <p class="rm-intro">Isinya 37 section materi dari course (section 1 dan 2 cuma pengantar), dikelompokkan per minggu mengikuti contoh jadwal 7 minggu dari course. Section yang sudah punya modul bisa langsung dibuka dari sini. Centang section yang sudah kamu pelajari, tandanya tersimpan di browser ini saja.</p>
+    <p class="rm-intro">Course ini mengikuti CCNA 200-301 v1.1. Hari terakhir ujian v1.1 adalah 2 Februari 2027, lalu mulai 3 Februari 2027 yang berlaku v2.0 dengan kode ujian yang sama.</p>
+    <p class="prog rm-total"><span id="rmText">0 dari 37 section ditandai</span><span class="bar" role="progressbar" aria-label="Section yang ditandai sudah dipelajari" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0" id="rmBar"><i id="rmFill"></i></span></p>
+<!-- ROADMAP -->
+    <div class="final">
+      <p class="wk">Minggu 7</p>
+      <h3>Review dan ujian</h3>
+      <p>Contoh jadwal di course menyisakan akhir minggu 6 dan seluruh minggu 7 untuk mengulang materi sebelum ujian. Flashcard Anki dan lab Packet Tracer dari course paling berguna di tahap ini.</p>
+    </div>
+  </section>
+
   <section class="howto" aria-labelledby="h-how">
     <h2 id="h-how">Cara pakai</h2>
-    <p>Buka modul dan mulai dari Level 0. Tiap level ditutup kuis pendek, dan progress-nya tersimpan di browser kamu sendiri, tidak dikirim ke mana pun. Tiap modul juga cuma satu file HTML, jadi bisa disimpan (Ctrl+S) dan dibuka lagi tanpa internet.</p>
+    <p>Buka modul dan mulai dari Level 0, atau lompat ke level yang disebut di roadmap. Tiap level ditutup kuis pendek. Progress modul dan centang roadmap tersimpan di browser kamu sendiri, tidak dikirim ke mana pun. Tiap modul juga cuma satu file HTML, jadi bisa disimpan (Ctrl+S) dan dibuka lagi tanpa internet.</p>
   </section>
 </main>
 
 <footer><div class="in">Disusun sambil belajar dari course <i>Cisco CCNA 200-301: The Complete Guide to Getting Certified</i> karya Neil Anderson (Udemy). Penjelasan, contoh, dan simulasinya dibuat sendiri. Bukan materi resmi Cisco atau Udemy. Cisco dan CCNA adalah merek dagang Cisco Systems, Inc.</div></footer>
 <script>
 (function(){
-  function prog(key,bar,txt){var c=0;
-    try{var raw=localStorage.getItem(key); var o=raw&&raw.length<10000?JSON.parse(raw):null;
-      if(o&&o.cleared&&typeof o.cleared==='object') for(var i=0;i<10;i++){ if(o.cleared['L'+i]===true) c++; }}catch(e){}
+  function read(key){try{var raw=localStorage.getItem(key); return raw&&raw.length<10000?JSON.parse(raw):null;}catch(e){return null;}}
+  function prog(key,bar,txt){var c=0, o=read(key);
+    if(o&&o.cleared&&typeof o.cleared==='object') for(var i=0;i<10;i++){ if(o.cleared['L'+i]===true) c++; }
     var b=document.getElementById(bar); b.style.width=(c*10)+'%'; b.parentNode.setAttribute('aria-valuenow',String(c));
     document.getElementById(txt).textContent=c+' dari 10 level selesai';}
   prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2');
+
+  /* Centang roadmap. Data dari localStorage tidak dipercaya: hanya nomor section yang ada di halaman ini yang dipakai. */
+  var KEY='ccnaRoadmap.v1', boxes=[].slice.call(document.querySelectorAll('.secs input[type=checkbox]')), done={};
+  var valid={}; boxes.forEach(function(b){valid[b.getAttribute('data-sec')]=true;});
+  var o=read(KEY); if(o&&o.done&&typeof o.done==='object') Object.keys(valid).forEach(function(k){ if(o.done[k]===true) done[k]=true; });
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({done:done}));}catch(e){}}
+  function render(){var total=0;
+    [].slice.call(document.querySelectorAll('.week')).forEach(function(w){var bs=[].slice.call(w.querySelectorAll('input[type=checkbox]')), c=0;
+      bs.forEach(function(b){var on=!!done[b.getAttribute('data-sec')]; b.checked=on; b.closest('.sec').classList.toggle('is-done',on); if(on) c++;});
+      total+=c; w.querySelector('.cnt').textContent=String(c); w.classList.toggle('complete',c===bs.length);});
+    var n=boxes.length; document.getElementById('rmText').textContent=total+' dari '+n+' section ditandai';
+    document.getElementById('rmFill').style.width=(n?total/n*100:0)+'%'; document.getElementById('rmBar').setAttribute('aria-valuenow',String(total));}
+  boxes.forEach(function(b){b.addEventListener('change',function(){var k=b.getAttribute('data-sec'); if(b.checked) done[k]=true; else delete done[k]; save(); render();});});
+  render();
 })();
 </script>
 </body>

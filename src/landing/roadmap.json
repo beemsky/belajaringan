@@ -1,0 +1,79 @@
+{
+  "_catatan": "Urutan dan pembagian minggu mengikuti contoh study plan 7 minggu dari course. Daftar topik diringkas dari judul study notes tiap section. lab = ada file lab Packet Tracer di section itu.",
+  "weeks": [
+    {
+      "label": "Minggu 1",
+      "title": "Fondasi: dari host ke host sampai perjalanan paket",
+      "secs": [
+        {"n": "03", "t": "Komunikasi antar-host", "en": "Host to Host Communications", "topics": "Model OSI dan TCP/IP, layer atas dan layer bawah."},
+        {"n": "04", "t": "Sistem operasi Cisco IOS", "en": "The IOS Operating System", "topics": "Masuk ke perangkat Cisco, navigasi CLI, manajemen konfigurasi.", "lab": true},
+        {"n": "05", "t": "Layer 4: transport", "en": "OSI Layer 4 - The Transport Layer", "topics": "Header transport, TCP dan UDP."},
+        {"n": "06", "t": "Layer 3: network", "en": "OSI Layer 3 - The Network Layer", "topics": "Header IP, unicast, broadcast, multicast, bilangan biner, IPv4, subnet mask, notasi slash.", "mod": {"name": "Subnet Quest", "href": "modules/subnet-quest/#L1", "part": "Level 1 dan 2", "c": "or"}},
+        {"n": "07", "t": "Kelas IP address", "en": "IP Address Classes", "topics": "Kelas A, B, C, D, dan E.", "mod": {"name": "Subnet Quest", "href": "modules/subnet-quest/#L8", "part": "Level 8", "c": "or"}},
+        {"n": "08", "t": "Subnetting", "en": "Subnetting", "topics": "CIDR, subnetting, VLSM, subnet di oktet 3 dan 4, IP private.", "mod": {"name": "Subnet Quest", "href": "modules/subnet-quest/", "part": "Level 0 sampai 9", "c": "or"}},
+        {"n": "09", "t": "Layer 2: data link", "en": "OSI Layer 2 - The Data-Link Layer", "topics": "Ethernet di jaringan lokal.", "mod": {"name": "Frame Quest", "href": "modules/frame-quest/", "part": "Level 0 sampai 2", "c": "gr"}},
+        {"n": "10", "t": "Layer 1: physical", "en": "OSI Layer 1 - The Physical Layer", "topics": "Media koneksi Ethernet.", "mod": {"name": "Frame Quest", "href": "modules/frame-quest/#L3", "part": "Level 3", "c": "gr"}},
+        {"n": "11", "t": "Fungsi perangkat Cisco", "en": "Cisco Device Functions", "topics": "Switch dan hub, cara kerja switch, router, perangkat Cisco lain.", "lab": true, "mod": {"name": "Frame Quest", "href": "modules/frame-quest/#L4", "part": "Level 4 sampai 8", "c": "gr"}},
+        {"n": "12", "t": "Perjalanan sebuah paket", "en": "The Life of a Packet", "topics": "DNS, DNS di router Cisco, ARP, ARP untuk trafik yang melewati router.", "lab": true, "soon": "Packet Quest"}
+      ]
+    },
+    {
+      "label": "Minggu 2",
+      "title": "Mengelola perangkat dan dasar routing",
+      "secs": [
+        {"n": "13", "t": "Metode troubleshooting Cisco", "en": "The Cisco Troubleshooting Methodology", "topics": "Langkah troubleshooting yang terstruktur.", "lab": true},
+        {"n": "14", "t": "Dasar router dan switch Cisco", "en": "Cisco Router and Switch Basics", "topics": "Konfigurasi dasar, speed dan duplex, CDP dan LLDP, troubleshooting Layer 1 dan 2.", "lab": true},
+        {"n": "15", "t": "Manajemen perangkat Cisco", "en": "Cisco Device Management", "topics": "Proses boot, factory reset dan password recovery, backup image dan konfigurasi, upgrade IOS.", "lab": true},
+        {"n": "16", "t": "Dasar routing", "en": "Routing Fundamentals", "topics": "Connected dan local route, static route, summarisation, longest prefix match, default route.", "lab": true},
+        {"n": "17", "t": "Routing protocol dinamis", "en": "Dynamic Routing Protocols", "topics": "Jenis routing protocol, metric, ECMP, administrative distance, loopback, adjacency dan passive interface.", "lab": true},
+        {"n": "18", "t": "Troubleshooting konektivitas", "en": "Connectivity Troubleshooting", "topics": "Mencari penyebab dua perangkat tidak bisa saling terhubung.", "lab": true},
+        {"n": "19", "t": "Dasar IGP", "en": "IGP Interior Gateway Protocol Fundamentals", "topics": "RIP dan EIGRP.", "lab": true}
+      ]
+    },
+    {
+      "label": "Minggu 3",
+      "title": "OSPF, VLAN, DHCP, dan HSRP",
+      "secs": [
+        {"n": "20", "t": "OSPF", "en": "OSPF - Open Shortest Path First", "topics": "Karakteristik dan konfigurasi OSPF, area, cost, adjacency, DR dan BDR.", "lab": true},
+        {"n": "21", "t": "VLAN", "en": "VLANs - Virtual Local Area Networks", "topics": "Desain kampus dan spine-leaf, access port, trunk, DTP, VTP."},
+        {"n": "22", "t": "Inter-VLAN routing", "en": "Inter-VLAN Routing", "topics": "Interface router terpisah, router on a stick, Layer 3 switch.", "lab": true},
+        {"n": "23", "t": "DHCP", "en": "DHCP - Dynamic Host Configuration Protocol", "topics": "DHCP server di Cisco, DHCP server eksternal, DHCP client.", "lab": true},
+        {"n": "24", "t": "HSRP", "en": "HSRP - Hot Standby Router Protocol", "topics": "Redundansi jaringan, FHRP, HSRP.", "lab": true}
+      ]
+    },
+    {
+      "label": "Minggu 4",
+      "title": "Switching lanjutan, ACL, NAT, dan IPv6",
+      "note": "Di contoh jadwal, STP mulai dicicil di akhir minggu 3.",
+      "secs": [
+        {"n": "25", "t": "STP", "en": "STP - Spanning Tree Protocol", "topics": "Cara kerja dan versi STP, pemilihan root bridge, PortFast, BPDU Guard, Root Guard, Loop Guard.", "lab": true},
+        {"n": "26", "t": "EtherChannel", "en": "EtherChannel", "topics": "Load balancing, protokol dan konfigurasi, StackWise, VSS, vPC, Layer 3 EtherChannel.", "lab": true},
+        {"n": "27", "t": "Keamanan switch", "en": "Switch Security", "topics": "DHCP snooping, Dynamic ARP Inspection, 802.1X, port security.", "lab": true},
+        {"n": "28", "t": "ACL", "en": "ACLs - Access Control Lists", "topics": "Standard, extended, dan named ACL, sintaks dan cara kerjanya.", "lab": true},
+        {"n": "29", "t": "NAT", "en": "NAT - Network Address Translation", "topics": "Static NAT, dynamic NAT, PAT, istilah inside dan outside local/global.", "lab": true},
+        {"n": "30", "t": "IPv6", "en": "IPv6 Addressing and Routing", "topics": "Format alamat, global unicast, EUI-64, link local dan unique local, SLAAC, static route IPv6.", "lab": true}
+      ]
+    },
+    {
+      "label": "Minggu 5",
+      "title": "WAN, keamanan, manajemen, QoS, dan cloud",
+      "secs": [
+        {"n": "31", "t": "WAN", "en": "WAN Wide Area Networks", "topics": "VPN, leased line, MPLS, PPPoE, topologi WAN."},
+        {"n": "32", "t": "Ancaman keamanan", "en": "Security Threat Landscape", "topics": "Serangan umum, firewall dan IDS, kriptografi, TLS, VPN site-to-site dan remote access."},
+        {"n": "33", "t": "Keamanan perangkat Cisco", "en": "Cisco Device Security", "topics": "Password dan enkripsinya, username dan privilege level, SSH, AAA, best practice keamanan.", "lab": true},
+        {"n": "34", "t": "Manajemen perangkat jaringan", "en": "Network Device Management", "topics": "Syslog, SNMP, SNMPv3.", "lab": true},
+        {"n": "35", "t": "QoS", "en": "QoS Quality of Service", "topics": "Klasifikasi dan marking, congestion management, policing dan shaping."},
+        {"n": "36", "t": "Cloud computing", "en": "Cloud Computing", "topics": "Virtualisasi server dan perangkat jaringan, model layanan dan model deployment cloud."}
+      ]
+    },
+    {
+      "label": "Minggu 6",
+      "title": "Wireless, otomasi, dan AI",
+      "secs": [
+        {"n": "37", "t": "Dasar wireless", "en": "Wireless Fundamentals", "topics": "Mode infrastruktur, WLC dan CAPWAP, kanal dan frekuensi, keamanan wireless.", "lab": true},
+        {"n": "38", "t": "Otomasi jaringan", "en": "Network Automation and Programmability", "topics": "Python dan Git, JSON, XML, YAML, REST API, NETCONF dan RESTCONF, Ansible, Terraform, SDN, Catalyst Center, SD-WAN, Meraki."},
+        {"n": "39", "t": "AI dan machine learning", "en": "AI Artificial Intelligence and Machine Learning", "topics": "Generative AI, RAG, produk AIOps Cisco."}
+      ]
+    }
+  ]
+}

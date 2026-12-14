@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EvnPXCnfsfQi38nFD2pZ/BxfkGdrAPWUWK2QEbvuDvg='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LVhJnrUEs81M1RY/TuCP6u0L2leKh3U2/5PdOYOsusw='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CCNA Quest: Ringkasan Belajar Jaringan Komputer</title>
@@ -376,7 +376,7 @@ footer .in{max-width:1180px;margin:0 auto}
 
 /* Halaman depan. Aksen header = oranye (pasangan pertama yang dibuat).
    Hero: teks di kiri, urutan 8 kabel T568B di kanan sebagai motif identitas seri.
-   Modul ditampilkan sebagai daftar bernomor, bukan kartu, karena urutannya mengikuti urutan belajar. */
+   Modul ditampilkan sebagai daftar bernomor karena urutannya mengikuti urutan belajar. */
 .topbar.home{position:static}
 .brand-name{font-weight:700;font-size:1.1rem;margin:0}
 .navlink{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
@@ -412,6 +412,41 @@ footer .in{max-width:1180px;margin:0 auto}
 .prog .bar i{display:block;height:100%;width:0}
 .mod.or .prog .bar i{background:var(--wire-or)}
 .mod.gr .prog .bar i{background:var(--wire-gr)}
+/* Roadmap: garis vertikal netral menyambung tahap per minggu (alur belajar, dibaca dari atas ke bawah).
+   Titik tiap minggu terisi penuh begitu semua section di minggu itu dicentang, jadi titik menandai status nyata.
+   Tautan modul memakai warna kabel modul tersebut, sama dengan daftar modul di atas. */
+.rm-intro{max-width:68ch;color:var(--muted);margin:0 0 10px}
+.rm-total{margin:16px 0 8px}
+.rm-total .bar{width:200px}
+.rm-total .bar i{background:var(--ink)}
+.weeks{list-style:none;margin:24px 0 0;padding:0}
+.week{position:relative;padding:0 0 28px 40px}
+.week::before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--rule)}
+.week .dot{position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;border:2px solid var(--edge);background:var(--surface);box-sizing:border-box}
+.week.complete .dot{background:var(--ink);border-color:var(--ink)}
+.week-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline}
+.wk{grid-column:1 / -1;margin:0;font-size:.85rem;font-weight:700;color:var(--muted)}
+.week-head h3,.final h3{margin:2px 0 0;font-size:1.2rem}
+.wk-count{margin:0;font-size:.88rem;color:var(--muted);white-space:nowrap}
+.wk-note{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+.secs{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
+.sec{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule)}
+.sec-n{font-family:var(--mono);font-weight:700;color:var(--muted);padding-top:2px}
+.sec h4{margin:0;font-size:1.02rem;line-height:1.35}
+.sec .en{font-weight:400;font-size:.85rem;color:var(--muted);margin-left:4px}
+.sec .topics{margin:4px 0 0;font-size:.93rem;max-width:62ch}
+.sec .meta{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:6px 0 0;font-size:.88rem}
+.sec .lab,.sec .soon{color:var(--muted)}
+.modlink{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-weight:700}
+.modlink i{display:block;width:10px;height:18px;border-radius:2px}
+.modlink.or i{background:var(--wire-or)} .modlink.gr i{background:var(--wire-gr)} .modlink.bl i{background:var(--wire-bl)}
+.done{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:-10px;font-size:.88rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+.done input{width:20px;height:20px;margin:0;accent-color:var(--ink);cursor:pointer;flex:none}
+.sec.is-done .done{color:var(--ink);font-weight:700}
+.sec.is-done .sec-n{color:var(--ok)}
+.final{padding-left:40px;position:relative}
+.final::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;border:2px dashed var(--edge);box-sizing:border-box}
+.final p:last-child{max-width:64ch}
 .howto p{max-width:68ch}
 footer{margin-top:56px}
 footer .in{max-width:960px}
@@ -420,6 +455,13 @@ footer .in{max-width:960px}
   .wires{height:130px}
   .mod{grid-template-columns:28px minmax(0,1fr);gap:14px}
   .mod .btn{grid-column:2;justify-self:start}
+  .week{padding-left:32px}
+  .final{padding-left:32px}
+  .week-head{grid-template-columns:minmax(0,1fr)}
+  .wk-count{margin-top:2px}
+  .sec{grid-template-columns:26px minmax(0,1fr);gap:4px 10px}
+  .done{grid-column:2;margin-top:0}
+  .rm-total .bar{width:120px}
 }
 </style>
 </head>
@@ -439,7 +481,7 @@ footer .in{max-width:960px}
   <section class="hero" aria-labelledby="judul">
     <div class="hero-text">
       <h1 id="judul">Ringkasan belajar jaringan komputer</h1>
-      <p>Catatan saya selama belajar CCNA 200-301. Tiap topik saya susun ulang jadi modul kecil dengan simulasi, jadi konsepnya bisa dicoba langsung di browser.</p>
+      <p>Catatan dan roadmap saya selama belajar CCNA 200-301. Beberapa topik sudah saya susun ulang jadi modul kecil dengan simulasi, jadi konsepnya bisa dicoba langsung di browser.</p>
     </div>
     <figure class="pinout-hero" aria-labelledby="cap-pin">
       <div class="wires" aria-hidden="true">
@@ -476,28 +518,112 @@ footer .in{max-width:960px}
       <li class="mod bl soon">
         <span class="swatch" aria-hidden="true"><i></i><i></i></span>
         <div class="mod-body">
-          <h3>Modul berikutnya</h3>
-          <p>Perjalanan sebuah paket: ARP, DNS, dan routing dasar. Sedang disusun.</p>
+          <h3>Packet Quest</h3>
+          <p>Perjalanan sebuah paket: DNS, ARP, dan apa yang berubah di tiap router. Sedang disusun.</p>
         </div>
       </li>
     </ol>
   </section>
 
+  <section class="roadmap" aria-labelledby="h-road">
+    <h2 id="h-road">Roadmap belajar</h2>
+    <p class="rm-intro">Isinya 37 section materi dari course (section 1 dan 2 cuma pengantar), dikelompokkan per minggu mengikuti contoh jadwal 7 minggu dari course. Section yang sudah punya modul bisa langsung dibuka dari sini. Centang section yang sudah kamu pelajari, tandanya tersimpan di browser ini saja.</p>
+    <p class="rm-intro">Course ini mengikuti CCNA 200-301 v1.1. Hari terakhir ujian v1.1 adalah 2 Februari 2027, lalu mulai 3 Februari 2027 yang berlaku v2.0 dengan kode ujian yang sama.</p>
+    <p class="prog rm-total"><span id="rmText">0 dari 37 section ditandai</span><span class="bar" role="progressbar" aria-label="Section yang ditandai sudah dipelajari" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0" id="rmBar"><i id="rmFill"></i></span></p>
+<ol class="weeks">
+<li class="week" data-week="1"><div class="week-head"><span class="dot" aria-hidden="true"></span><p class="wk">Minggu 1</p><h3>Fondasi: dari host ke host sampai perjalanan paket</h3><p class="wk-count"><span class="cnt">0</span> dari 10 section ditandai</p></div>
+<ol class="secs">
+<li class="sec"><span class="sec-n" aria-hidden="true">03</span><div class="sec-body"><h4><span class="sr">Section 03: </span>Komunikasi antar-host <span class="en" lang="en">Host to Host Communications</span></h4><p class="topics">Model OSI dan TCP/IP, layer atas dan layer bawah.</p></div><label class="done"><input type="checkbox" data-sec="03"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">04</span><div class="sec-body"><h4><span class="sr">Section 04: </span>Sistem operasi Cisco IOS <span class="en" lang="en">The IOS Operating System</span></h4><p class="topics">Masuk ke perangkat Cisco, navigasi CLI, manajemen konfigurasi.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="04"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">05</span><div class="sec-body"><h4><span class="sr">Section 05: </span>Layer 4: transport <span class="en" lang="en">OSI Layer 4 - The Transport Layer</span></h4><p class="topics">Header transport, TCP dan UDP.</p></div><label class="done"><input type="checkbox" data-sec="05"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">06</span><div class="sec-body"><h4><span class="sr">Section 06: </span>Layer 3: network <span class="en" lang="en">OSI Layer 3 - The Network Layer</span></h4><p class="topics">Header IP, unicast, broadcast, multicast, bilangan biner, IPv4, subnet mask, notasi slash.</p><p class="meta"><a class="modlink or" href="modules/subnet-quest/#L1"><i aria-hidden="true"></i>Subnet Quest, Level 1 dan 2</a></p></div><label class="done"><input type="checkbox" data-sec="06"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">07</span><div class="sec-body"><h4><span class="sr">Section 07: </span>Kelas IP address <span class="en" lang="en">IP Address Classes</span></h4><p class="topics">Kelas A, B, C, D, dan E.</p><p class="meta"><a class="modlink or" href="modules/subnet-quest/#L8"><i aria-hidden="true"></i>Subnet Quest, Level 8</a></p></div><label class="done"><input type="checkbox" data-sec="07"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">08</span><div class="sec-body"><h4><span class="sr">Section 08: </span>Subnetting</h4><p class="topics">CIDR, subnetting, VLSM, subnet di oktet 3 dan 4, IP private.</p><p class="meta"><a class="modlink or" href="modules/subnet-quest/"><i aria-hidden="true"></i>Subnet Quest, Level 0 sampai 9</a></p></div><label class="done"><input type="checkbox" data-sec="08"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">09</span><div class="sec-body"><h4><span class="sr">Section 09: </span>Layer 2: data link <span class="en" lang="en">OSI Layer 2 - The Data-Link Layer</span></h4><p class="topics">Ethernet di jaringan lokal.</p><p class="meta"><a class="modlink gr" href="modules/frame-quest/"><i aria-hidden="true"></i>Frame Quest, Level 0 sampai 2</a></p></div><label class="done"><input type="checkbox" data-sec="09"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">10</span><div class="sec-body"><h4><span class="sr">Section 10: </span>Layer 1: physical <span class="en" lang="en">OSI Layer 1 - The Physical Layer</span></h4><p class="topics">Media koneksi Ethernet.</p><p class="meta"><a class="modlink gr" href="modules/frame-quest/#L3"><i aria-hidden="true"></i>Frame Quest, Level 3</a></p></div><label class="done"><input type="checkbox" data-sec="10"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">11</span><div class="sec-body"><h4><span class="sr">Section 11: </span>Fungsi perangkat Cisco <span class="en" lang="en">Cisco Device Functions</span></h4><p class="topics">Switch dan hub, cara kerja switch, router, perangkat Cisco lain.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span><a class="modlink gr" href="modules/frame-quest/#L4"><i aria-hidden="true"></i>Frame Quest, Level 4 sampai 8</a></p></div><label class="done"><input type="checkbox" data-sec="11"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">12</span><div class="sec-body"><h4><span class="sr">Section 12: </span>Perjalanan sebuah paket <span class="en" lang="en">The Life of a Packet</span></h4><p class="topics">DNS, DNS di router Cisco, ARP, ARP untuk trafik yang melewati router.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span><span class="soon">Modul Packet Quest sedang disusun</span></p></div><label class="done"><input type="checkbox" data-sec="12"><span>Sudah dipelajari</span></label></li>
+</ol></li>
+<li class="week" data-week="2"><div class="week-head"><span class="dot" aria-hidden="true"></span><p class="wk">Minggu 2</p><h3>Mengelola perangkat dan dasar routing</h3><p class="wk-count"><span class="cnt">0</span> dari 7 section ditandai</p></div>
+<ol class="secs">
+<li class="sec"><span class="sec-n" aria-hidden="true">13</span><div class="sec-body"><h4><span class="sr">Section 13: </span>Metode troubleshooting Cisco <span class="en" lang="en">The Cisco Troubleshooting Methodology</span></h4><p class="topics">Langkah troubleshooting yang terstruktur.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="13"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">14</span><div class="sec-body"><h4><span class="sr">Section 14: </span>Dasar router dan switch Cisco <span class="en" lang="en">Cisco Router and Switch Basics</span></h4><p class="topics">Konfigurasi dasar, speed dan duplex, CDP dan LLDP, troubleshooting Layer 1 dan 2.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="14"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">15</span><div class="sec-body"><h4><span class="sr">Section 15: </span>Manajemen perangkat Cisco <span class="en" lang="en">Cisco Device Management</span></h4><p class="topics">Proses boot, factory reset dan password recovery, backup image dan konfigurasi, upgrade IOS.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="15"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">16</span><div class="sec-body"><h4><span class="sr">Section 16: </span>Dasar routing <span class="en" lang="en">Routing Fundamentals</span></h4><p class="topics">Connected dan local route, static route, summarisation, longest prefix match, default route.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="16"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">17</span><div class="sec-body"><h4><span class="sr">Section 17: </span>Routing protocol dinamis <span class="en" lang="en">Dynamic Routing Protocols</span></h4><p class="topics">Jenis routing protocol, metric, ECMP, administrative distance, loopback, adjacency dan passive interface.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="17"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">18</span><div class="sec-body"><h4><span class="sr">Section 18: </span>Troubleshooting konektivitas <span class="en" lang="en">Connectivity Troubleshooting</span></h4><p class="topics">Mencari penyebab dua perangkat tidak bisa saling terhubung.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="18"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">19</span><div class="sec-body"><h4><span class="sr">Section 19: </span>Dasar IGP <span class="en" lang="en">IGP Interior Gateway Protocol Fundamentals</span></h4><p class="topics">RIP dan EIGRP.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="19"><span>Sudah dipelajari</span></label></li>
+</ol></li>
+<li class="week" data-week="3"><div class="week-head"><span class="dot" aria-hidden="true"></span><p class="wk">Minggu 3</p><h3>OSPF, VLAN, DHCP, dan HSRP</h3><p class="wk-count"><span class="cnt">0</span> dari 5 section ditandai</p></div>
+<ol class="secs">
+<li class="sec"><span class="sec-n" aria-hidden="true">20</span><div class="sec-body"><h4><span class="sr">Section 20: </span>OSPF <span class="en" lang="en">OSPF - Open Shortest Path First</span></h4><p class="topics">Karakteristik dan konfigurasi OSPF, area, cost, adjacency, DR dan BDR.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="20"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">21</span><div class="sec-body"><h4><span class="sr">Section 21: </span>VLAN <span class="en" lang="en">VLANs - Virtual Local Area Networks</span></h4><p class="topics">Desain kampus dan spine-leaf, access port, trunk, DTP, VTP.</p></div><label class="done"><input type="checkbox" data-sec="21"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">22</span><div class="sec-body"><h4><span class="sr">Section 22: </span>Inter-VLAN routing <span class="en" lang="en">Inter-VLAN Routing</span></h4><p class="topics">Interface router terpisah, router on a stick, Layer 3 switch.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="22"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">23</span><div class="sec-body"><h4><span class="sr">Section 23: </span>DHCP <span class="en" lang="en">DHCP - Dynamic Host Configuration Protocol</span></h4><p class="topics">DHCP server di Cisco, DHCP server eksternal, DHCP client.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="23"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">24</span><div class="sec-body"><h4><span class="sr">Section 24: </span>HSRP <span class="en" lang="en">HSRP - Hot Standby Router Protocol</span></h4><p class="topics">Redundansi jaringan, FHRP, HSRP.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="24"><span>Sudah dipelajari</span></label></li>
+</ol></li>
+<li class="week" data-week="4"><div class="week-head"><span class="dot" aria-hidden="true"></span><p class="wk">Minggu 4</p><h3>Switching lanjutan, ACL, NAT, dan IPv6</h3><p class="wk-count"><span class="cnt">0</span> dari 6 section ditandai</p></div>
+<p class="wk-note">Di contoh jadwal, STP mulai dicicil di akhir minggu 3.</p>
+<ol class="secs">
+<li class="sec"><span class="sec-n" aria-hidden="true">25</span><div class="sec-body"><h4><span class="sr">Section 25: </span>STP <span class="en" lang="en">STP - Spanning Tree Protocol</span></h4><p class="topics">Cara kerja dan versi STP, pemilihan root bridge, PortFast, BPDU Guard, Root Guard, Loop Guard.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="25"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">26</span><div class="sec-body"><h4><span class="sr">Section 26: </span>EtherChannel</h4><p class="topics">Load balancing, protokol dan konfigurasi, StackWise, VSS, vPC, Layer 3 EtherChannel.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="26"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">27</span><div class="sec-body"><h4><span class="sr">Section 27: </span>Keamanan switch <span class="en" lang="en">Switch Security</span></h4><p class="topics">DHCP snooping, Dynamic ARP Inspection, 802.1X, port security.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="27"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">28</span><div class="sec-body"><h4><span class="sr">Section 28: </span>ACL <span class="en" lang="en">ACLs - Access Control Lists</span></h4><p class="topics">Standard, extended, dan named ACL, sintaks dan cara kerjanya.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="28"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">29</span><div class="sec-body"><h4><span class="sr">Section 29: </span>NAT <span class="en" lang="en">NAT - Network Address Translation</span></h4><p class="topics">Static NAT, dynamic NAT, PAT, istilah inside dan outside local/global.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="29"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">30</span><div class="sec-body"><h4><span class="sr">Section 30: </span>IPv6 <span class="en" lang="en">IPv6 Addressing and Routing</span></h4><p class="topics">Format alamat, global unicast, EUI-64, link local dan unique local, SLAAC, static route IPv6.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="30"><span>Sudah dipelajari</span></label></li>
+</ol></li>
+<li class="week" data-week="5"><div class="week-head"><span class="dot" aria-hidden="true"></span><p class="wk">Minggu 5</p><h3>WAN, keamanan, manajemen, QoS, dan cloud</h3><p class="wk-count"><span class="cnt">0</span> dari 6 section ditandai</p></div>
+<ol class="secs">
+<li class="sec"><span class="sec-n" aria-hidden="true">31</span><div class="sec-body"><h4><span class="sr">Section 31: </span>WAN <span class="en" lang="en">WAN Wide Area Networks</span></h4><p class="topics">VPN, leased line, MPLS, PPPoE, topologi WAN.</p></div><label class="done"><input type="checkbox" data-sec="31"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">32</span><div class="sec-body"><h4><span class="sr">Section 32: </span>Ancaman keamanan <span class="en" lang="en">Security Threat Landscape</span></h4><p class="topics">Serangan umum, firewall dan IDS, kriptografi, TLS, VPN site-to-site dan remote access.</p></div><label class="done"><input type="checkbox" data-sec="32"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">33</span><div class="sec-body"><h4><span class="sr">Section 33: </span>Keamanan perangkat Cisco <span class="en" lang="en">Cisco Device Security</span></h4><p class="topics">Password dan enkripsinya, username dan privilege level, SSH, AAA, best practice keamanan.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="33"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">34</span><div class="sec-body"><h4><span class="sr">Section 34: </span>Manajemen perangkat jaringan <span class="en" lang="en">Network Device Management</span></h4><p class="topics">Syslog, SNMP, SNMPv3.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="34"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">35</span><div class="sec-body"><h4><span class="sr">Section 35: </span>QoS <span class="en" lang="en">QoS Quality of Service</span></h4><p class="topics">Klasifikasi dan marking, congestion management, policing dan shaping.</p></div><label class="done"><input type="checkbox" data-sec="35"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">36</span><div class="sec-body"><h4><span class="sr">Section 36: </span>Cloud computing <span class="en" lang="en">Cloud Computing</span></h4><p class="topics">Virtualisasi server dan perangkat jaringan, model layanan dan model deployment cloud.</p></div><label class="done"><input type="checkbox" data-sec="36"><span>Sudah dipelajari</span></label></li>
+</ol></li>
+<li class="week" data-week="6"><div class="week-head"><span class="dot" aria-hidden="true"></span><p class="wk">Minggu 6</p><h3>Wireless, otomasi, dan AI</h3><p class="wk-count"><span class="cnt">0</span> dari 3 section ditandai</p></div>
+<ol class="secs">
+<li class="sec"><span class="sec-n" aria-hidden="true">37</span><div class="sec-body"><h4><span class="sr">Section 37: </span>Dasar wireless <span class="en" lang="en">Wireless Fundamentals</span></h4><p class="topics">Mode infrastruktur, WLC dan CAPWAP, kanal dan frekuensi, keamanan wireless.</p><p class="meta"><span class="lab">Ada lab Packet Tracer</span></p></div><label class="done"><input type="checkbox" data-sec="37"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">38</span><div class="sec-body"><h4><span class="sr">Section 38: </span>Otomasi jaringan <span class="en" lang="en">Network Automation and Programmability</span></h4><p class="topics">Python dan Git, JSON, XML, YAML, REST API, NETCONF dan RESTCONF, Ansible, Terraform, SDN, Catalyst Center, SD-WAN, Meraki.</p></div><label class="done"><input type="checkbox" data-sec="38"><span>Sudah dipelajari</span></label></li>
+<li class="sec"><span class="sec-n" aria-hidden="true">39</span><div class="sec-body"><h4><span class="sr">Section 39: </span>AI dan machine learning <span class="en" lang="en">AI Artificial Intelligence and Machine Learning</span></h4><p class="topics">Generative AI, RAG, produk AIOps Cisco.</p></div><label class="done"><input type="checkbox" data-sec="39"><span>Sudah dipelajari</span></label></li>
+</ol></li>
+</ol>
+    <div class="final">
+      <p class="wk">Minggu 7</p>
+      <h3>Review dan ujian</h3>
+      <p>Contoh jadwal di course menyisakan akhir minggu 6 dan seluruh minggu 7 untuk mengulang materi sebelum ujian. Flashcard Anki dan lab Packet Tracer dari course paling berguna di tahap ini.</p>
+    </div>
+  </section>
+
   <section class="howto" aria-labelledby="h-how">
     <h2 id="h-how">Cara pakai</h2>
-    <p>Buka modul dan mulai dari Level 0. Tiap level ditutup kuis pendek, dan progress-nya tersimpan di browser kamu sendiri, tidak dikirim ke mana pun. Tiap modul juga cuma satu file HTML, jadi bisa disimpan (Ctrl+S) dan dibuka lagi tanpa internet.</p>
+    <p>Buka modul dan mulai dari Level 0, atau lompat ke level yang disebut di roadmap. Tiap level ditutup kuis pendek. Progress modul dan centang roadmap tersimpan di browser kamu sendiri, tidak dikirim ke mana pun. Tiap modul juga cuma satu file HTML, jadi bisa disimpan (Ctrl+S) dan dibuka lagi tanpa internet.</p>
   </section>
 </main>
 
 <footer><div class="in">Disusun sambil belajar dari course <i>Cisco CCNA 200-301: The Complete Guide to Getting Certified</i> karya Neil Anderson (Udemy). Penjelasan, contoh, dan simulasinya dibuat sendiri. Bukan materi resmi Cisco atau Udemy. Cisco dan CCNA adalah merek dagang Cisco Systems, Inc.</div></footer>
 <script>
 (function(){
-  function prog(key,bar,txt){var c=0;
-    try{var raw=localStorage.getItem(key); var o=raw&&raw.length<10000?JSON.parse(raw):null;
-      if(o&&o.cleared&&typeof o.cleared==='object') for(var i=0;i<10;i++){ if(o.cleared['L'+i]===true) c++; }}catch(e){}
+  function read(key){try{var raw=localStorage.getItem(key); return raw&&raw.length<10000?JSON.parse(raw):null;}catch(e){return null;}}
+  function prog(key,bar,txt){var c=0, o=read(key);
+    if(o&&o.cleared&&typeof o.cleared==='object') for(var i=0;i<10;i++){ if(o.cleared['L'+i]===true) c++; }
     var b=document.getElementById(bar); b.style.width=(c*10)+'%'; b.parentNode.setAttribute('aria-valuenow',String(c));
     document.getElementById(txt).textContent=c+' dari 10 level selesai';}
   prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2');
+
+  /* Centang roadmap. Data dari localStorage tidak dipercaya: hanya nomor section yang ada di halaman ini yang dipakai. */
+  var KEY='ccnaRoadmap.v1', boxes=[].slice.call(document.querySelectorAll('.secs input[type=checkbox]')), done={};
+  var valid={}; boxes.forEach(function(b){valid[b.getAttribute('data-sec')]=true;});
+  var o=read(KEY); if(o&&o.done&&typeof o.done==='object') Object.keys(valid).forEach(function(k){ if(o.done[k]===true) done[k]=true; });
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({done:done}));}catch(e){}}
+  function render(){var total=0;
+    [].slice.call(document.querySelectorAll('.week')).forEach(function(w){var bs=[].slice.call(w.querySelectorAll('input[type=checkbox]')), c=0;
+      bs.forEach(function(b){var on=!!done[b.getAttribute('data-sec')]; b.checked=on; b.closest('.sec').classList.toggle('is-done',on); if(on) c++;});
+      total+=c; w.querySelector('.cnt').textContent=String(c); w.classList.toggle('complete',c===bs.length);});
+    var n=boxes.length; document.getElementById('rmText').textContent=total+' dari '+n+' section ditandai';
+    document.getElementById('rmFill').style.width=(n?total/n*100:0)+'%'; document.getElementById('rmBar').setAttribute('aria-valuenow',String(total));}
+  boxes.forEach(function(b){b.addEventListener('change',function(){var k=b.getAttribute('data-sec'); if(b.checked) done[k]=true; else delete done[k]; save(); render();});});
+  render();
 })();
 </script>
 </body>

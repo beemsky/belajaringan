@@ -6,6 +6,8 @@ Hasil:     index.html (halaman depan) dan modules/<nama-modul>/index.html
 """
 import base64
 import hashlib
+import html as htmlmod
+import json
 import re
 from pathlib import Path
 
@@ -34,6 +36,45 @@ def font_css() -> str:
                    f"src:url(data:font/woff2;base64,{b64}) format('woff2')}}")
     return "\n".join(out)
 
+def roadmap_html() -> str:
+    """Daftar section course (src/landing/roadmap.json) dirender jadi HTML statis,
+    supaya roadmap tetap terbaca walau JavaScript mati. Semua teks di-escape."""
+    e = lambda t: htmlmod.escape(str(t), quote=True)
+    data = json.loads((ROOT / "src/landing/roadmap.json").read_text(encoding="utf-8"))
+    out = ['<ol class="weeks">']
+    for wi, w in enumerate(data["weeks"], 1):
+        n = len(w["secs"])
+        out.append(f'<li class="week" data-week="{wi}"><div class="week-head">'
+                   f'<span class="dot" aria-hidden="true"></span>'
+                   f'<p class="wk">{e(w["label"])}</p><h3>{e(w["title"])}</h3>'
+                   f'<p class="wk-count"><span class="cnt">0</span> dari {n} section ditandai</p></div>')
+        if w.get("note"):
+            out.append(f'<p class="wk-note">{e(w["note"])}</p>')
+        out.append('<ol class="secs">')
+        for s in w["secs"]:
+            assert re.fullmatch(r"\d{2}", s["n"]), s
+            en = "" if s["en"] == s["t"] else f' <span class="en" lang="en">{e(s["en"])}</span>'
+            meta = []
+            if s.get("lab"):
+                meta.append('<span class="lab">Ada lab Packet Tracer</span>')
+            if s.get("mod"):
+                m = s["mod"]
+                assert m["c"] in ("or", "gr", "bl") and m["href"].startswith("modules/"), m
+                meta.append(f'<a class="modlink {m["c"]}" href="{e(m["href"])}"><i aria-hidden="true"></i>'
+                            f'{e(m["name"])}, {e(m["part"])}</a>')
+            if s.get("soon"):
+                meta.append(f'<span class="soon">Modul {e(s["soon"])} sedang disusun</span>')
+            meta_html = f'<p class="meta">{"".join(meta)}</p>' if meta else ""
+            out.append(f'<li class="sec"><span class="sec-n" aria-hidden="true">{s["n"]}</span>'
+                       f'<div class="sec-body"><h4><span class="sr">Section {s["n"]}: </span>{e(s["t"])}{en}</h4>'
+                       f'<p class="topics">{e(s["topics"])}</p>{meta_html}</div>'
+                       f'<label class="done"><input type="checkbox" data-sec="{s["n"]}">'
+                       f'<span>Sudah dipelajari</span></label></li>')
+        out.append('</ol></li>')
+    out.append('</ol>')
+    return "\n".join(out)
+
+
 SCRIPT_RE = re.compile(r"<script>(.*?)</script>", re.S)
 
 
@@ -59,6 +100,8 @@ def csp_for(html: str) -> str:
 
 def build(template: str, js: str | None, css_files: list[str], out: str) -> Path:
     html = (ROOT / template).read_text(encoding="utf-8")
+    if "<!-- ROADMAP -->" in html:
+        html = html.replace("<!-- ROADMAP -->", roadmap_html())
     if css_files:
         css = "\n".join(font_css() if f == FONTS else (ROOT / f).read_text(encoding="utf-8") for f in css_files)
         assert html.count('<style id="css"></style>') == 1, template

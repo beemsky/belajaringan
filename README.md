@@ -13,7 +13,9 @@ Bisa dibuka di https://beemsky.github.io/belajaringan/
 | 01 | [Subnet Quest: subnetting dan VLSM](modules/subnet-quest/) | Bilangan biner, subnet mask, cara cepat mencari network dan broadcast, membagi network, simulasi VLSM, latihan soal acak |
 | 02 | [Frame Quest: Layer 1, Layer 2, dan perangkat Cisco](modules/frame-quest/) | Frame Ethernet, MAC address, jenis kabel, hub dan switch, simulasi MAC address table, collision dan broadcast domain, routing table dasar |
 
-Tiap halaman dibagi jadi 10 level dengan kuis kecil di akhir level. Progress disimpan di browser masing-masing pengunjung.
+Tiap modul dibagi jadi 10 level dengan kuis kecil di akhir level. Progress disimpan di browser masing-masing pengunjung.
+
+Halaman depan juga berisi roadmap 37 section course, dikelompokkan per minggu mengikuti contoh jadwal 7 minggu dari course. Tiap section bisa dicentang setelah dipelajari, dan section yang sudah punya modul langsung menaut ke level yang membahasnya. Datanya ada di `src/landing/roadmap.json`.
 
 ![Mengatur subnet mask](docs/screenshots/subnet-quest-mask.png)
 ![Simulasi VLSM](docs/screenshots/subnet-quest-vlsm.png)
@@ -34,7 +36,7 @@ Soal keamanan (Content Security Policy, validasi input, dan pengujiannya) saya t
 index.html              halaman depan (hasil build)
 modules/                hasil build, satu file HTML per materi
 src/
-  landing/              template.html + landing.css
+  landing/              template.html + landing.css + roadmap.json
   shared/base.css       gaya dasar yang dipakai bersama
   shared/fonts/         Atkinson Hyperlegible (woff2) + OFL.txt
   subnet-quest/         template.html + app.js
@@ -52,7 +54,7 @@ python3 build.py
 
 ## Selanjutnya
 
-Materi berikutnya saya tambahkan sambil lanjut belajar, mulai dari perjalanan sebuah paket di jaringan (ARP, DNS, dan routing).
+Modul berikutnya adalah Packet Quest untuk section 12: DNS, ARP, dan perjalanan paket melewati router. Urutan modul selanjutnya mengikuti roadmap di halaman depan.
 
 ## Sumber dan catatan
 

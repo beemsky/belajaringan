@@ -1,6 +1,6 @@
 /* Halaman depan. Aksen header = oranye (pasangan pertama yang dibuat).
    Hero: teks di kiri, urutan 8 kabel T568B di kanan sebagai motif identitas seri.
-   Modul ditampilkan sebagai daftar bernomor, bukan kartu, karena urutannya mengikuti urutan belajar. */
+   Modul ditampilkan sebagai daftar bernomor karena urutannya mengikuti urutan belajar. */
 .topbar.home{position:static}
 .brand-name{font-weight:700;font-size:1.1rem;margin:0}
 .navlink{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
@@ -36,6 +36,41 @@
 .prog .bar i{display:block;height:100%;width:0}
 .mod.or .prog .bar i{background:var(--wire-or)}
 .mod.gr .prog .bar i{background:var(--wire-gr)}
+/* Roadmap: garis vertikal netral menyambung tahap per minggu (alur belajar, dibaca dari atas ke bawah).
+   Titik tiap minggu terisi penuh begitu semua section di minggu itu dicentang, jadi titik menandai status nyata.
+   Tautan modul memakai warna kabel modul tersebut, sama dengan daftar modul di atas. */
+.rm-intro{max-width:68ch;color:var(--muted);margin:0 0 10px}
+.rm-total{margin:16px 0 8px}
+.rm-total .bar{width:200px}
+.rm-total .bar i{background:var(--ink)}
+.weeks{list-style:none;margin:24px 0 0;padding:0}
+.week{position:relative;padding:0 0 28px 40px}
+.week::before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--rule)}
+.week .dot{position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;border:2px solid var(--edge);background:var(--surface);box-sizing:border-box}
+.week.complete .dot{background:var(--ink);border-color:var(--ink)}
+.week-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline}
+.wk{grid-column:1 / -1;margin:0;font-size:.85rem;font-weight:700;color:var(--muted)}
+.week-head h3,.final h3{margin:2px 0 0;font-size:1.2rem}
+.wk-count{margin:0;font-size:.88rem;color:var(--muted);white-space:nowrap}
+.wk-note{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+.secs{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
+.sec{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule)}
+.sec-n{font-family:var(--mono);font-weight:700;color:var(--muted);padding-top:2px}
+.sec h4{margin:0;font-size:1.02rem;line-height:1.35}
+.sec .en{font-weight:400;font-size:.85rem;color:var(--muted);margin-left:4px}
+.sec .topics{margin:4px 0 0;font-size:.93rem;max-width:62ch}
+.sec .meta{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:6px 0 0;font-size:.88rem}
+.sec .lab,.sec .soon{color:var(--muted)}
+.modlink{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-weight:700}
+.modlink i{display:block;width:10px;height:18px;border-radius:2px}
+.modlink.or i{background:var(--wire-or)} .modlink.gr i{background:var(--wire-gr)} .modlink.bl i{background:var(--wire-bl)}
+.done{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:-10px;font-size:.88rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+.done input{width:20px;height:20px;margin:0;accent-color:var(--ink);cursor:pointer;flex:none}
+.sec.is-done .done{color:var(--ink);font-weight:700}
+.sec.is-done .sec-n{color:var(--ok)}
+.final{padding-left:40px;position:relative}
+.final::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;border:2px dashed var(--edge);box-sizing:border-box}
+.final p:last-child{max-width:64ch}
 .howto p{max-width:68ch}
 footer{margin-top:56px}
 footer .in{max-width:960px}
@@ -44,4 +79,11 @@ footer .in{max-width:960px}
   .wires{height:130px}
   .mod{grid-template-columns:28px minmax(0,1fr);gap:14px}
   .mod .btn{grid-column:2;justify-self:start}
+  .week{padding-left:32px}
+  .final{padding-left:32px}
+  .week-head{grid-template-columns:minmax(0,1fr)}
+  .wk-count{margin-top:2px}
+  .sec{grid-template-columns:26px minmax(0,1fr);gap:4px 10px}
+  .done{grid-column:2;margin-top:0}
+  .rm-total .bar{width:120px}
 }
