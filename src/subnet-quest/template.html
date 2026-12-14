@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnet Quest: Subnetting &amp; VLSM (CCNA)</title>
+<meta name="description" content="Modul interaktif Subnetting dan VLSM untuk persiapan CCNA, dengan visual bit, kalkulator langkah demi langkah, simulasi VLSM, dan arena latihan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%271%27 y=%2711%27 width=%276%27 height=%2710%27 rx=%272%27 fill=%27%230B7A75%27/%3E%3Crect x=%279%27 y=%2711%27 width=%276%27 height=%2710%27 rx=%272%27 fill=%27%230B7A75%27/%3E%3Crect x=%2717%27 y=%2711%27 width=%276%27 height=%2710%27 rx=%272%27 fill=%27%230B7A75%27/%3E%3Crect x=%2725%27 y=%2711%27 width=%276%27 height=%2710%27 rx=%272%27 fill=%27%23E8892E%27/%3E%3C/svg%3E">
+<style>
+/* Design read: modul belajar mandiri untuk peserta CCNA (pembelajar visual), gaya game edukasi.
+   Dial ENERGY 3 / RHYTHM 3 / MOTION 2.
+   Warna: teal = bit network, oranye = bit host, merah = garis pemisah (aksen tunggal). Krem + navy sebagai netral.
+   Bayangan keras 4px = motif "tombol arcade" yang bisa ditekan; dipakai hanya di elemen yang interaktif atau kartu utama.
+   Font monospace hanya untuk IP dan biner karena kolomnya harus rata. */
+:root{
+  --bg:#FFF6E6; --surface:#FFFFFF; --surface-2:#FCEBD0; --ink:#1C1E3A; --muted:#4B4E6D;
+  --net:#0B7A75; --on-net:#FFFFFF; --net-soft:#D2F0EC; --net-text:#0A6B66;
+  --host:#E8892E; --on-host:#1C1E3A; --host-soft:#FDE3C8; --host-text:#9A4A08;
+  --line:#D7263D; --on-line:#FFFFFF; --ok:#1E7B3A; --ok-soft:#DDF3E3; --bad:#B4232A; --bad-soft:#FBE0DF;
+  --edge:#1C1E3A; --shadow-c:#1C1E3A; --focus:#D7263D;
+  --r-card:14px; --r-btn:10px; --r-tile:6px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Segoe UI Black", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151731; --surface:#1F2245; --surface-2:#2A2E5C; --ink:#F3ECDC; --muted:#C9C5DD;
+    --net:#3CC8C0; --on-net:#10122A; --net-soft:#17464A; --net-text:#5ED9D1;
+    --host:#F59A45; --on-host:#10122A; --host-soft:#4A3017; --host-text:#FFB572;
+    --line:#FF5D73; --on-line:#10122A; --ok:#5BD483; --ok-soft:#173C25; --bad:#FF8087; --bad-soft:#45191F;
+    --edge:#8E91C9; --shadow-c:#07081A; --focus:#FF5D73; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151731; --surface:#1F2245; --surface-2:#2A2E5C; --ink:#F3ECDC; --muted:#C9C5DD;
+  --net:#3CC8C0; --on-net:#10122A; --net-soft:#17464A; --net-text:#5ED9D1;
+  --host:#F59A45; --on-host:#10122A; --host-soft:#4A3017; --host-text:#FFB572;
+  --line:#FF5D73; --on-line:#10122A; --ok:#5BD483; --ok-soft:#173C25; --bad:#FF8087; --bad-soft:#45191F;
+  --edge:#8E91C9; --shadow-c:#07081A; --focus:#FF5D73; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font)}
+a{color:var(--net-text);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;margin:0 0 .5em}
+h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.2rem)}
+h3{font-size:1.15rem;margin-top:1.4em}
+p{margin:0 0 1em}
+code,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);color:var(--ink);padding:10px 14px;border:2px solid var(--edge);border-radius:var(--r-btn);z-index:50}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--edge)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand-mark{display:grid;grid-template-columns:repeat(4,9px);gap:2px}
+.brand-mark span{width:9px;height:9px;border-radius:2px;background:var(--net)}
+.brand-mark span.h{background:var(--host)}
+.brand h1{font-size:1.15rem;margin:0;white-space:nowrap}
+.brand small{display:block;font-size:.78rem;color:var(--muted);font-family:var(--font);font-weight:600}
+.xp{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9rem}
+.xp-bar{width:120px;height:12px;border:2px solid var(--edge);border-radius:99px;overflow:hidden;background:var(--surface)}
+.xp-fill{height:100%;background:var(--net);width:0;transition:width .5s ease}
+.tb-btns{display:flex;gap:8px}
+
+/* ---------- buttons ---------- */
+button,.btn{font:inherit;cursor:pointer}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--edge);border-radius:var(--r-btn);background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--shadow-c);transition:transform .08s ease, box-shadow .08s ease, background .15s}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow-c)}
+.btn.primary{background:var(--net);color:var(--on-net)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{min-height:44px;padding:6px 12px;font-size:.9rem}
+.btn[disabled]{cursor:not-allowed;opacity:.55;box-shadow:none;transform:none}
+.icon-btn{min-width:44px;padding:0 10px}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.map{position:sticky;top:84px}
+.map h2{font-size:.95rem;margin:0 0 10px;color:var(--muted)}
+.map ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.map a{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:2px solid var(--edge);border-radius:var(--r-btn);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;line-height:1.25;transition:background .15s, transform .1s}
+.map a:hover{background:var(--surface-2)}
+.map a[aria-current="page"]{background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 var(--line)}
+.map .num{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:var(--surface-2);color:var(--ink);font-family:var(--mono);font-weight:800}
+.map a[aria-current="page"] .num{background:var(--line);color:var(--on-line)}
+.map .done .num{background:var(--net);color:var(--on-net)}
+.map .chk{margin-left:auto;font-size:.8rem;font-weight:800;color:var(--net-text)}
+.map a[aria-current="page"] .chk{color:var(--bg)}
+
+/* ---------- level ---------- */
+.level{animation:enter .35s ease both}
+.level[hidden]{display:none}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lv-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.lv-badge{flex:none;width:64px;height:64px;border:3px solid var(--edge);border-radius:16px;display:grid;place-items:center;background:var(--line);color:var(--on-line);font-family:var(--mono);font-weight:800;font-size:1.6rem;box-shadow:4px 4px 0 var(--shadow-c);transform:rotate(-4deg)}
+.lv-kicker{font-weight:700;color:var(--muted);font-size:.9rem;margin:0 0 4px}
+.lv-head h2{margin:0}
+.lead{font-size:1.08rem;max-width:70ch}
+.prose{max-width:72ch}
+.card{background:var(--surface);border:2px solid var(--edge);border-radius:var(--r-card);padding:18px;margin:18px 0;box-shadow:4px 4px 0 var(--shadow-c)}
+.card.flat{box-shadow:none}
+.card.net{background:var(--net-soft)}
+.card.host{background:var(--host-soft)}
+.card h3:first-child{margin-top:0}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);margin-bottom:8px}
+.trap{border-color:var(--line);border-width:3px}
+.trap .tag{background:var(--line);color:var(--on-line)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lv-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+
+/* ---------- analogy (level 0) ---------- */
+.addr{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;font-family:var(--mono);font-size:clamp(1.3rem,1rem + 2vw,2.2rem);font-weight:800;margin:8px 0 6px}
+.addr .n{background:var(--net);color:var(--on-net);padding:6px 14px;border:3px solid var(--edge);border-right:0;border-radius:12px 0 0 12px}
+.addr .h{background:var(--host);color:var(--on-host);padding:6px 14px;border:3px solid var(--edge);border-left:4px solid var(--line);border-radius:0 12px 12px 0}
+.addr-cap{display:flex;gap:10px;flex-wrap:wrap;font-weight:700;font-size:.92rem}
+.addr-cap span{padding:2px 8px;border-radius:6px}
+.cap-n{background:var(--net-soft);color:var(--net-text)}
+.cap-h{background:var(--host-soft);color:var(--host-text)}
+.street{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:14px}
+.street .road{border:2px dashed var(--edge);border-radius:12px;padding:10px;background:var(--surface)}
+.street .road b{display:block;font-size:.85rem;color:var(--muted)}
+.houses{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.house{font-family:var(--mono);font-size:.8rem;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--host-soft);color:var(--host-text);border:1px solid var(--edge)}
+.router{width:64px;height:64px;border-radius:50%;border:3px solid var(--edge);background:var(--line);color:var(--on-line);display:grid;place-items:center;font-weight:800;font-size:.75rem;text-align:center;line-height:1.1}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--muted)}
+.pair:first-of-type{border-top:0}
+.pair .q{font-family:var(--mono);font-size:.95rem}
+.pair .opts{display:flex;gap:8px;flex-wrap:wrap}
+.pair .res{grid-column:1 / -1;font-size:.92rem}
+
+/* ---------- 8 lamps (level 1) ---------- */
+.lamps{display:grid;grid-template-columns:repeat(8,minmax(44px,1fr));gap:8px;max-width:620px}
+.lamp{min-height:72px;border:3px solid var(--edge);border-radius:12px;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--mono);transition:background .15s, transform .1s;box-shadow:3px 3px 0 var(--shadow-c)}
+.lamp .v{font-size:.8rem;font-weight:700;color:var(--muted)}
+.lamp .b{font-size:1.5rem;font-weight:800}
+.lamp[aria-pressed="true"]{background:var(--net);color:var(--on-net)}
+.lamp[aria-pressed="true"] .v{color:var(--on-net)}
+.lamp:active{transform:translate(3px,3px);box-shadow:none}
+.lamp-out{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.big-num{font-family:var(--mono);font-size:2.6rem;font-weight:800;line-height:1;min-width:3ch}
+.sum{color:var(--muted);font-size:.95rem}
+#lampSum,#lampBin{font-family:var(--mono)}
+.target{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px;border:2px dashed var(--edge);border-radius:12px}
+.target .t{font-family:var(--mono);font-size:1.6rem;font-weight:800;color:var(--line)}
+.ladder{display:grid;gap:6px;margin-top:8px}
+.ladder button{display:grid;grid-template-columns:auto minmax(0,1fr) 3.5ch;gap:12px;align-items:center;min-height:44px;padding:4px 10px;border:2px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--ink);text-align:left}
+.ladder button:hover{background:var(--surface-2)}
+.ladder .bits8{display:grid;grid-template-columns:repeat(8,14px);gap:2px}
+.ladder .bits8 i{width:14px;height:14px;border-radius:3px;background:var(--host-soft);border:1px solid var(--edge)}
+.ladder .bits8 i.on{background:var(--net)}
+.ladder .val{font-family:var(--mono);font-weight:800;text-align:right}
+.ladder .pfx{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+
+/* ---------- 32-bit strip (signature motif) ---------- */
+.strip-wrap{overflow:hidden}
+.strip{display:flex;flex-wrap:wrap;gap:10px 12px;font-family:var(--mono)}
+.oct{display:flex;flex-direction:column;align-items:center;gap:4px}
+.oct-bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.bit{width:22px;height:30px;display:grid;place-items:center;border-radius:var(--r-tile);font-size:.85rem;font-weight:800;border:1.5px solid var(--edge);position:relative;transition:background .25s, color .25s}
+.bit.n{background:var(--net);color:var(--on-net)}
+.bit.h{background:var(--host);color:var(--on-host)}
+.bit.dim{opacity:.45}
+.bit.hl{outline:3px solid var(--line);outline-offset:1px;z-index:1}
+.bit.br{background:var(--line);color:var(--on-line)}
+.bit.edge{z-index:2}
+.bit.edge::after{content:"";position:absolute;right:-5px;top:-6px;bottom:-6px;width:4px;border-radius:3px;background:var(--line)}
+.oct-dec{font-weight:800;font-size:1rem}
+.row-lab{font-weight:800;font-size:.85rem;margin:12px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row-lab .dec{font-family:var(--mono);font-size:1.05rem;padding:1px 8px;border-radius:6px;background:var(--surface-2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;font-weight:700;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;border:1px solid var(--edge);display:inline-block}
+.legend .ln{width:4px;height:18px;background:var(--line);border:0;border-radius:2px}
+
+/* ---------- controls ---------- */
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.ctrl label{font-weight:700}
+input[type=text],input[type=number],select{font:inherit;font-family:var(--mono);min-height:44px;padding:6px 10px;border:2px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+input[type=number]{width:7ch}
+input.ip{width:min(100%,24ch)}
+input[aria-invalid="true"]{border-color:var(--bad);background:var(--bad-soft)}
+input[type=range]{width:min(100%,520px);accent-color:var(--line);min-height:44px;cursor:pointer}
+.pfx-big{font-family:var(--mono);font-size:2.2rem;font-weight:800;color:var(--line);min-width:4ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:10px;margin-top:14px}
+.stat{border:2px solid var(--edge);border-radius:12px;padding:10px 12px;background:var(--surface);min-width:0}
+.stat b{display:block;font-size:.8rem;color:var(--muted);font-weight:700}
+.stat span{font-family:var(--mono);font-size:1.05rem;font-weight:800;overflow-wrap:break-word}
+.stat.net{background:var(--net-soft)}
+.stat.host{background:var(--host-soft)}
+.stat.key{border-color:var(--line);border-width:3px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.err{color:var(--bad);font-weight:700;background:var(--bad-soft);border:2px solid var(--bad);border-radius:10px;padding:8px 12px;margin:10px 0}
+.empty{color:var(--muted);border:2px dashed var(--muted);border-radius:12px;padding:16px;text-align:center}
+
+/* ---------- step reveal ---------- */
+.steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:s}
+.steps > li{counter-increment:s;position:relative;padding:12px 12px 12px 54px;border:2px solid var(--edge);border-radius:12px;background:var(--surface);margin-bottom:10px}
+.steps > li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--mono);font-weight:800}
+.steps > li.now{border-color:var(--line);border-width:3px;animation:pop .3s ease}
+.steps > li[hidden]{display:none}
+@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+
+/* ---------- number line (magic number) ---------- */
+.nl{margin-top:14px}
+.nl-track{display:flex;border:2px solid var(--edge);border-radius:10px;overflow:hidden;height:58px;background:var(--surface)}
+.seg{flex:1 1 0;min-width:0;border-right:1px solid var(--edge);position:relative;display:flex;align-items:flex-end;justify-content:flex-start;padding:0 3px 3px;font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--muted)}
+.seg:last-child{border-right:0}
+.seg.alt{background:var(--surface-2)}
+.seg.gap{flex:0 0 32px;background:repeating-linear-gradient(90deg,transparent 0 4px,var(--muted) 4px 6px);opacity:.35}
+.seg.cur{background:var(--net);color:var(--on-net)}
+.pin{position:absolute;top:2px;transform:translateX(-50%);font-size:.72rem;font-weight:800;background:var(--line);color:var(--on-line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:var(--line);transform:translateX(-50%)}
+.nl-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:4px}
+.mult{font-family:var(--mono);display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mult span{padding:2px 8px;border-radius:6px;border:1.5px solid var(--edge);background:var(--surface)}
+.mult span.cur{background:var(--net);color:var(--on-net)}
+.mult span.next{background:var(--host);color:var(--on-host)}
+
+/* ---------- split bar & vlsm bar ---------- */
+.bar{position:relative;height:74px;border:2px solid var(--edge);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--surface) 0 8px,var(--surface-2) 8px 16px);margin-top:12px}
+.blk{position:absolute;top:0;bottom:0;border-right:2px solid var(--edge);display:flex;flex-direction:column;justify-content:center;padding:0 6px;overflow:hidden;font-size:.75rem;font-weight:800;line-height:1.2;transition:left .4s ease,width .4s ease, opacity .3s}
+.blk small{font-family:var(--mono);font-weight:700}
+.blk.c0{background:var(--net);color:var(--on-net)}
+.blk.c1{background:var(--host);color:var(--on-host)}
+.blk.c2{background:var(--net-soft);color:var(--ink)}
+.blk.c3{background:var(--host-soft);color:var(--ink)}
+.blk.new{animation:drop .45s ease}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
+.bar-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:4px;gap:8px}
+.split{display:flex;height:46px;border:2px solid var(--edge);border-radius:10px;overflow:hidden;margin-top:12px}
+.split i{flex:1 1 0;min-width:0;border-right:1px solid var(--edge);background:var(--net)}
+.split i:nth-child(even){background:var(--host)}
+.split i:last-child{border-right:0}
+.split.many i{border-right-width:0}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin-top:12px;border:2px solid var(--edge);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--surface)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--surface-2);white-space:nowrap}
+th{background:var(--surface-2);font-weight:800;font-size:.82rem}
+td.mono{font-family:var(--mono)}
+tr.hl td{background:var(--net-soft)}
+tr:last-child td{border-bottom:0}
+
+/* ---------- vlsm editor ---------- */
+.seglist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.seglist li{display:grid;grid-template-columns:minmax(0,1fr) 9ch auto;gap:8px;align-items:center}
+.seglist input[type=text]{width:100%;font-family:var(--font)}
+.seglist input[type=number]{width:100%}
+.vstep{margin-top:12px;padding:12px 14px;border-left:5px solid var(--line);background:var(--surface-2);border-radius:0 12px 12px 0;min-height:3em}
+
+/* ---------- quiz ---------- */
+.quiz{border:3px solid var(--edge);border-radius:var(--r-card);padding:18px;margin-top:26px;background:var(--surface);box-shadow:5px 5px 0 var(--line)}
+.quiz h3{margin-top:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.quiz fieldset{border:0;padding:0;margin:0 0 16px}
+.quiz legend{font-weight:700;margin-bottom:8px;padding:0}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:2px solid var(--edge);border-radius:10px;margin-bottom:6px;cursor:pointer;background:var(--surface)}
+.opt:hover{background:var(--surface-2)}
+.opt input{width:20px;height:20px;accent-color:var(--net);cursor:pointer;flex:none}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fb{font-weight:700;margin:4px 0 0}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--bad)}
+.cleared{display:inline-block;background:var(--net);color:var(--on-net);font-size:.8rem;font-weight:800;padding:2px 8px;border-radius:6px}
+
+/* ---------- arena ---------- */
+.arena-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.score span{font-family:var(--mono);font-weight:800;border:2px solid var(--edge);border-radius:10px;padding:6px 10px;background:var(--surface)}
+.qbox{margin-top:16px}
+.qtext{font-size:1.15rem;font-weight:700}
+.qtext .mono{background:var(--surface-2);padding:1px 6px;border-radius:6px}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.answers label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.9rem}
+.answers input{width:100%}
+.answers input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.answers input.no{border-color:var(--bad);background:var(--bad-soft)}
+.explain{margin-top:14px;padding:14px;border-radius:12px;border:2px solid var(--edge);background:var(--surface-2)}
+.explain ol{margin:6px 0 0;padding-left:1.3em}
+
+/* ---------- cheat sheet dialog ---------- */
+dialog{border:3px solid var(--edge);border-radius:16px;padding:0;max-width:min(760px,calc(100vw - 24px));width:100%;background:var(--surface);color:var(--ink);box-shadow:6px 6px 0 var(--shadow-c)}
+dialog::backdrop{background:rgba(10,11,30,.55)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:2px solid var(--edge);position:sticky;top:0;background:var(--surface)}
+.dlg-head h2{font-size:1.2rem;margin:0}
+.dlg-body{padding:12px 16px 18px;max-height:70vh;overflow:auto}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(24px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);font-weight:800;padding:10px 18px;border-radius:12px;border:2px solid var(--line);z-index:60;transition:transform .3s ease, opacity .3s ease, visibility .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+.sl-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;gap:10px;align-items:center;margin:10px 0}
+.sl-row input[type=range]{width:100%}
+.sl-row.two{grid-template-columns:minmax(0,1fr) auto}
+.level{scroll-margin-top:90px}
+.level h2:focus{outline:none;box-shadow:inset 0 -4px 0 var(--line)}
+.sw-free{width:30px !important;background:repeating-linear-gradient(135deg,var(--surface) 0 4px,var(--surface-2) 4px 8px)}
+.theme-ico{width:20px;height:20px;display:block}
+
+footer{border-top:2px solid var(--edge);padding:18px 16px 28px;color:var(--muted);font-size:.9rem}
+footer .in{max-width:1180px;margin:0 auto}
+
+/* ---------- responsive ---------- */
+@media (max-width: 920px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:12px}
+  .map{position:static}
+  .map h2{display:none}
+  .map ol{flex-direction:row;overflow-x:auto;padding:4px 4px 10px;scroll-snap-type:x proximity}
+  .map li{flex:none;scroll-snap-align:start}
+  .map a{white-space:nowrap}
+  .map .chk{display:none}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 640px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .topbar{position:static}
+  .xp-bar{width:70px}
+  .brand small{display:none}
+  .sl-row{grid-template-columns:44px minmax(0,1fr) 44px}
+  .sl-row .pfx-big{grid-column:1 / -1;grid-row:1}
+  .sl-row.two{grid-template-columns:minmax(0,1fr)}
+  .card{padding:14px}
+  .strip{gap:10px 10px}
+  .oct{flex:0 0 calc(50% - 5px)}
+  .oct-bits{width:100%;gap:2px}
+  .bit{width:auto;height:26px;font-size:.72rem}
+  .bit.edge::after{right:-4px;width:3px}
+  .steps > li{padding:48px 10px 10px}
+  .steps > li::before{left:10px;top:10px}
+  .lv-badge{width:52px;height:52px;font-size:1.3rem}
+  .street{grid-template-columns:minmax(0,1fr)}
+  .street .router{justify-self:center}
+  .seglist li{grid-template-columns:minmax(0,1fr) 8ch auto}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .tb-btns .btn .lbl{display:none}
+}
+@media (max-width: 420px){
+  .lamps{grid-template-columns:repeat(4,minmax(44px,1fr))}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke materi</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span class="h"></span></div>
+      <h1>Subnet Quest<small>CCNA 200-301 · Subnetting &amp; VLSM</small></h1>
+    </div>
+    <div class="xp" aria-live="polite">
+      <span id="xpText">XP 0</span>
+      <div class="xp-bar" role="progressbar" aria-label="Level selesai" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="xpBar"><div class="xp-fill" id="xpFill"></div></div>
+      <span id="lvText">0/10</span>
+    </div>
+    <div class="tb-btns">
+      <button class="btn small" id="openCheat" type="button" aria-haspopup="dialog"><span aria-hidden="true">#</span><span class="lbl">Contekan</span><span class="sr">Buka tabel contekan</span></button>
+      <button class="btn small icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap"><svg class="theme-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="map" aria-label="Peta level">
+    <h2>Peta Level</h2>
+    <ol id="mapList"></ol>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+<!-- ================= LEVEL 0 ================= -->
+<section class="level" id="L0" aria-labelledby="h-L0">
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">0</div><div><p class="lv-kicker">Level 0 · Pemanasan</p><h2 id="h-L0">Kenapa harus subnetting?</h2></div></div>
+  <p class="lead">Alamat IP itu mirip alamat rumah. Ada <b>nama jalan</b> (bagian <span class="cap-n">network</span>) dan <b>nomor rumah</b> (bagian <span class="cap-h">host</span>). Semua rumah di jalan yang sama bisa saling kirim paket langsung lewat switch. Mau ke jalan lain? Paketnya harus lewat persimpangan, yaitu <b>router</b>.</p>
+
+  <div class="card">
+    <span class="tag">Contoh</span>
+    <div class="addr" aria-label="192.168.20.37 dengan mask /24: 192.168.20 bagian network, 37 bagian host"><span class="n">192.168.20</span><span class="h">.37</span></div>
+    <div class="addr-cap"><span class="cap-n">network: 192.168.20 (nama jalan)</span><span class="cap-h">host: .37 (nomor rumah)</span><span>mask /24</span></div>
+    <div class="street" aria-hidden="true">
+      <div class="road"><b>Jalan 192.168.20.x</b><div class="houses"><span class="house">.37</span><span class="house">.50</span><span class="house">.101</span><span class="house">.254</span></div></div>
+      <div class="router">ROUTER</div>
+      <div class="road"><b>Jalan 192.168.21.x</b><div class="houses"><span class="house">.37</span><span class="house">.80</span><span class="house">.200</span></div></div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>Lalu subnetting itu apa?</h3>
+    <p><b>Subnetting</b> artinya memecah satu jalan besar jadi beberapa jalan kecil. Kenapa dipecah?</p>
+    <ul>
+      <li><b>Hemat alamat.</b> Kantor yang cuma punya 14 PC nggak perlu dikasih jatah 254 alamat.</li>
+      <li><b>Broadcast nggak nyebar ke mana-mana.</b> Pengumuman (broadcast) di satu subnet cuma sampai ke rumah di jalan itu.</li>
+      <li><b>Keamanan bisa diatur.</b> Bagian Keuangan dan IT dipisah subnetnya, lalu lalu lintas antar-subnet dikontrol di router (nanti pakai ACL).</li>
+    </ul>
+  </div>
+
+  <div class="card flat">
+    <h3>Mini game: satu jalan atau beda jalan?</h3>
+    <p>Semua alamat di sini pakai mask /24, jadi 3 oktet pertama = nama jalan. Pilih cara paketnya dikirim.</p>
+    <div id="pairs"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card net"><span class="tag">Tipe soal 1</span><h3>Dikasih IP + mask</h3><p>Cari <b>network address</b>, <b>broadcast address</b>, dan <b>range host valid</b>. Ini dilatih di Level 3, 4, dan 7.</p></div>
+    <div class="card host"><span class="tag">Tipe soal 2</span><h3>Dikasih kebutuhan</h3><p>"Butuh X subnet" atau "butuh Y host per subnet", lalu tentukan <b>mask</b> dan alamat tiap subnet. Ini dilatih di Level 5 dan 6.</p></div>
+  </div>
+  <p class="prose">Hampir semua soal subnetting masuk ke salah satu dari dua tipe ini. Semua level di modul ini mengarah ke sana.</p>
+  <div class="quiz" data-quiz="L0"></div>
+  <div class="lv-nav"><span></span><a class="btn primary" href="#L1">Lanjut ke Level 1: 8 Lampu Biner</a></div>
+</section>
+
+<!-- ================= LEVEL 1 ================= -->
+<section class="level" id="L1" aria-labelledby="h-L1" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">1</div><div><p class="lv-kicker">Level 1 · Biner</p><h2 id="h-L1">8 lampu biner</h2></div></div>
+  <p class="lead">Satu oktet IP = 8 bit. Bayangin 8 lampu berjejer, masing-masing punya <b>nilai tetap</b>: 128, 64, 32, 16, 8, 4, 2, 1. Lampu yang nyala = 1 (dihitung), yang mati = 0. Jumlahkan nilai lampu yang nyala, jadilah angka desimal. Paling besar 255 (semua nyala).</p>
+  <div class="card">
+    <h3>Coba nyalakan lampunya</h3>
+    <div class="lamps" id="lamps" role="group" aria-label="8 bit satu oktet"></div>
+    <div class="lamp-out"><div><div class="sr">Nilai desimal:</div><div class="big-num" id="lampDec" aria-live="polite">0</div></div><div><div class="mono" id="lampBin">00000000</div><div class="sum" id="lampSum">Belum ada lampu yang nyala</div></div><button class="btn small" type="button" id="lampReset">Matikan semua</button></div>
+    <div class="target">
+      <span><b>Misi:</b> bikin angka</span><span class="t" id="lampTarget">200</span>
+      <span id="lampProg" class="mono">0/3 berhasil</span>
+      <button class="btn small" type="button" id="lampNew">Ganti angka</button>
+    </div>
+    <p class="sum" style="margin-top:10px">Trik: mulai dari lampu paling kiri. Kalau nilainya masih muat di sisa angka, nyalakan. Contoh 200: 128 (sisa 72), 64 (sisa 8), 32 kebesaran, 16 kebesaran, 8 (sisa 0). Hasil 11001000.</p>
+  </div>
+
+  <div class="card net">
+    <h3>Tangga subnet mask (wajib hafal)</h3>
+    <p>Bit 1 di subnet mask selalu diisi <b>dari kiri dan berurutan</b>. Jadi dalam satu oktet mask cuma ada 9 kemungkinan angka. Klik salah satu untuk lihat di lampu.</p>
+    <div class="ladder" id="ladder"></div>
+  </div>
+  <div class="quiz" data-quiz="L1"></div>
+  <div class="lv-nav"><a class="btn" href="#L0">Level 0</a><a class="btn primary" href="#L2">Lanjut ke Level 2: Garis Pemisah</a></div>
+</section>
+
+<!-- ================= LEVEL 2 ================= -->
+<section class="level" id="L2" aria-labelledby="h-L2" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">2</div><div><p class="lv-kicker">Level 2 · Subnet mask</p><h2 id="h-L2">Subnet mask &amp; garis pemisah</h2></div></div>
+  <p class="lead">Subnet mask juga 32 bit. Bit <b>1</b> = bagian <span class="cap-n">network</span>, bit <b>0</b> = bagian <span class="cap-h">host</span>. Karena angka 1 selalu berurutan dari kiri, kita cukup tulis jumlahnya: <span class="mono">/24</span> artinya 24 bit pertama adalah network. Bayangin ada <b style="color:var(--line)">garis merah</b>: kiri garis network, kanan garis host.</p>
+  <div class="card">
+    <h3>Geser garisnya</h3>
+    <div class="sl-row">
+      <button class="btn small icon-btn" type="button" id="pfxMinus" aria-label="Geser garis ke kiri">-</button>
+      <input type="range" id="pfxRange" min="0" max="32" value="24" aria-label="Panjang prefix">
+      <button class="btn small icon-btn" type="button" id="pfxPlus" aria-label="Geser garis ke kanan">+</button>
+      <span class="pfx-big" id="pfxBig" aria-live="polite">/24</span>
+    </div>
+    <div class="strip-wrap" id="maskStrip"></div>
+    <div class="legend"><span><i style="background:var(--net)"></i>bit network (1)</span><span><i style="background:var(--host)"></i>bit host (0)</span><span><i class="ln"></i>garis pemisah</span></div>
+    <div class="stats" id="maskStats"></div>
+  </div>
+  <div class="grid2">
+    <div class="card flat"><h3>Rumus yang dipakai terus</h3>
+      <p><b>Jumlah alamat</b> = 2<sup>bit host</sup></p>
+      <p><b>Host valid</b> = 2<sup>bit host</sup> - 2</p>
+      <p>Dikurangi 2 karena alamat pertama dipakai sebagai <b>network address</b> dan alamat terakhir sebagai <b>broadcast address</b>.</p>
+      <p><b>Jumlah subnet</b> = 2<sup>bit yang dipinjam</sup></p></div>
+    <div class="card flat"><h3>Subnetting = geser garis ke kanan</h3>
+      <p>Tiap garis geser 1 bit ke kanan: jumlah subnet <b>jadi 2 kali</b>, host per subnet <b>jadi setengah</b> (kurang lebih). Makin ke kanan, makin banyak subnet kecil.</p>
+      <p>Coba bandingkan /24, /25, /26 di slider di atas.</p></div>
+  </div>
+  <div class="card host">
+    <h3>Mask yang valid vs tidak valid</h3>
+    <p class="mono" style="overflow-wrap:anywhere">11111111.11111111.11000000.00000000 = <b>valid</b> (/18, 1-nya berurutan dari kiri)</p>
+    <p class="mono" style="overflow-wrap:anywhere">11111111.10111111.00000000.00000000 = <b>tidak valid</b> (ada 0 terselip di antara 1)</p>
+  </div>
+  <div class="quiz" data-quiz="L2"></div>
+  <div class="lv-nav"><a class="btn" href="#L1">Level 1</a><a class="btn primary" href="#L3">Lanjut ke Level 3: Network &amp; Broadcast</a></div>
+</section>
+
+<!-- ================= LEVEL 3 ================= -->
+<section class="level" id="L3" aria-labelledby="h-L3" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">3</div><div><p class="lv-kicker">Level 3 · Alamat penting di subnet</p><h2 id="h-L3">Network, broadcast &amp; range host</h2></div></div>
+  <p class="lead">Tiap subnet punya 3 hal penting:</p>
+  <div class="grid3">
+    <div class="card net flat"><span class="tag">Network address</span><p>Semua bit host = <b>0</b>. Ini "nama" subnetnya. Nggak boleh dipasang ke PC.</p></div>
+    <div class="card flat"><span class="tag">Range host valid</span><p>Semua alamat <b>di antara</b> network dan broadcast. Ini yang dipasang ke PC, server, printer, interface router.</p></div>
+    <div class="card host flat"><span class="tag">Broadcast address</span><p>Semua bit host = <b>1</b>. Paket ke alamat ini dikirim ke semua host di subnet itu.</p></div>
+  </div>
+  <div class="card">
+    <h3>Lihat cara komputer menghitungnya</h3>
+    <p>Komputer menaruh IP dan mask bertumpuk, lalu "menyaring" (AND): bit yang di bawahnya 1 dipertahankan, yang di bawahnya 0 dibuat 0. Hasilnya network address.</p>
+    <form class="ctrl" id="andForm">
+      <label for="andIp">IP</label><input class="ip" type="text" id="andIp" value="172.20.14.201" maxlength="40" inputmode="decimal" autocomplete="off" spellcheck="false">
+      <label for="andPfx">Prefix /</label><input type="number" id="andPfx" min="0" max="32" value="26">
+      <button class="btn primary" type="submit">Mulai hitung</button>
+    </form>
+    <div id="andErr"></div>
+    <ol class="steps" id="andSteps"></ol>
+    <div class="ctrl"><button class="btn" type="button" id="andNext">Langkah berikutnya</button><button class="btn small" type="button" id="andAll">Tampilkan semua</button></div>
+  </div>
+  <div class="quiz" data-quiz="L3"></div>
+  <div class="lv-nav"><a class="btn" href="#L2">Level 2</a><a class="btn primary" href="#L4">Lanjut ke Level 4: Magic Number</a></div>
+</section>
+
+<!-- ================= LEVEL 4 ================= -->
+<section class="level" id="L4" aria-labelledby="h-L4" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">4</div><div><p class="lv-kicker">Level 4 · Teknik hitung cepat</p><h2 id="h-L4">Magic number: cara cepat buat ujian</h2></div></div>
+  <p class="lead">Nulis 32 bit tiap soal itu kelamaan. Di ujian pakai <b>magic number method</b> (sering juga disebut metode block size). Kuncinya: network address selalu naik dengan <b>kelipatan yang sama</b> (block size).</p>
+  <div class="card net flat">
+    <h3>4 langkah magic number</h3>
+    <ol>
+      <li>Cari <b>oktet yang "terpotong"</b> garis: oktet mask yang nilainya bukan 255 (kalau semua 255 sampai oktet itu, ambil oktet tempat bit terakhir network jatuh).</li>
+      <li><b>Block size = 256 - nilai mask di oktet itu.</b> Contoh mask 255.255.255.240: 256 - 240 = 16.</li>
+      <li>Tulis kelipatan block size: 0, 16, 32, 48, 64... Cari kelipatan terbesar yang ≤ angka IP di oktet itu. Itu <b>network address</b>.</li>
+      <li>Kelipatan berikutnya = network berikutnya. <b>Broadcast = network berikutnya - 1.</b> Host valid = network + 1 sampai broadcast - 1.</li>
+    </ol>
+  </div>
+  <div class="card" id="magic4"></div>
+  <div class="quiz" data-quiz="L4"></div>
+  <div class="lv-nav"><a class="btn" href="#L3">Level 3</a><a class="btn primary" href="#L5">Lanjut ke Level 5: Pinjam Bit</a></div>
+</section>
+
+<!-- ================= LEVEL 5 ================= -->
+<section class="level" id="L5" aria-labelledby="h-L5" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">5</div><div><p class="lv-kicker">Level 5 · FLSM</p><h2 id="h-L5">Membagi network: pinjam bit host</h2></div></div>
+  <p class="lead">Kamu dapat jatah satu network (misal <span class="mono">192.168.1.0/24</span>) dan mau dibagi rata. Caranya: <b>pinjam bit host</b> dan jadikan bit network. Garis bergeser ke kanan. Semua subnet ukurannya sama, ini disebut <b>FLSM</b> (Fixed Length Subnet Mask).</p>
+  <div class="card">
+    <h3>Simulasi pembagian</h3>
+    <div class="ctrl">
+      <label for="splitBase">Network jatah</label>
+      <select id="splitBase">
+        <option value="192.168.1.0/24">192.168.1.0/24 (/24, private)</option>
+        <option value="198.51.100.0/24">198.51.100.0/24 (/24, alamat contoh dokumentasi)</option>
+        <option value="172.20.0.0/16">172.20.0.0/16 (/16, private)</option>
+        <option value="10.0.0.0/8">10.0.0.0/8 (/8, private)</option>
+      </select>
+    </div>
+    <label for="splitRange"><b>Prefix baru</b> (geser untuk pinjam bit)</label>
+    <div class="sl-row two">
+      <input type="range" id="splitRange" min="24" max="30" value="26">
+      <span class="pfx-big" id="splitBig" aria-live="polite">/26</span>
+    </div>
+    <div id="splitStrip" class="strip-wrap"></div>
+    <div id="splitOut"></div>
+  </div>
+  <div class="grid2">
+    <div class="card net">
+      <h3>Kebalikannya: butuh X subnet</h3>
+      <div class="ctrl"><label for="needSub">Butuh</label><input type="number" id="needSub" min="1" max="4096" value="6"><span>subnet dari</span>
+      <select id="needSubBase" aria-label="Network jatah"><option value="24">/24</option><option value="16" selected>/16</option><option value="8">/8</option></select></div>
+      <div id="needSubOut" class="prose"></div>
+    </div>
+    <div class="card host">
+      <h3>Kebalikannya: butuh Y host</h3>
+      <div class="ctrl"><label for="needHost">Butuh</label><input type="number" id="needHost" min="1" max="16777214" value="28"><span>host per subnet</span></div>
+      <div id="needHostOut" class="prose"></div>
+    </div>
+  </div>
+  <div class="card trap">
+    <span class="tag">Catatan ujian</span>
+    <h3>/30 atau /31 buat link 2 host?</h3>
+    <p><b>/30</b> (255.255.255.252): 4 alamat, 2 host valid. Network dan broadcast tetap ada. <b>/31</b> (255.255.255.254): 2 alamat, dua-duanya dipakai host, nggak ada network/broadcast. Cisco mendukung /31 untuk link point-to-point.</p>
+    <p><b>Di ujian CCNA: pakai /30 untuk subnet 2 host, kecuali soal menyuruh /31.</b></p>
+  </div>
+  <div class="card flat"><h3>Soal "ip subnet-zero"</h3><p>Dulu subnet pertama (bit subnet semua 0) dan terakhir (semua 1) nggak boleh dipakai, jadi rumusnya 2<sup>n</sup> - 2. Sekarang perintah <span class="mono">ip subnet-zero</span> aktif secara default di router Cisco, jadi jumlah subnet = <b>2<sup>n</sup></b> tanpa dikurangi.</p></div>
+  <div class="quiz" data-quiz="L5"></div>
+  <div class="lv-nav"><a class="btn" href="#L4">Level 4</a><a class="btn primary" href="#L6">Lanjut ke Level 6: VLSM</a></div>
+</section>
+
+<!-- ================= LEVEL 6 ================= -->
+<section class="level" id="L6" aria-labelledby="h-L6" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">6</div><div><p class="lv-kicker">Level 6 · VLSM (boss level)</p><h2 id="h-L6">VLSM: ukuran subnet sesuai kebutuhan</h2></div></div>
+  <p class="lead">Dengan FLSM semua subnet sama besar, jadi boros: link antar-router yang cuma butuh 2 alamat ikut dapat 64. <b>VLSM</b> (Variable Length Subnet Mask) kasih tiap segmen ukuran yang <b>pas</b>. Semua routing protocol modern (OSPF, EIGRP) mendukung VLSM.</p>
+  <div class="card net flat">
+    <h3>Aturan main VLSM</h3>
+    <ol>
+      <li><b>Urutkan</b> segmen dari kebutuhan host <b>terbesar</b> ke terkecil.</li>
+      <li>Untuk tiap segmen, cari prefix terkecil yang muat: <b>host + 2 ≤ 2<sup>bit host</sup></b>.</li>
+      <li>Taruh di <b>alamat kosong pertama</b>. Network address harus kelipatan ukuran bloknya.</li>
+      <li>Lanjut ke segmen berikutnya sampai habis.</li>
+      <li><b>Jangan lupa link antar-router</b> (2 host, /30). Interface router juga dihitung sebagai host.</li>
+    </ol>
+    <p>Di dunia nyata sisakan ruang untuk tumbuh. Di ujian: <b>kerjakan persis yang diminta soal</b>.</p>
+  </div>
+  <div class="card">
+    <h3>Simulator VLSM</h3>
+    <p>Sudah terisi contoh: kantor pusat Jakarta dan cabang Bandung, jatah <span class="mono">192.168.100.0/24</span>. Klik "Langkah berikutnya" untuk lihat alokasinya satu per satu. Kamu juga bisa ubah angka host, tambah, atau hapus segmen.</p>
+    <div class="ctrl"><label for="vBase">Network jatah</label><input class="ip" type="text" id="vBase" value="192.168.100.0/24" maxlength="40" autocomplete="off" spellcheck="false"></div>
+    <ul class="seglist" id="vList" aria-label="Daftar segmen"></ul>
+    <form class="ctrl" id="vAdd">
+      <label class="sr" for="vNewName">Nama segmen baru</label><input type="text" id="vNewName" placeholder="Nama segmen" maxlength="40" style="font-family:var(--font)">
+      <label class="sr" for="vNewHosts">Jumlah host</label><input type="number" id="vNewHosts" min="1" value="10">
+      <button class="btn small" type="submit">Tambah segmen</button>
+    </form>
+    <div id="vErr"></div>
+    <div class="ctrl">
+      <button class="btn primary" type="button" id="vNext">Langkah berikutnya</button>
+      <button class="btn" type="button" id="vAll">Alokasikan semua</button>
+      <button class="btn small" type="button" id="vReset">Ulang dari awal</button>
+      <button class="btn small" type="button" id="vPreset">Kembalikan contoh awal</button>
+    </div>
+    <div class="vstep" id="vStep" aria-live="polite"></div>
+    <div class="bar" id="vBar" aria-hidden="true"></div>
+    <div class="bar-cap" id="vCap"></div>
+    <div class="legend"><span><i class="sw-free"></i>arsiran = alamat yang masih kosong</span></div>
+    <div id="vTable"></div>
+  </div>
+  <div class="card trap">
+    <span class="tag">Jebakan</span>
+    <h3>Server Jakarta butuh 15 host, kok dapat /27?</h3>
+    <p>/28 punya 16 alamat, tapi host validnya cuma <b>14</b> (16 - 2). 15 host nggak muat. Jadi harus naik ke /27 (30 host). Selalu ingat <b>kurangi 2</b>.</p>
+  </div>
+  <div class="quiz" data-quiz="L6"></div>
+  <div class="lv-nav"><a class="btn" href="#L5">Level 5</a><a class="btn primary" href="#L7">Lanjut ke Level 7: Oktet 3</a></div>
+</section>
+
+<!-- ================= LEVEL 7 ================= -->
+<section class="level" id="L7" aria-labelledby="h-L7" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">7</div><div><p class="lv-kicker">Level 7 · Network besar</p><h2 id="h-L7">Oktet 3 &amp; network besar</h2></div></div>
+  <p class="lead">Caranya sama persis dengan Level 4, cuma "panggungnya" pindah oktet. Yang bikin salah biasanya bukan hitungannya, tapi <b>lupa oktet mana yang sedang dikerjakan</b>.</p>
+  <div class="card flat">
+    <h3>Prefix ini motongnya di oktet mana?</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th scope="col">Prefix</th><th scope="col">Oktet yang dikerjakan</th><th scope="col">Oktet yang tetap</th><th scope="col">Oktet setelahnya</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">/1 sampai /8</td><td>Oktet 1</td><td>-</td><td>oktet 2-4: 0 (network) / 255 (broadcast)</td></tr>
+        <tr><td class="mono">/9 sampai /16</td><td>Oktet 2</td><td>oktet 1</td><td>oktet 3-4: 0 / 255</td></tr>
+        <tr class="hl"><td class="mono">/17 sampai /24</td><td>Oktet 3</td><td>oktet 1-2</td><td>oktet 4: 0 / 255</td></tr>
+        <tr><td class="mono">/25 sampai /32</td><td>Oktet 4</td><td>oktet 1-3</td><td>-</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="card" id="magic7"></div>
+  <div class="card trap">
+    <span class="tag">Jebakan paling sering</span>
+    <h3>Broadcast di oktet 3 berakhir .255, bukan .0</h3>
+    <p>Untuk <span class="mono">172.25.141.9/22</span>: block size 4 di oktet 3, jadi network-nya <span class="mono">172.25.140.0</span> dan network berikutnya <span class="mono">172.25.144.0</span>. Broadcast = satu alamat sebelumnya = <b class="mono">172.25.143.255</b>. Bukan 172.25.143.0 (itu justru alamat host yang valid).</p>
+    <p>Host terakhir = <b class="mono">172.25.143.254</b>, jangan ketulis 172.25.141.254.</p>
+  </div>
+  <div class="card host flat">
+    <span class="tag">Contoh soal tipe 2</span>
+    <h3>Bagi 172.20.0.0/16 jadi minimal 10 network</h3>
+    <p>Jatahnya /16, jadi bit yang dipinjam mulai dari oktet 3. 3 bit = 8 subnet (kurang), <b>4 bit = 16 subnet</b> (cukup). Prefix baru 16 + 4 = <b>/20</b> (255.255.240.0). Block size 256 - 240 = 16 di oktet 3: 172.20.0.0, 172.20.16.0, 172.20.32.0, dst. Host per subnet 2<sup>12</sup> - 2 = 4094.</p>
+  </div>
+  <div class="quiz" data-quiz="L7"></div>
+  <div class="lv-nav"><a class="btn" href="#L6">Level 6</a><a class="btn primary" href="#L8">Lanjut ke Level 8: IP Private</a></div>
+</section>
+
+<!-- ================= LEVEL 8 ================= -->
+<section class="level" id="L8" aria-labelledby="h-L8" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">8</div><div><p class="lv-kicker">Level 8 · RFC 1918 &amp; CIDR</p><h2 id="h-L8">IP private, CIDR &amp; kasus khusus</h2></div></div>
+  <p class="lead">IP private (RFC 1918) nggak bisa di-route di internet publik. Hampir semua kantor sekarang pakai IP private di dalam, lalu keluar ke internet lewat NAT.</p>
+  <div class="card">
+    <h3>3 range IP private (wajib hafal)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th scope="col">Range</th><th scope="col">Prefix</th><th scope="col">Mask</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">10.0.0.0 - 10.255.255.255</td><td class="mono">10.0.0.0/8</td><td class="mono">255.0.0.0</td></tr>
+        <tr><td class="mono">172.16.0.0 - 172.31.255.255</td><td class="mono">172.16.0.0/12</td><td class="mono">255.240.0.0</td></tr>
+        <tr><td class="mono">192.168.0.0 - 192.168.255.255</td><td class="mono">192.168.0.0/16</td><td class="mono">255.255.0.0</td></tr>
+      </tbody></table></div>
+    <h3>Cek: IP ini private atau publik?</h3>
+    <form class="ctrl" id="privForm"><label for="privIp">IP</label><input class="ip" type="text" id="privIp" value="172.32.1.1" maxlength="40" autocomplete="off" spellcheck="false"><button class="btn primary" type="submit">Cek</button></form>
+    <div id="privOut" aria-live="polite"></div>
+    <p class="sum">Jebakan klasik: 172.<b>32</b>.x.x itu <b>publik</b>. Range private 172 cuma 172.16 sampai 172.31.</p>
+  </div>
+  <div class="grid2">
+    <div class="card net flat"><h3>Ukuran yang umum di kantor</h3><p>Karena ruang IP private luas, yang sering dipakai: <b>/24</b> untuk segmen user, <b>/30</b> untuk link point-to-point antar-router, <b>/32</b> untuk interface loopback (1 alamat). VLSM rumit lebih sering ditemui di organisasi yang pakai IP publik di jaringan dalamnya.</p></div>
+    <div class="card host flat"><h3>CIDR &amp; summarization</h3><p>CIDR (1993) menghapus aturan kelas /8, /16, /24 yang kaku. Bonusnya: network yang <b>berurutan</b> bisa diringkas jadi satu rute. Contoh 10.1.0.0/24, 10.1.1.0/24, ... 10.1.255.0/24 cukup diiklankan sebagai <b class="mono">10.1.0.0/16</b>. Tabel routing lebih kecil, dan gangguan di satu link nggak bikin router di tempat lain menghitung ulang.</p></div>
+  </div>
+  <div class="card flat"><h3>Kelas IP (cuma buat mengenali range)</h3>
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Kelas</th><th scope="col">Oktet 1</th><th scope="col">Mask default</th></tr></thead>
+    <tbody><tr><td>A</td><td class="mono">1 - 126</td><td class="mono">/8</td></tr><tr><td>B</td><td class="mono">128 - 191</td><td class="mono">/16</td></tr><tr><td>C</td><td class="mono">192 - 223</td><td class="mono">/24</td></tr><tr><td>D (multicast)</td><td class="mono">224 - 239</td><td>-</td></tr><tr><td>E (eksperimen)</td><td class="mono">240 - 255</td><td>-</td></tr></tbody></table></div>
+    <p class="sum" style="margin-top:10px">127.x.x.x dipakai untuk loopback (tes di host sendiri). Di soal, "Class B" biasanya cuma petunjuk bahwa jatahnya /16.</p></div>
+  <div class="quiz" data-quiz="L8"></div>
+  <div class="lv-nav"><a class="btn" href="#L7">Level 7</a><a class="btn primary" href="#L9">Masuk Arena Latihan</a></div>
+</section>
+
+<!-- ================= LEVEL 9 ================= -->
+<section class="level" id="L9" aria-labelledby="h-L9" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">9</div><div><p class="lv-kicker">Level 9 · Arena</p><h2 id="h-L9">Arena latihan</h2></div></div>
+  <p class="lead">Soal dibuat acak, jadi bisa diulang terus. Jawab dulu sendiri, baru lihat pembahasan. Target: <b>5 jawaban benar</b> untuk menyelesaikan level ini. Setelah itu, latih kecepatan sampai tiap soal bisa kamu jawab kurang dari 1 menit.</p>
+  <div class="card">
+    <div class="arena-top">
+      <label for="aMode"><b>Jenis soal</b></label>
+      <select id="aMode">
+        <option value="mix">Campur semua</option>
+        <option value="r4">Network/broadcast di oktet 4</option>
+        <option value="r3">Network/broadcast di oktet 3</option>
+        <option value="hp">Prefix untuk Y host</option>
+        <option value="sp">Prefix untuk X subnet</option>
+        <option value="mk">Konversi prefix dan mask</option>
+        <option value="ss">Satu subnet atau beda?</option>
+      </select>
+      <div class="score"><span id="aScore">Benar 0/0</span><span id="aStreak">Beruntun 0</span><span id="aTime" aria-label="Waktu soal ini">0 dtk</span></div>
+    </div>
+    <div class="qbox" id="aBox"></div>
+  </div>
+  <div class="card flat"><h3>Masih mau latihan lagi?</h3><p>Arena di atas bisa diulang tanpa batas karena soalnya acak. Untuk mengecek jawaban dari sumber lain, pakai kalkulator subnet apa saja (cari "IP subnet calculator"). Contekan di tombol <b>#</b> di atas juga bisa dibuka kapan saja.</p></div>
+  <div class="lv-nav"><a class="btn" href="#L8">Level 8</a><a class="btn" href="#L0">Kembali ke Level 0</a></div>
+</section>
+
+  </main>
+</div>
+
+<footer><div class="in"><p><a id="homeLink" href="../../" hidden>Lihat semua modul CCNA Quest</a></p>Catatan belajar pribadi, disusun sambil belajar dari course <i>Cisco CCNA 200-301: The Complete Guide to Getting Certified</i> karya Neil Anderson (Udemy). Penjelasan, contoh soal, dan simulasi di halaman ini dibuat sendiri. Bukan materi resmi Cisco atau Udemy. Progress dan XP disimpan di browser ini saja.</div></footer>
+
+<dialog id="cheat" aria-labelledby="cheatTitle">
+  <div class="dlg-head"><h2 id="cheatTitle">Contekan subnetting</h2><button class="btn small" type="button" id="closeCheat">Tutup</button></div>
+  <div class="dlg-body">
+    <p><b>Block size</b> = 256 - nilai mask di oktet yang terpotong. <b>Host valid</b> = 2<sup>bit host</sup> - 2. <b>Broadcast</b> = network berikutnya - 1.</p>
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Prefix</th><th scope="col">Mask</th><th scope="col">Block (oktet)</th><th scope="col">Alamat</th><th scope="col">Host valid</th></tr></thead><tbody id="cheatBody"></tbody></table></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="app"></script>
+</body>
+</html>

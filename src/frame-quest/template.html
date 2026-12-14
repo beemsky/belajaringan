@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame Quest: Layer 1, Layer 2 &amp; Perangkat Cisco (CCNA)</title>
+<meta name="description" content="Modul interaktif persiapan CCNA: frame Ethernet, MAC address, kabel dan media Layer 1, hub vs switch, MAC learning, collision dan broadcast domain, router, dan perangkat Cisco.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%271%27 y=%2711%27 width=%276%27 height=%2710%27 rx=%272%27 fill=%27%230B7A75%27/%3E%3Crect x=%279%27 y=%2711%27 width=%276%27 height=%2710%27 rx=%272%27 fill=%27%230B7A75%27/%3E%3Crect x=%2717%27 y=%2711%27 width=%276%27 height=%2710%27 rx=%272%27 fill=%27%230B7A75%27/%3E%3Crect x=%2725%27 y=%2711%27 width=%276%27 height=%2710%27 rx=%272%27 fill=%27%23E8892E%27/%3E%3C/svg%3E">
+<style id="css"></style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke materi</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="h"></span><span></span><span></span><span></span></div>
+      <h1>Frame Quest<small>CCNA 200-301 · Layer 1, Layer 2 &amp; Perangkat Cisco</small></h1>
+    </div>
+    <div class="xp" aria-live="polite">
+      <span id="xpText">XP 0</span>
+      <div class="xp-bar" role="progressbar" aria-label="Level selesai" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="xpBar"><div class="xp-fill" id="xpFill"></div></div>
+      <span id="lvText">0/10</span>
+    </div>
+    <div class="tb-btns">
+      <button class="btn small" id="openCheat" type="button" aria-haspopup="dialog"><span aria-hidden="true">#</span><span class="lbl">Contekan</span><span class="sr">Buka tabel contekan</span></button>
+      <button class="btn small icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap"><svg class="theme-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="map" aria-label="Peta level"><h2>Peta Level</h2><ol id="mapList"></ol></nav>
+  <main id="main" tabindex="-1">
+
+<!-- L0 -->
+<section class="level" id="L0" aria-labelledby="h-L0">
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">0</div><div><p class="lv-kicker">Level 0 · Model OSI</p><h2 id="h-L0">Peta layer: siapa baca apa?</h2></div></div>
+  <p class="lead">Sebelum masuk switch dan kabel, pegang dulu satu ide: tiap layer <b>membungkus</b> data dengan "amplop" sendiri. Tiap perangkat cuma membuka amplop sampai layer yang dia pahami. <b>Hub</b> cuma lihat sinyal (Layer 1), <b>switch</b> buka sampai MAC address (Layer 2), <b>router</b> buka sampai IP address (Layer 3).</p>
+  <div class="card">
+    <h3>Simulasi enkapsulasi: bungkus dari atas ke bawah</h3>
+    <p>Klik "Bungkus" untuk turun satu layer di sisi pengirim. Di sisi penerima prosesnya kebalikannya: amplop dibuka dari bawah ke atas.</p>
+    <div class="ctrl"><button class="btn" type="button" id="encUp">Buka 1 layer (penerima)</button><button class="btn primary" type="button" id="encDown">Bungkus 1 layer (pengirim)</button></div>
+    <div class="enc-meta" aria-live="polite"><span class="pill big" id="encPdu">Data</span><span class="pill" id="encLayer">Layer 7-5</span></div>
+    <p id="encAdd" style="margin-top:10px"></p>
+    <div id="encView"></div>
+  </div>
+  <div class="grid3">
+    <div class="card host flat"><span class="tag">Layer 1</span><h3>Hub</h3><p>Nggak kenal alamat. Sinyal yang masuk ke satu port disalin ke <b>semua</b> port lain.</p></div>
+    <div class="card net flat"><span class="tag">Layer 2</span><h3>Switch</h3><p>Baca <b>MAC address</b> di header Ethernet. Kirim frame cuma ke port tujuan.</p></div>
+    <div class="card flat"><span class="tag">Layer 3</span><h3>Router</h3><p>Baca <b>IP address</b>. Mengirim paket antar-subnet (antar "jalan" di Subnet Quest).</p></div>
+  </div>
+  <div class="card flat">
+    <h3>Mini game: cocokkan perangkat dengan layer-nya</h3>
+    <div class="match" id="matchLayer"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="matchCheck">Cek</button></div>
+  </div>
+  <div class="quiz" data-quiz="L0"></div>
+  <div class="lv-nav"><span></span><a class="btn primary" href="#L1">Lanjut ke Level 1: Frame Ethernet</a></div>
+</section>
+
+<!-- L1 -->
+<section class="level" id="L1" aria-labelledby="h-L1" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">1</div><div><p class="lv-kicker">Level 1 · Ethernet</p><h2 id="h-L1">Bongkar frame Ethernet</h2></div></div>
+  <p class="lead">Di Layer 2, data yang dikirim disebut <b>frame</b>. Ethernet adalah teknologi Layer 2 yang dipakai di jaringan lokal (LAN). Klik tiap bagian frame untuk lihat fungsinya.</p>
+  <div class="card">
+    <h3>Anatomi frame</h3>
+    <div class="frame" id="frameStrip" role="group" aria-label="Bagian-bagian frame Ethernet"></div>
+    <div class="fld-info" id="fldInfo" aria-live="polite">Pilih salah satu bagian frame di atas.</div>
+    <p class="sum" style="margin-top:10px">Bagian berwarna teal (MAC tujuan dan MAC sumber) adalah yang dibaca switch. Ingat urutannya: <b>tujuan dulu, baru sumber</b>.</p>
+  </div>
+  <div class="card host">
+    <h3>FCS: cara penerima tahu frame rusak</h3>
+    <p>Pengirim menghitung angka cek dari isi frame dan menaruhnya di FCS. Penerima menghitung ulang. Kalau hasilnya beda, frame dianggap rusak di jalan dan <b>dibuang</b>. Ethernet cuma <b>mendeteksi</b> error, pengiriman ulang diurus layer atas (misalnya TCP).</p>
+    <p class="sum">Simulasi ini pakai penjumlahan sederhana supaya gampang dilihat. Ethernet aslinya pakai CRC-32.</p>
+    <div id="fcsDemo"></div>
+  </div>
+  <div class="quiz" data-quiz="L1"></div>
+  <div class="lv-nav"><a class="btn" href="#L0">Level 0</a><a class="btn primary" href="#L2">Lanjut ke Level 2: MAC Address</a></div>
+</section>
+
+<!-- L2 -->
+<section class="level" id="L2" aria-labelledby="h-L2" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">2</div><div><p class="lv-kicker">Level 2 · Alamat Layer 2</p><h2 id="h-L2">MAC address: KTP-nya kartu jaringan</h2></div></div>
+  <p class="lead">MAC address panjangnya <b>48 bit</b>, ditulis dalam <b>heksadesimal</b> (12 digit hex, tiap digit = 4 bit). <span class="cap-n">24 bit pertama = OUI</span>, kode pabrik yang dibagikan IEEE. <span class="cap-h">24 bit terakhir</span> diisi pabrik untuk tiap port. MAC bawaan pabrik (burned-in address, BIA) di tiap NIC unik di seluruh dunia.</p>
+  <div class="card">
+    <h3>Hex = 4 lampu</h3>
+    <p>Kalau di Subnet Quest satu oktet = 8 lampu, di sini satu digit hex = 4 lampu: 8, 4, 2, 1. Angka 10 sampai 15 ditulis huruf A sampai F.</p>
+    <div class="lamps hex" id="hexLamps" role="group" aria-label="4 bit satu digit hex"></div>
+    <div class="lamp-out"><div><div class="sr">Nilai hex:</div><div class="big-num" id="hexOut" aria-live="polite">0</div></div><div><div class="mono" id="hexBin">0000</div><div class="sum" id="hexDec">desimal 0</div></div></div>
+    <div class="target"><span><b>Misi:</b> bikin digit hex</span><span class="t" id="hexTarget">C</span><span id="hexProg" class="mono">0/3 berhasil</span><button class="btn small" type="button" id="hexNew">Ganti target</button></div>
+  </div>
+  <div class="card">
+    <h3>Bedah MAC address</h3>
+    <form class="ctrl" id="macForm"><label for="macIn">MAC</label><input class="ip" type="text" id="macIn" value="3c52.8214.0a1f" maxlength="40" autocomplete="off" spellcheck="false" style="width:min(100%,26ch)"><button class="btn primary" type="submit">Bedah</button></form>
+    <div class="presets" id="macPresets"><span style="font-weight:700;align-self:center">Contoh:</span></div>
+    <div id="macOut" aria-live="polite"></div>
+  </div>
+  <div class="grid2">
+    <div class="card net flat"><h3>Satu MAC, tiga cara tulis</h3><p class="mono">3C:52:82:14:0A:1F (Linux, macOS)<br>3C-52-82-14-0A-1F (Windows)<br>3c52.8214.0a1f (Cisco IOS)</p><p>Isinya sama persis, cuma beda pemisah.</p></div>
+    <div class="card host flat"><h3>Alamat khusus</h3><p><b class="mono">FFFF.FFFF.FFFF</b> = broadcast, dikirim ke semua perangkat di LAN (contohnya ARP request).</p><p>Kalau bit terakhir byte pertama = 1, itu alamat <b>multicast</b> (dikirim ke sekelompok perangkat).</p></div>
+  </div>
+  <div class="quiz" data-quiz="L2"></div>
+  <div class="lv-nav"><a class="btn" href="#L1">Level 1</a><a class="btn primary" href="#L3">Lanjut ke Level 3: Kabel &amp; Media</a></div>
+</section>
+
+<!-- L3 -->
+<section class="level" id="L3" aria-labelledby="h-L3" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">3</div><div><p class="lv-kicker">Level 3 · Media fisik</p><h2 id="h-L3">Layer 1: kabel, fiber &amp; PoE</h2></div></div>
+  <p class="lead">Layer 1 mengubah bit jadi <b>sinyal listrik</b> (tembaga), <b>cahaya</b> (fiber), atau <b>gelombang radio</b> (wireless). Di sini yang diatur adalah kabel, konektor, kartu jaringan, dan semua hal fisik.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Kabel UTP (tembaga)</h3>
+      <p>Unshielded Twisted Pair, konektor <b>RJ-45</b>, panjang maksimal <b>100 meter</b>. Biasanya dipakai dari PC ke switch.</p>
+      <div class="tbl-wrap"><table><thead><tr><th scope="col">Kategori</th><th scope="col">Bandwidth maks</th></tr></thead>
+      <tbody><tr><td>Cat 5</td><td>100 Mbps</td></tr><tr class="hl"><td>Cat 5e</td><td>1 Gbps</td></tr><tr><td>Cat 6</td><td>10 Gbps</td></tr><tr><td>Cat 6a</td><td>10 Gbps</td></tr><tr><td>Cat 7</td><td>10 Gbps</td></tr><tr><td>Cat 8</td><td>40 Gbps</td></tr></tbody></table></div>
+      <p class="sum" style="margin-top:8px">Cat 6 bisa 10 Gbps tapi hanya untuk jarak pendek (sekitar 55 meter). Cat 6a bisa 10 Gbps sampai 100 meter penuh.</p>
+    </div>
+    <div class="card">
+      <h3>Kabel fiber (cahaya)</h3>
+      <p>Untuk jarak lebih jauh atau bandwidth lebih besar, misalnya antar-gedung di satu kampus atau link switch ke switch.</p>
+      <svg class="fiber" viewBox="0 0 420 210" role="img" aria-label="Multimode: cahaya memantul di inti yang lebar. Single mode: cahaya lurus di inti yang sempit.">
+        <text x="6" y="18">Multimode (inti lebar, cahaya memantul)</text>
+        <rect class="clad" x="6" y="28" width="408" height="62" rx="10"/><rect class="core" x="6" y="40" width="408" height="38"/>
+        <path class="ray" d="M10 59 L60 42 L110 76 L160 42 L210 76 L260 42 L310 76 L360 42 L410 59"/>
+        <path class="ray" d="M10 59 L410 59" style="animation-duration:1.6s"/>
+        <text x="6" y="128">Single mode (inti sempit, cahaya lurus)</text>
+        <rect class="clad" x="6" y="138" width="408" height="62" rx="10"/><rect class="core" x="6" y="163" width="408" height="12"/>
+        <path class="ray" d="M10 169 L410 169"/>
+      </svg>
+      <p><b>Single mode</b>: bandwidth lebih tinggi dan jarak lebih jauh, tapi lebih mahal. <b>Multimode</b>: lebih murah, jaraknya lebih pendek. Konektor fiber yang umum: LC, SC, ST.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Straight-through atau crossover?</h3>
+    <p>Di kabel UTP ada kabel untuk <b>kirim (TX)</b> dan <b>terima (RX)</b>. TX di satu ujung harus ketemu RX di ujung lain. Pilih dua perangkat, lihat kabel yang dibutuhkan.</p>
+    <div class="ctrl">
+      <label for="cabA">Perangkat A</label><select id="cabA"><option>PC</option><option>Router</option><option>Server</option><option>Switch</option><option>Hub</option></select>
+      <label for="cabB">Perangkat B</label><select id="cabB"><option>PC</option><option>Router</option><option>Server</option><option selected>Switch</option><option>Hub</option></select>
+    </div>
+    <div id="cabOut" aria-live="polite"></div>
+    <div class="card net flat" style="margin-bottom:0"><p style="margin:0"><b>Rumus cepat:</b> Kelompok 1 = PC, server, router. Kelompok 2 = switch, hub. <b>Beda kelompok = straight-through. Sama kelompok = crossover.</b> Switch modern punya <b>Auto MDI-X</b> yang otomatis menukar TX/RX, jadi di dunia nyata kabel apa pun biasanya tetap jalan. Di ujian, tetap pakai rumus ini.</p></div>
+  </div>
+  <div class="card">
+    <h3>Membaca nama standar Ethernet</h3>
+    <div class="ctrl"><label for="stdSel">Standar</label><select id="stdSel"></select></div>
+    <div id="stdOut" aria-live="polite"></div>
+  </div>
+  <div class="card host">
+    <h3>PoE: Power over Ethernet</h3>
+    <p>Listrik dikirim lewat kabel UTP yang sama dengan data. Access point, IP phone, dan kamera CCTV jadi nggak butuh colokan listrik sendiri. Ada dua cara: pakai <b>PoE switch</b>, atau switch biasa ditambah <b>power injector</b> di antara switch dan perangkat.</p>
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Standar IEEE</th><th scope="col">Nama</th><th scope="col">Daya per port (dari switch)</th></tr></thead>
+    <tbody><tr><td class="mono">802.3af</td><td>PoE</td><td>15.4 W</td></tr><tr><td class="mono">802.3at</td><td>PoE+</td><td>30 W</td></tr><tr><td class="mono">802.3bt</td><td>PoE++</td><td>60 W (Type 3) / 90 W (Type 4)</td></tr></tbody></table></div>
+    <p class="sum" style="margin-top:8px">PoE jadi topik eksplisit di blueprint CCNA v2.0 (mulai Februari 2027).</p>
+  </div>
+  <div class="quiz" data-quiz="L3"></div>
+  <div class="lv-nav"><a class="btn" href="#L2">Level 2</a><a class="btn primary" href="#L4">Lanjut ke Level 4: Hub vs Switch</a></div>
+</section>
+
+<!-- L4 -->
+<section class="level" id="L4" aria-labelledby="h-L4" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">4</div><div><p class="lv-kicker">Level 4 · Duplex &amp; tabrakan</p><h2 id="h-L4">Hub vs switch: siapa yang bikin tabrakan?</h2></div></div>
+  <p class="lead">Hub dan switch kelihatannya sama: kotak dengan banyak port. Bedanya ada di cara kerjanya.</p>
+  <div class="grid2">
+    <div class="card host flat"><span class="tag">Hub</span><ul><li><b>Half-duplex</b>: bisa kirim <i>atau</i> terima, nggak bisa dua-duanya sekaligus.</li><li>Semua host ada di <b>satu collision domain</b>. Cuma satu yang boleh bicara.</li><li>Kalau dua host kirim bersamaan, terjadi <b>tabrakan (collision)</b>. Diatasi dengan <b>CSMA/CD</b>.</li></ul></div>
+    <div class="card net flat"><span class="tag">Switch</span><ul><li><b>Full-duplex</b> (praktiknya selalu): kirim dan terima bersamaan.</li><li>Tiap port punya <b>collision domain sendiri</b>.</li><li>Nggak ada tabrakan, jadi deteksi collision nggak diperlukan.</li></ul></div>
+  </div>
+  <div class="card">
+    <h3>Simulator: ganti perangkat di tengah</h3>
+    <div class="ctrl scen-tabs" role="group" aria-label="Pilih perangkat tengah"><button class="btn small" type="button" id="hsHub" aria-pressed="true">Pakai HUB</button><button class="btn small" type="button" id="hsSw" aria-pressed="false">Pakai SWITCH</button></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="hsOne">PC1 kirim ke PC3</button><button class="btn" type="button" id="hsTwo">PC1 ke PC3 dan PC2 ke PC4 bersamaan</button></div>
+    <div id="hsSvg"></div>
+    <ol class="log" id="hsLog" aria-live="polite"></ol>
+  </div>
+  <div class="card trap"><span class="tag">CSMA/CD dalam 4 langkah</span>
+    <ol><li><b>Carrier Sense</b>: dengarkan kabel dulu, kirim kalau sepi.</li><li><b>Multiple Access</b>: semua host boleh mencoba kirim.</li><li><b>Collision Detection</b>: kalau terdeteksi tabrakan, kirim sinyal jam supaya semua tahu.</li><li>Tunggu waktu acak (<b>backoff</b>), lalu kirim ulang.</li></ol></div>
+  <div class="quiz" data-quiz="L4"></div>
+  <div class="lv-nav"><a class="btn" href="#L3">Level 3</a><a class="btn primary" href="#L5">Lanjut ke Level 5: MAC Learning (boss)</a></div>
+</section>
+
+<!-- L5 -->
+<section class="level" id="L5" aria-labelledby="h-L5" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">5</div><div><p class="lv-kicker">Level 5 · Switching (boss level)</p><h2 id="h-L5">Cara switch belajar: MAC address table</h2></div></div>
+  <p class="lead">Switch belajar sendiri, nggak perlu dikonfigurasi. Aturannya cuma 3. Hafalkan ini, karena hampir semua soal switching kembali ke sini.</p>
+  <div class="grid3">
+    <div class="card net flat"><span class="tag">1. Belajar</span><p>Tiap frame masuk, switch lihat <b>MAC sumber</b>, lalu catat: "MAC ini ada di port ini".</p></div>
+    <div class="card flat"><span class="tag">2. Forward</span><p>MAC <b>tujuan</b> sudah ada di tabel? Kirim <b>cuma ke port itu</b>. Lebih cepat dan lebih aman.</p></div>
+    <div class="card host flat"><span class="tag">3. Flood</span><p>Tujuannya <b>broadcast</b> atau <b>belum dikenal</b> (unknown unicast)? Kirim ke <b>semua port kecuali port asal</b>.</p></div>
+  </div>
+  <p class="prose">Satu aturan tambahan: kalau MAC tujuan tercatat di <b>port yang sama</b> dengan port asal frame, frame <b>dibuang (filter)</b> karena tujuannya sudah ada di sisi itu.</p>
+  <div class="card">
+    <h3>Simulator: 2 switch, 4 PC</h3>
+    <p>PC-A dan PC-B tersambung ke SW1, PC-C dan PC-D ke SW2. SW1 dan SW2 terhubung lewat port Gi0/1. Ikuti misinya dulu: <b>tebak</b> apa yang dilakukan switch, baru lihat frame-nya jalan.</p>
+    <div class="ctrl"><label for="macMode">MAC yang dipakai</label><select id="macMode"><option value="simple">Mudah dibaca (aaaa.0000.000a, ...)</option><option value="real">Seperti MAC sungguhan (3c52.8214.0a1f, ...)</option></select></div>
+    <div id="mission" class="vstep" aria-live="polite"></div>
+    <div id="swSvg"></div>
+    <div class="ctrl" id="freeCtrl">
+      <label for="fSrc">Dari</label><select id="fSrc"><option value="A">PC-A</option><option value="B">PC-B</option><option value="C">PC-C</option><option value="D">PC-D</option></select>
+      <label for="fDst">Ke</label><select id="fDst"><option value="A">PC-A</option><option value="B" selected>PC-B</option><option value="C">PC-C</option><option value="D">PC-D</option><option value="BC">Broadcast (FFFF.FFFF.FFFF)</option></select>
+      <button class="btn primary" type="button" id="fSend">Kirim frame</button>
+      <button class="btn small" type="button" id="fClear1">clear mac table SW1</button>
+      <button class="btn small" type="button" id="fClear2">clear mac table SW2</button>
+    </div>
+    <div class="tables2" id="macTables"></div>
+    <ol class="log" id="swLog" aria-live="polite"></ol>
+  </div>
+  <div class="card flat">
+    <h3>Di switch Cisco sungguhan atau Packet Tracer</h3>
+    <p>Command untuk melihat dan mengosongkan tabel yang sama:</p>
+    <pre class="cli">SW1#show mac address-table dynamic
+SW1#clear mac address-table dynamic</pre>
+    <p style="margin-top:10px">Entri MAC lama dihapus otomatis setelah lama nggak terlihat (default Cisco 300 detik). Di lab, setelah di-clear, tabel kosong lagi sampai ada traffic baru. Coba buktikan pakai tombol clear di simulator.</p>
+  </div>
+  <div class="quiz" data-quiz="L5"></div>
+  <div class="lv-nav"><a class="btn" href="#L4">Level 4</a><a class="btn primary" href="#L6">Lanjut ke Level 6: Hitung Domain</a></div>
+</section>
+
+<!-- L6 -->
+<section class="level" id="L6" aria-labelledby="h-L6" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">6</div><div><p class="lv-kicker">Level 6 · Domain</p><h2 id="h-L6">Hitung collision domain &amp; broadcast domain</h2></div></div>
+  <p class="lead">Soal klasik ujian: "Ada berapa collision domain dan broadcast domain di gambar ini?" Pakai 3 aturan ini:</p>
+  <div class="grid3">
+    <div class="card host flat"><span class="tag">Hub</span><p>Semua port hub = <b>1 collision domain</b> bersama.</p></div>
+    <div class="card net flat"><span class="tag">Switch</span><p>Tiap port switch = <b>1 collision domain</b>. Tapi seluruh switch tetap <b>1 broadcast domain</b>, karena switch meneruskan broadcast.</p></div>
+    <div class="card flat"><span class="tag">Router</span><p>Tiap interface router = <b>1 broadcast domain</b>. Router <b>tidak</b> meneruskan broadcast (default).</p></div>
+  </div>
+  <div class="card">
+    <h3>Puzzle domain</h3>
+    <div class="scen-tabs" id="domTabs" role="group" aria-label="Pilih skenario"></div>
+    <div id="domSvg"></div>
+    <form class="dom-ans" id="domForm">
+      <label>Collision domain<input type="number" id="domC" min="0" max="50"></label>
+      <label>Broadcast domain<input type="number" id="domB" min="0" max="50"></label>
+      <button class="btn primary" type="submit">Cek</button>
+      <button class="btn small" type="button" id="domShow">Tampilkan jawaban</button>
+    </form>
+    <div id="domOut" aria-live="polite"></div>
+    <div class="legend"><span><i style="background:var(--line);border-radius:50%"></i>nomor collision domain</span><span><i style="border:2.5px dashed var(--net);background:transparent"></i>batas broadcast domain</span></div>
+  </div>
+  <div class="quiz" data-quiz="L6"></div>
+  <div class="lv-nav"><a class="btn" href="#L5">Level 5</a><a class="btn primary" href="#L7">Lanjut ke Level 7: Router</a></div>
+</section>
+
+<!-- L7 -->
+<section class="level" id="L7" aria-labelledby="h-L7" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">7</div><div><p class="lv-kicker">Level 7 · Routing dasar</p><h2 id="h-L7">Router &amp; Layer 3 switch</h2></div></div>
+  <p class="lead">Router tahu jalan ke subnet-subnet di jaringan. Dia dibutuhkan untuk mengirim traffic dari satu subnet ke subnet lain. Router bekerja di Layer 3, tapi juga paham Layer 2 dan 1.</p>
+  <div class="card flat">
+    <h3>Router vs switch</h3>
+    <div class="tbl-wrap"><table><thead><tr><th scope="col"></th><th scope="col">Switch</th><th scope="col">Router</th></tr></thead><tbody>
+      <tr><td>Layer</td><td>Layer 2 (MAC)</td><td>Layer 3 (IP)</td></tr>
+      <tr><td>Tugas</td><td>Antar-host di LAN yang sama</td><td>Antar-network / subnet</td></tr>
+      <tr><td>Jenis interface</td><td>Biasanya cuma Ethernet</td><td>Ethernet, Serial, ADSL, dan lain-lain</td></tr>
+      <tr><td>Jumlah port</td><td>Banyak</td><td>Lebih sedikit</td></tr>
+      <tr class="hl"><td>Broadcast</td><td>Diteruskan</td><td>Tidak diteruskan (default)</td></tr></tbody></table></div>
+    <p style="margin-top:12px"><b>Layer 3 switch</b>: switch yang juga bisa routing antar-subnet. Tetap punya banyak port Ethernet seperti switch. Detailnya nanti di topik Inter-VLAN Routing.</p>
+  </div>
+  <div class="card">
+    <h3>Siapa yang mengantar paket ini?</h3>
+    <p>PC <span class="mono">10.1.1.10/24</span> mengirim paket. Pilih perangkat yang <b>harus</b> dilewati.</p>
+    <div id="whoGame"></div>
+  </div>
+  <div class="card">
+    <h3>Simulasi: menambah interface dan rute di router</h3>
+    <p>R1 punya G0/0 = 10.1.1.1/24 (sudah aktif). Klik perintahnya berurutan dan lihat routing table berubah. Baris yang baru muncul ditandai merah.</p>
+    <div class="ctrl" id="labBtns"></div>
+    <div id="labOut" aria-live="polite"></div>
+  </div>
+  <div class="quiz" data-quiz="L7"></div>
+  <div class="lv-nav"><a class="btn" href="#L6">Level 6</a><a class="btn primary" href="#L8">Lanjut ke Level 8: Perangkat Cisco</a></div>
+</section>
+
+<!-- L8 -->
+<section class="level" id="L8" aria-labelledby="h-L8" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">8</div><div><p class="lv-kicker">Level 8 · Portofolio Cisco</p><h2 id="h-L8">Perangkat Cisco lainnya</h2></div></div>
+  <p class="lead">Selain router dan switch, Cisco punya banyak lini produk. Di ujian cukup kenal nama dan fungsinya. Kelompokkan tiap perangkat ke kategorinya.</p>
+  <div class="card">
+    <div class="match" id="sortRows"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="sortCheck">Cek</button><button class="btn small" type="button" id="sortShow">Lihat hasil per kategori</button></div>
+    <div id="sortOut"></div>
+  </div>
+  <div class="quiz" data-quiz="L8"></div>
+  <div class="lv-nav"><a class="btn" href="#L7">Level 7</a><a class="btn primary" href="#L9">Masuk Arena Latihan</a></div>
+</section>
+
+<!-- L9 -->
+<section class="level" id="L9" aria-labelledby="h-L9" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">9</div><div><p class="lv-kicker">Level 9 · Arena</p><h2 id="h-L9">Arena latihan</h2></div></div>
+  <p class="lead">Soal acak dari semua level. Target <b>5 jawaban benar</b> untuk menyelesaikan level ini. Setelah itu, praktikkan command-nya di Packet Tracer: <span class="mono">show mac address-table</span>, <span class="mono">show ip interface brief</span>, dan <span class="mono">show ip route</span>.</p>
+  <div class="card">
+    <div class="arena-top">
+      <label for="aMode"><b>Jenis soal</b></label>
+      <select id="aMode">
+        <option value="mix">Campur semua</option>
+        <option value="sw">Keputusan switch (forward, flood, filter)</option>
+        <option value="dom">Hitung domain</option>
+        <option value="cab">Jenis kabel</option>
+        <option value="mac">MAC address</option>
+        <option value="lay">Layer &amp; perangkat</option>
+        <option value="std">Standar &amp; media</option>
+      </select>
+      <div class="score"><span id="aScore">Benar 0/0</span><span id="aStreak">Beruntun 0</span></div>
+    </div>
+    <div class="qbox" id="aBox"></div>
+  </div>
+  <div class="lv-nav"><a class="btn" href="#L8">Level 8</a><a class="btn" href="#L0">Kembali ke Level 0</a></div>
+</section>
+
+  </main>
+</div>
+
+<footer><div class="in"><p><a id="homeLink" href="../../" hidden>Lihat semua modul CCNA Quest</a></p>Catatan belajar pribadi, disusun sambil belajar dari course <i>Cisco CCNA 200-301: The Complete Guide to Getting Certified</i> karya Neil Anderson (Udemy). Penjelasan, contoh, topologi, dan simulasi di halaman ini dibuat sendiri. MAC address di simulator adalah karangan, bukan milik perangkat nyata. Bukan materi resmi Cisco atau Udemy. Progress dan XP disimpan di browser ini saja.</div></footer>
+
+<dialog id="cheat" aria-labelledby="cheatTitle">
+  <div class="dlg-head"><h2 id="cheatTitle">Contekan Layer 1 &amp; Layer 2</h2><button class="btn small" type="button" id="closeCheat">Tutup</button></div>
+  <div class="dlg-body">
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Topik</th><th scope="col">Yang wajib ingat</th></tr></thead><tbody>
+      <tr><td>PDU per layer</td><td>L4 segment, L3 packet, L2 frame, L1 bit</td></tr>
+      <tr><td>Frame Ethernet</td><td>Preamble+SFD, MAC tujuan, MAC sumber, Type, Data (46-1500), FCS</td></tr>
+      <tr><td>MAC</td><td>48 bit hex. 24 bit OUI (IEEE) + 24 bit dari vendor. Broadcast FFFF.FFFF.FFFF</td></tr>
+      <tr><td>UTP</td><td>RJ-45, maks 100 m. Cat5 100M, Cat5e 1G, Cat6/6a/7 10G, Cat8 40G</td></tr>
+      <tr><td>Kabel</td><td>Beda kelompok = straight. Sama kelompok = crossover. Auto MDI-X menukar otomatis</td></tr>
+      <tr><td>Fiber</td><td>Single mode: jauh, bandwidth tinggi, mahal. Multimode: lebih murah, lebih dekat</td></tr>
+      <tr><td>Hub</td><td>L1, half-duplex, 1 collision domain, CSMA/CD</td></tr>
+      <tr><td>Switch</td><td>L2, full-duplex, 1 collision domain per port, 1 broadcast domain</td></tr>
+      <tr><td>Switch logic</td><td>Belajar dari MAC sumber. Tujuan dikenal: forward. Broadcast/unknown: flood. Port sama: filter</td></tr>
+      <tr><td>Router</td><td>L3, 1 broadcast domain per interface, tidak meneruskan broadcast</td></tr>
+      <tr><td>Interface router</td><td>Default shutdown. Perlu <span class="mono">no shutdown</span>. Port switch aktif secara default</td></tr>
+      <tr><td>Command</td><td class="mono">show mac address-table dynamic, show ip interface brief, show ip route</td></tr>
+    </tbody></table></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="app"></script>
+</body>
+</html>
