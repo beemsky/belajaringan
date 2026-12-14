@@ -37,38 +37,57 @@ def font_css() -> str:
     return "\n".join(out)
 
 def roadmap_html() -> str:
-    """Roadmap section course (src/landing/roadmap.json) dirender jadi diagram alur statis:
-    satu jalur utama, node per minggu, dan section bercabang kiri-kanan.
-    Detail tiap section ikut ditulis di HTML (disembunyikan), lalu dibuka di panel oleh JavaScript.
+    """Roadmap section course (src/landing/roadmap.json) dirender jadi peta level ala game:
+    tiap minggu = dunia, tiap section = level di jalur berkelok, dan boss di ujung tiap dunia.
+    Detail section dan boss ikut ditulis di HTML (disembunyikan) lalu dibuka di panel oleh JavaScript.
     Semua teks di-escape."""
+    import sys
+    sys.path.insert(0, str(ROOT / "src/landing"))
+    from art import boss_svg, AVATAR
+
     e = lambda t: htmlmod.escape(str(t), quote=True)
     check = ('<svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
-             '<path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" '
+             '<path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" '
              'stroke-linecap="round" stroke-linejoin="round"/></svg>')
     data = json.loads((ROOT / "src/landing/roadmap.json").read_text(encoding="utf-8"))
-    out = ['<ol class="flow">']
+    colors = ["or", "gr", "bl", "br", "or", "gr"]
+    zig = [0, 1, 2, 1, 0, 3, 4, 3]  # kelas posisi: 0 tengah, 1/2 kanan, 3/4 kiri
+
+    def boss_block(wi, b, label, scope):
+        assert b["id"] in ("router", "terminal", "switch", "loop", "firewall", "ap", "rack"), b
+        return (f'<li class="lvl boss-lvl">'
+                f'<button type="button" class="boss-btn" data-boss="{wi}" data-scope="{e(scope)}" '
+                f'aria-haspopup="dialog" aria-controls="rmPanel">'
+                f'<span class="boss-tag">Boss {e(label)}</span>{boss_svg(b["id"])}'
+                f'<span class="boss-name">{e(b["name"])}</span>'
+                f'<span class="hp"><span class="hp-bar"><i></i></span><span class="hp-t">HP</span></span>'
+                f'<span class="stamp" aria-hidden="true">Kalah</span><span class="sr bst"></span></button>'
+                f'<div class="boss-info" id="boss-{wi}" hidden>'
+                f'<p class="wk">Boss {e(label)}</p><h3>{e(b["name"])}</h3>'
+                f'<div class="boss-big">{boss_svg(b["id"], "boss-art big")}</div>'
+                f'<p class="taunt">{e(b["line"])}</p></div></li>')
+
+    out = ['<ol class="worlds">']
     for wi, w in enumerate(data["weeks"], 1):
         n = len(w["secs"])
-        note = f'<span class="wk-note">{e(w["note"])}</span>' if w.get("note") else ""
-        out.append(f'<li class="week" data-week="{wi}">'
-                   f'<div class="wk-node"><span class="wk">{e(w["label"])}</span>'
+        c = colors[(wi - 1) % len(colors)]
+        note = f'<p class="wk-note">{e(w["note"])}</p>' if w.get("note") else ""
+        out.append(f'<li class="world w-{c}" data-week="{wi}">'
+                   f'<div class="world-head"><p class="wk">Dunia {wi} &middot; {e(w["label"])}</p>'
                    f'<h3>{e(w["title"])}</h3>'
-                   f'<span class="wk-count"><span class="cnt">0</span> dari {n} section</span>{note}</div>'
-                   '<ol class="branch">')
-        for s in w["secs"]:
+                   f'<p class="wk-count"><span class="cnt">0</span> dari {n} level selesai</p>{note}</div>'
+                   '<div class="lvmap"><svg class="lvroad" aria-hidden="true" focusable="false"></svg><ol class="lvls">')
+        for i, s in enumerate(w["secs"]):
             num = s["n"]
             assert re.fullmatch(r"\d{2}", num), s
             tags, meta = [], []
-            cls = "sec"
             if s.get("mod"):
                 m = s["mod"]
                 assert m["c"] in ("or", "gr", "bl") and m["href"].startswith("modules/"), m
-                cls += " has-mod " + m["c"]
-                tags.append(f'<span class="tg modtag">{e(m["name"])}</span>')
+                tags.append(f'<span class="tg modtag {m["c"]}">{e(m["name"])}</span>')
                 meta.append(f'<a class="modlink {m["c"]}" href="{e(m["href"])}"><i aria-hidden="true"></i>'
                             f'Buka {e(m["name"])}, {e(m["part"])}</a>')
             if s.get("soon"):
-                cls += " soon"
                 tags.append('<span class="tg">modul disusun</span>')
                 meta.append(f'<p class="soon">Modul {e(s["soon"])} sedang disusun.</p>')
             if s.get("lab"):
@@ -76,19 +95,25 @@ def roadmap_html() -> str:
                 meta.insert(0, '<p class="lab">Ada lab Packet Tracer di folder section ini.</p>')
             en = "" if s["en"] == s["t"] else f'<p class="en" lang="en">{e(s["en"])}</p>'
             out.append(
-                f'<li class="{cls}" data-sec="{num}">'
+                f'<li class="lvl z{zig[i % len(zig)]}" data-sec="{num}">'
                 f'<button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="{num}">'
-                f'<span class="n">{num}</span><span class="t">{e(s["t"])}</span>'
-                f'<span class="tgs">{"".join(tags)}</span>{check}'
-                f'<span class="sr st">, belum ditandai</span></button>'
+                f'<span class="orb"><span class="n">{num}</span>{check}</span>'
+                f'<span class="lbl"><span class="t">{e(s["t"])}</span><span class="tgs">{"".join(tags)}</span></span>'
+                f'<span class="sr st">, belum selesai</span></button>'
                 f'<div class="node-info" id="info-{num}" hidden>'
-                f'<p class="wk">Section {num} &middot; {e(w["label"])}</p>'
+                f'<p class="wk">Dunia {wi} &middot; Level {num}</p>'
                 f'<h3>{e(s["t"])}</h3>{en}<p class="topics">{e(s["topics"])}</p>{"".join(meta)}</div>'
                 '</li>')
-        out.append('</ol></li>')
-    out.append('<li class="week final"><div class="wk-node end"><span class="wk">Minggu 7</span>'
-               '<h3>Review dan ujian</h3></div></li>')
+        out.append(boss_block(wi, w["boss"], f"Dunia {wi}", "week"))
+        out.append('</ol></div></li>')
+    f = data["final"]
+    out.append(f'<li class="world w-ink final" data-week="final">'
+               f'<div class="world-head"><p class="wk">Dunia terakhir &middot; {e(f["label"])}</p>'
+               f'<h3>{e(f["title"])}</h3></div>'
+               '<div class="lvmap"><svg class="lvroad" aria-hidden="true" focusable="false"></svg><ol class="lvls">'
+               + boss_block("final", f["boss"], "terakhir", "all") + '</ol></div></li>')
     out.append('</ol>')
+    out.append(f'<span class="you" id="you" hidden>{AVATAR}<span class="you-t">Kamu</span></span>')
     return "\n".join(out)
 
 

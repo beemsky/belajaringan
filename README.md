@@ -15,7 +15,7 @@ Bisa dibuka di https://beemsky.github.io/belajaringan/
 
 Tiap modul dibagi jadi 10 level dengan kuis kecil di akhir level. Progress disimpan di browser masing-masing pengunjung.
 
-Halaman depan juga berisi roadmap 37 section course dalam bentuk diagram alur: satu jalur utama dengan tahap per minggu (mengikuti contoh jadwal 7 minggu dari course), dan section bercabang ke kiri dan kanan. Klik sebuah section untuk melihat topiknya, membuka modul yang membahasnya, atau menandainya sudah dipelajari. Datanya ada di `src/landing/roadmap.json`.
+Halaman depan juga berisi peta level CCNA, roadmap 37 section course yang dibuat seperti peta game. Tiap minggu dari contoh jadwal 7 minggu di course jadi satu dunia, tiap section jadi level di jalur berkelok, dan di ujung tiap dunia ada boss berbentuk perangkat jaringan (router, terminal, switch, kabel UTP, firewall, access point, dan rak server sebagai bos terakhir). HP boss turun setiap kali level di dunianya ditandai selesai. Karakter boss digambar sendiri sebagai SVG di `src/landing/art.py`.
 
 ![Mengatur subnet mask](docs/screenshots/subnet-quest-mask.png)
 ![Simulasi VLSM](docs/screenshots/subnet-quest-vlsm.png)
@@ -36,7 +36,7 @@ Soal keamanan (Content Security Policy, validasi input, dan pengujiannya) saya t
 index.html              halaman depan (hasil build)
 modules/                hasil build, satu file HTML per materi
 src/
-  landing/              template.html + landing.css + roadmap.json
+  landing/              template.html + landing.css + roadmap.json + art.py (karakter boss)
   shared/base.css       gaya dasar yang dipakai bersama
   shared/fonts/         Atkinson Hyperlegible (woff2) + OFL.txt
   subnet-quest/         template.html + app.js

@@ -69,25 +69,31 @@
   </section>
 
   <section class="roadmap" aria-labelledby="h-road">
-    <h2 id="h-road">Roadmap belajar</h2>
-    <p class="rm-intro">Isinya 37 section materi dari course (section 1 dan 2 cuma pengantar), dikelompokkan per minggu mengikuti contoh jadwal 7 minggu dari course. Ikuti jalurnya dari atas ke bawah. Klik sebuah section untuk melihat topiknya, membuka modulnya, atau menandainya sudah dipelajari. Tandanya tersimpan di browser ini saja.</p>
+    <h2 id="h-road">Peta level CCNA</h2>
+    <p class="rm-intro">Roadmap ini saya susun seperti peta game. Tiap minggu dari contoh jadwal 7 minggu di course jadi satu dunia, tiap section jadi satu level (37 level, section 1 dan 2 cuma pengantar), dan di ujung tiap dunia ada boss. HP boss turun setiap kali kamu menandai level di dunianya selesai. Klik sebuah level untuk melihat topiknya, membuka modulnya, atau menandainya selesai. Tandanya tersimpan di browser ini saja.</p>
     <p class="rm-intro">Course ini mengikuti CCNA 200-301 v1.1. Hari terakhir ujian v1.1 adalah 2 Februari 2027, lalu mulai 3 Februari 2027 yang berlaku v2.0 dengan kode ujian yang sama.</p>
-    <div class="rm-bar">
-      <p class="prog rm-total"><span id="rmText">0 dari 37 section ditandai</span><span class="bar" role="progressbar" aria-label="Section yang ditandai sudah dipelajari" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0" id="rmBar"><i id="rmFill"></i></span></p>
-      <ul class="legend" aria-label="Keterangan diagram">
-        <li><span class="lg wk-sw" aria-hidden="true"></span>Tahap per minggu</li>
-        <li><span class="lg mod-sw" aria-hidden="true"></span>Sudah ada modul (warna = modulnya)</li>
-        <li><span class="lg done-sw" aria-hidden="true"></span>Sudah dipelajari</li>
-      </ul>
+    <div class="hud" aria-label="Status pemain">
+      <p class="hud-item"><span class="hud-k">Level selesai</span><span class="hud-v"><span id="hudLv">0</span>/37</span></p>
+      <p class="hud-item"><span class="hud-k">Boss kalah</span><span class="hud-v"><span id="hudBoss">0</span>/7</span></p>
+      <div class="hud-xp">
+        <span class="hud-k" id="rmText">0 dari 37 level selesai</span>
+        <span class="bar" role="progressbar" aria-labelledby="rmText" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0" id="rmBar"><i id="rmFill"></i></span>
+      </div>
+      <div class="hud-next">
+        <span class="hud-k">Berikutnya</span>
+        <span class="hud-nt" id="hudNext">Level 03</span>
+        <button type="button" class="btn primary" id="hudGo">Lanjutkan</button>
+      </div>
     </div>
-    <noscript><style>.node-info{display:block!important} .node{pointer-events:none}</style><p class="rm-intro">JavaScript mati, jadi detail tiap section ditampilkan langsung di bawah judulnya dan tanda centang tidak tersedia.</p></noscript>
+    <noscript><style>.node-info,.boss-info{display:block!important} .node,.boss-btn{pointer-events:none}</style><p class="rm-intro">JavaScript mati, jadi detail tiap level ditampilkan langsung di peta dan tanda selesai tidak tersedia.</p></noscript>
 <!-- ROADMAP -->
     <p class="rm-end">Contoh jadwal di course menyisakan akhir minggu 6 dan seluruh minggu 7 untuk mengulang materi sebelum ujian. Flashcard Anki dan lab Packet Tracer dari course paling berguna di tahap ini.</p>
     <dialog id="rmPanel" class="rm-panel" aria-labelledby="rmPanelTitle">
       <div class="rm-panel-in">
         <button type="button" class="btn rm-close" id="rmClose">Tutup</button>
         <div id="rmBody"></div>
-        <label class="done"><input type="checkbox" id="rmDone"><span>Sudah dipelajari</span></label>
+        <label class="done" id="rmDoneLbl"><input type="checkbox" id="rmDone"><span>Level selesai</span></label>
+        <p class="rm-msg" id="rmMsg" aria-live="polite"></p>
       </div>
     </dialog>
   </section>
@@ -108,30 +114,82 @@
     document.getElementById(txt).textContent=c+' dari 10 level selesai';}
   prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2');
 
-  /* Roadmap. Data dari localStorage tidak dipercaya: hanya nomor section yang ada di halaman ini yang dipakai. */
-  var KEY='ccnaRoadmap.v1', nodes=[].slice.call(document.querySelectorAll('.flow .node')), done={}, valid={}, current=null;
-  nodes.forEach(function(b){valid[b.getAttribute('data-sec')]=true;});
-  var o=read(KEY); if(o&&o.done&&typeof o.done==='object') Object.keys(valid).forEach(function(k){ if(o.done[k]===true) done[k]=true; });
+  /* Peta level. Data dari localStorage tidak dipercaya: hanya nomor level yang ada di halaman ini yang dipakai.
+     Semua teks dinamis ditulis lewat textContent. */
+  var KEY='ccnaRoadmap.v1', nodes=[].slice.call(document.querySelectorAll('.worlds .node')), bossBtns=[].slice.call(document.querySelectorAll('.boss-btn'));
+  var done={}, valid={}, order=[], title={}, worldOf={}, current=null, opener=null;
+  nodes.forEach(function(b){var k=b.getAttribute('data-sec'); valid[k]=true; order.push(k);
+    title[k]=b.querySelector('.t').textContent; worldOf[k]=b.closest('.world').getAttribute('data-week');});
+  var o=read(KEY); if(o&&o.done&&typeof o.done==='object') order.forEach(function(k){ if(o.done[k]===true) done[k]=true; });
   function save(){try{localStorage.setItem(KEY,JSON.stringify({done:done}));}catch(e){}}
-  function render(){var total=0;
-    [].slice.call(document.querySelectorAll('.flow .week')).forEach(function(w){var bs=[].slice.call(w.querySelectorAll('.node')), c=0;
-      bs.forEach(function(b){var on=!!done[b.getAttribute('data-sec')]; b.parentNode.classList.toggle('is-done',on);
-        b.querySelector('.st').textContent=on?', sudah dipelajari':', belum ditandai'; if(on) c++;});
-      total+=c; var cnt=w.querySelector('.cnt'); if(cnt) cnt.textContent=String(c); if(bs.length) w.classList.toggle('complete',c===bs.length);});
-    var n=nodes.length; document.getElementById('rmText').textContent=total+' dari '+n+' section ditandai';
-    document.getElementById('rmFill').style.width=(n?total/n*100:0)+'%'; document.getElementById('rmBar').setAttribute('aria-valuenow',String(total));}
-  var dlg=document.getElementById('rmPanel'), body=document.getElementById('rmBody'), box=document.getElementById('rmDone'), opener=null;
-  function openPanel(b){var k=b.getAttribute('data-sec'), info=document.getElementById('info-'+k); if(!info||!valid[k]) return;
+  function secsOf(w){return order.filter(function(k){return w==='final'||worldOf[k]===w;});}
+  function bossName(w){var el=document.querySelector('.boss-btn[data-boss="'+w+'"] .boss-name'); return el?el.textContent:'Boss';}
+  function hpOf(w){var s=secsOf(w), r=s.filter(function(k){return !done[k];}).length; return {hp:r,max:s.length};}
+  function nextSec(){for(var i=0;i<order.length;i++){ if(!done[order[i]]) return order[i]; } return null;}
+  var NS='http://www.w3.org/2000/svg';
+  function drawRoads(){
+    [].slice.call(document.querySelectorAll('.worlds .lvmap')).forEach(function(m){
+      var svg=m.querySelector('.lvroad'), r=m.getBoundingClientRect(), pts=[], doneUpTo=-1, broken=false;
+      [].slice.call(m.querySelectorAll('.lvls > li')).forEach(function(li,idx){
+        var t=li.querySelector('.orb')||li.querySelector('.boss-art'); if(!t) return; var b=t.getBoundingClientRect();
+        pts.push([b.left+b.width/2-r.left, b.top+b.height/2-r.top]);
+        var ok=li.classList.contains('is-done')||li.classList.contains('defeated'); if(ok&&!broken) doneUpTo=pts.length-1; else broken=true;});
+      svg.setAttribute('width',String(r.width)); svg.setAttribute('height',String(r.height)); svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+      function pathFor(n){ if(n<1) return ''; var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+        for(var i=1;i<=n;i++){var a=pts[i-1], c=pts[i], my=(a[1]+c[1])/2; d+=' C'+a[0].toFixed(1)+' '+my.toFixed(1)+' '+c[0].toFixed(1)+' '+my.toFixed(1)+' '+c[0].toFixed(1)+' '+c[1].toFixed(1);} return d;}
+      var full=pathFor(pts.length-1), prog=pathFor(doneUpTo<0?-1:Math.min(doneUpTo+1,pts.length-1));
+      var nodesSvg=[['road-base',full],['road-dash',full],['road-done',prog]].map(function(x){var p=document.createElementNS(NS,'path'); p.setAttribute('class',x[0]); p.setAttribute('d',x[1]||'M0 0'); return p;});
+      svg.replaceChildren.apply(svg,nodesSvg);
+    });
+  }
+  function render(){var total=0, beaten=0;
+    nodes.forEach(function(b){var k=b.getAttribute('data-sec'), on=!!done[k]; b.parentNode.classList.toggle('is-done',on);
+      b.querySelector('.st').textContent=on?', selesai':', belum selesai'; if(on) total++;});
+    [].slice.call(document.querySelectorAll('.worlds .world')).forEach(function(w){var id=w.getAttribute('data-week'), h=hpOf(id);
+      var cnt=w.querySelector('.cnt'); if(cnt) cnt.textContent=String(h.max-h.hp);
+      var bb=w.querySelector('.boss-btn'), li=bb.parentNode, dead=h.hp===0; li.classList.toggle('defeated',dead); w.classList.toggle('complete',dead); if(dead) beaten++;
+      bb.querySelector('.hp-bar i').style.width=(h.max?h.hp/h.max*100:0)+'%';
+      bb.querySelector('.hp-t').textContent=dead?'HP 0, kalah':'HP '+h.hp+'/'+h.max;
+      bb.querySelector('.bst').textContent=dead?', sudah dikalahkan':', HP '+h.hp+' dari '+h.max;});
+    var n=order.length; document.getElementById('rmText').textContent=total+' dari '+n+' level selesai';
+    document.getElementById('rmFill').style.width=(n?total/n*100:0)+'%'; document.getElementById('rmBar').setAttribute('aria-valuenow',String(total));
+    document.getElementById('hudLv').textContent=String(total); document.getElementById('hudBoss').textContent=String(beaten);
+    var nx=nextSec(), you=document.getElementById('you'), target;
+    document.getElementById('hudNext').textContent=nx?('Level '+nx+' · '+title[nx]):'Semua level selesai. Tinggal bos terakhir: ujiannya.';
+    target=nx?document.querySelector('.lvl[data-sec="'+nx+'"]'):document.querySelector('.boss-btn[data-boss="final"]').parentNode;
+    if(target&&you.parentNode!==target) target.insertBefore(you,target.firstChild); you.hidden=false;
+    drawRoads();
+  }
+  var dlg=document.getElementById('rmPanel'), body=document.getElementById('rmBody'), box=document.getElementById('rmDone'), lbl=document.getElementById('rmDoneLbl'), msg=document.getElementById('rmMsg');
+  function show(){ if(typeof dlg.showModal==='function'){ if(!dlg.open) dlg.showModal(); } else dlg.setAttribute('open',''); document.getElementById('rmClose').focus(); }
+  function openSec(b){var k=b.getAttribute('data-sec'), info=document.getElementById('info-'+k); if(!info||!valid[k]) return;
     current=k; opener=b; var c=info.cloneNode(true); c.removeAttribute('id'); c.hidden=false;
-    var h=c.querySelector('h3'); if(h) h.id='rmPanelTitle'; body.replaceChildren(c); box.checked=!!done[k];
-    if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');
-    document.getElementById('rmClose').focus();}
+    var h=c.querySelector('h3'); if(h) h.id='rmPanelTitle'; body.replaceChildren(c); box.checked=!!done[k]; lbl.hidden=false; msg.textContent=''; show();}
+  function openBoss(b){var w=b.getAttribute('data-boss'), info=document.getElementById('boss-'+w); if(!info) return;
+    current=null; opener=b; var c=info.cloneNode(true); c.removeAttribute('id'); c.hidden=false;
+    var h=c.querySelector('h3'); if(h) h.id='rmPanelTitle'; var st=hpOf(w), p=document.createElement('p'); p.className='hp-line';
+    p.textContent=st.hp===0?'Sudah kalah. Semua level di dunia ini selesai.':'HP '+st.hp+' dari '+st.max+'. Selesaikan level berikut untuk mengalahkannya:'; c.appendChild(p);
+    if(st.hp>0){var ul=document.createElement('ul'); ul.className='todo';
+      secsOf(w).filter(function(k){return !done[k];}).forEach(function(k){var li=document.createElement('li'), bt=document.createElement('button');
+        bt.type='button'; bt.className='todo-btn'; bt.textContent='Level '+k+' · '+title[k];
+        bt.addEventListener('click',function(){openSec(document.querySelector('.node[data-sec="'+k+'"]'));}); li.appendChild(bt); ul.appendChild(li);});
+      c.appendChild(ul);}
+    body.replaceChildren(c); lbl.hidden=true; msg.textContent=''; show();}
   function closePanel(){ if(dlg.open){ if(typeof dlg.close==='function') dlg.close(); else dlg.removeAttribute('open'); } }
-  nodes.forEach(function(b){b.addEventListener('click',function(){openPanel(b);});});
+  nodes.forEach(function(b){b.addEventListener('click',function(){openSec(b);});});
+  bossBtns.forEach(function(b){b.addEventListener('click',function(){openBoss(b);});});
+  document.getElementById('hudGo').addEventListener('click',function(){var nx=nextSec(), b=nx?document.querySelector('.node[data-sec="'+nx+'"]'):document.querySelector('.boss-btn[data-boss="final"]');
+    b.scrollIntoView({block:'center'}); if(nx) openSec(b); else openBoss(b);});
   document.getElementById('rmClose').addEventListener('click',closePanel);
   dlg.addEventListener('click',function(ev){ if(ev.target===dlg) closePanel(); });
-  dlg.addEventListener('close',function(){ current=null; if(opener) opener.focus(); });
-  box.addEventListener('change',function(){ if(!current) return; if(box.checked) done[current]=true; else delete done[current]; save(); render(); });
+  dlg.addEventListener('close',function(){ current=null; if(opener&&document.contains(opener)) opener.focus(); });
+  box.addEventListener('change',function(){ if(!current) return; var k=current, w=worldOf[k];
+    if(box.checked) done[k]=true; else delete done[k]; save(); render();
+    var st=hpOf(w), nm=bossName(w);
+    msg.textContent=box.checked?(st.hp===0?nm+' kalah! Dunia '+w+' selesai.':'Serangan kena. HP '+nm+' tinggal '+st.hp+' dari '+st.max+'.')
+                               :'Tanda dibatalkan. HP '+nm+' naik lagi jadi '+st.hp+'.';});
+  if(typeof ResizeObserver==='function'){ var t=null; new ResizeObserver(function(){ clearTimeout(t); t=setTimeout(drawRoads,60); }).observe(document.querySelector('.worlds')); }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawRoads);
   render();
 })();
 </script>
