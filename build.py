@@ -37,40 +37,57 @@ def font_css() -> str:
     return "\n".join(out)
 
 def roadmap_html() -> str:
-    """Daftar section course (src/landing/roadmap.json) dirender jadi HTML statis,
-    supaya roadmap tetap terbaca walau JavaScript mati. Semua teks di-escape."""
+    """Roadmap section course (src/landing/roadmap.json) dirender jadi diagram alur statis:
+    satu jalur utama, node per minggu, dan section bercabang kiri-kanan.
+    Detail tiap section ikut ditulis di HTML (disembunyikan), lalu dibuka di panel oleh JavaScript.
+    Semua teks di-escape."""
     e = lambda t: htmlmod.escape(str(t), quote=True)
+    check = ('<svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
+             '<path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" '
+             'stroke-linecap="round" stroke-linejoin="round"/></svg>')
     data = json.loads((ROOT / "src/landing/roadmap.json").read_text(encoding="utf-8"))
-    out = ['<ol class="weeks">']
+    out = ['<ol class="flow">']
     for wi, w in enumerate(data["weeks"], 1):
         n = len(w["secs"])
-        out.append(f'<li class="week" data-week="{wi}"><div class="week-head">'
-                   f'<span class="dot" aria-hidden="true"></span>'
-                   f'<p class="wk">{e(w["label"])}</p><h3>{e(w["title"])}</h3>'
-                   f'<p class="wk-count"><span class="cnt">0</span> dari {n} section ditandai</p></div>')
-        if w.get("note"):
-            out.append(f'<p class="wk-note">{e(w["note"])}</p>')
-        out.append('<ol class="secs">')
+        note = f'<span class="wk-note">{e(w["note"])}</span>' if w.get("note") else ""
+        out.append(f'<li class="week" data-week="{wi}">'
+                   f'<div class="wk-node"><span class="wk">{e(w["label"])}</span>'
+                   f'<h3>{e(w["title"])}</h3>'
+                   f'<span class="wk-count"><span class="cnt">0</span> dari {n} section</span>{note}</div>'
+                   '<ol class="branch">')
         for s in w["secs"]:
-            assert re.fullmatch(r"\d{2}", s["n"]), s
-            en = "" if s["en"] == s["t"] else f' <span class="en" lang="en">{e(s["en"])}</span>'
-            meta = []
-            if s.get("lab"):
-                meta.append('<span class="lab">Ada lab Packet Tracer</span>')
+            num = s["n"]
+            assert re.fullmatch(r"\d{2}", num), s
+            tags, meta = [], []
+            cls = "sec"
             if s.get("mod"):
                 m = s["mod"]
                 assert m["c"] in ("or", "gr", "bl") and m["href"].startswith("modules/"), m
+                cls += " has-mod " + m["c"]
+                tags.append(f'<span class="tg modtag">{e(m["name"])}</span>')
                 meta.append(f'<a class="modlink {m["c"]}" href="{e(m["href"])}"><i aria-hidden="true"></i>'
-                            f'{e(m["name"])}, {e(m["part"])}</a>')
+                            f'Buka {e(m["name"])}, {e(m["part"])}</a>')
             if s.get("soon"):
-                meta.append(f'<span class="soon">Modul {e(s["soon"])} sedang disusun</span>')
-            meta_html = f'<p class="meta">{"".join(meta)}</p>' if meta else ""
-            out.append(f'<li class="sec"><span class="sec-n" aria-hidden="true">{s["n"]}</span>'
-                       f'<div class="sec-body"><h4><span class="sr">Section {s["n"]}: </span>{e(s["t"])}{en}</h4>'
-                       f'<p class="topics">{e(s["topics"])}</p>{meta_html}</div>'
-                       f'<label class="done"><input type="checkbox" data-sec="{s["n"]}">'
-                       f'<span>Sudah dipelajari</span></label></li>')
+                cls += " soon"
+                tags.append('<span class="tg">modul disusun</span>')
+                meta.append(f'<p class="soon">Modul {e(s["soon"])} sedang disusun.</p>')
+            if s.get("lab"):
+                tags.append('<span class="tg">lab</span>')
+                meta.insert(0, '<p class="lab">Ada lab Packet Tracer di folder section ini.</p>')
+            en = "" if s["en"] == s["t"] else f'<p class="en" lang="en">{e(s["en"])}</p>'
+            out.append(
+                f'<li class="{cls}" data-sec="{num}">'
+                f'<button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="{num}">'
+                f'<span class="n">{num}</span><span class="t">{e(s["t"])}</span>'
+                f'<span class="tgs">{"".join(tags)}</span>{check}'
+                f'<span class="sr st">, belum ditandai</span></button>'
+                f'<div class="node-info" id="info-{num}" hidden>'
+                f'<p class="wk">Section {num} &middot; {e(w["label"])}</p>'
+                f'<h3>{e(s["t"])}</h3>{en}<p class="topics">{e(s["topics"])}</p>{"".join(meta)}</div>'
+                '</li>')
         out.append('</ol></li>')
+    out.append('<li class="week final"><div class="wk-node end"><span class="wk">Minggu 7</span>'
+               '<h3>Review dan ujian</h3></div></li>')
     out.append('</ol>')
     return "\n".join(out)
 

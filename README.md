@@ -15,7 +15,7 @@ Bisa dibuka di https://beemsky.github.io/belajaringan/
 
 Tiap modul dibagi jadi 10 level dengan kuis kecil di akhir level. Progress disimpan di browser masing-masing pengunjung.
 
-Halaman depan juga berisi roadmap 37 section course, dikelompokkan per minggu mengikuti contoh jadwal 7 minggu dari course. Tiap section bisa dicentang setelah dipelajari, dan section yang sudah punya modul langsung menaut ke level yang membahasnya. Datanya ada di `src/landing/roadmap.json`.
+Halaman depan juga berisi roadmap 37 section course dalam bentuk diagram alur: satu jalur utama dengan tahap per minggu (mengikuti contoh jadwal 7 minggu dari course), dan section bercabang ke kiri dan kanan. Klik sebuah section untuk melihat topiknya, membuka modul yang membahasnya, atau menandainya sudah dipelajari. Datanya ada di `src/landing/roadmap.json`.
 
 ![Mengatur subnet mask](docs/screenshots/subnet-quest-mask.png)
 ![Simulasi VLSM](docs/screenshots/subnet-quest-vlsm.png)

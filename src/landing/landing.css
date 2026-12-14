@@ -36,41 +36,70 @@
 .prog .bar i{display:block;height:100%;width:0}
 .mod.or .prog .bar i{background:var(--wire-or)}
 .mod.gr .prog .bar i{background:var(--wire-gr)}
-/* Roadmap: garis vertikal netral menyambung tahap per minggu (alur belajar, dibaca dari atas ke bawah).
-   Titik tiap minggu terisi penuh begitu semua section di minggu itu dicentang, jadi titik menandai status nyata.
-   Tautan modul memakai warna kabel modul tersebut, sama dengan daftar modul di atas. */
+/* Roadmap sebagai diagram alur (gaya roadmap.sh): satu jalur utama di tengah, node gelap per minggu di atas jalur,
+   section bercabang kiri-kanan dengan konektor putus-putus. Pinggir kiri tebal berwarna hanya muncul di section
+   yang punya modul, dan warnanya warna kabel modul itu (dijelaskan di keterangan). Hijau = sudah dipelajari. */
 .rm-intro{max-width:68ch;color:var(--muted);margin:0 0 10px}
-.rm-total{margin:16px 0 8px}
+.rm-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin:16px 0 0}
+.rm-total{margin:0}
 .rm-total .bar{width:200px}
 .rm-total .bar i{background:var(--ink)}
-.weeks{list-style:none;margin:24px 0 0;padding:0}
-.week{position:relative;padding:0 0 28px 40px}
-.week::before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--rule)}
-.week .dot{position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;border:2px solid var(--edge);background:var(--surface);box-sizing:border-box}
-.week.complete .dot{background:var(--ink);border-color:var(--ink)}
-.week-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline}
-.wk{grid-column:1 / -1;margin:0;font-size:.85rem;font-weight:700;color:var(--muted)}
-.week-head h3,.final h3{margin:2px 0 0;font-size:1.2rem}
-.wk-count{margin:0;font-size:.88rem;color:var(--muted);white-space:nowrap}
-.wk-note{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
-.secs{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
-.sec{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule)}
-.sec-n{font-family:var(--mono);font-weight:700;color:var(--muted);padding-top:2px}
-.sec h4{margin:0;font-size:1.02rem;line-height:1.35}
-.sec .en{font-weight:400;font-size:.85rem;color:var(--muted);margin-left:4px}
-.sec .topics{margin:4px 0 0;font-size:.93rem;max-width:62ch}
-.sec .meta{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:6px 0 0;font-size:.88rem}
-.sec .lab,.sec .soon{color:var(--muted)}
-.modlink{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-weight:700}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:8px}
+.lg{display:block;width:22px;height:14px;border-radius:3px;box-sizing:border-box}
+.lg.wk-sw{background:var(--ink)}
+.lg.mod-sw{background:var(--surface);border:2px solid var(--edge);border-left:7px solid var(--wire-or)}
+.lg.done-sw{background:var(--ok-soft);border:2px solid var(--ok)}
+.flow{list-style:none;margin:32px 0 0;padding:0;position:relative}
+.flow::before{content:"";position:absolute;left:50%;top:0;bottom:30px;width:3px;margin-left:-1.5px;background:var(--edge)}
+.week{position:relative;padding-bottom:40px}
+.wk-node{position:relative;z-index:1;max-width:420px;margin:0 auto;padding:12px 18px;text-align:center;background:var(--ink);color:var(--bg);border-radius:var(--r-lg)}
+.wk-node .wk{display:block;font-size:.82rem;font-weight:700}
+.wk-node h3{margin:2px 0 4px;font-size:1.12rem;line-height:1.3;color:inherit}
+.wk-count{display:block;font-size:.85rem}
+.wk-note{display:block;font-size:.82rem;margin-top:4px}
+.week.complete > .wk-node{box-shadow:0 0 0 4px var(--ok)}
+.wk-node.end{background:var(--surface);color:var(--ink);border:2px dashed var(--edge)}
+.branch{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);row-gap:12px}
+.sec{position:relative}
+.sec:nth-child(odd){grid-column:1}
+.sec:nth-child(even){grid-column:3}
+.sec::after{content:"";position:absolute;top:50%;width:38px;border-top:2px dashed var(--edge)}
+.sec:nth-child(odd)::after{right:-38px}
+.sec:nth-child(even)::after{left:-38px}
+.node{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin:0;padding:10px 12px;
+  text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--edge);border-radius:var(--r);cursor:pointer}
+.node:hover{background:var(--surface-2)}
+.node:active{transform:translateY(1px)}
+.node:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.node .n{font-family:var(--mono);font-weight:700;font-size:.85rem;color:var(--muted);flex:none}
+.node .t{flex:1;font-weight:700;line-height:1.3}
+.tgs{display:flex;flex:none;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.tg{font-size:.74rem;line-height:1.5;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:0 6px;white-space:nowrap}
+.ck{display:none;width:18px;height:18px;flex:none;color:var(--ok)}
+.soon .node{border-style:dashed}
+.is-done .node{background:var(--ok-soft);border-color:var(--ok)}
+.is-done .ck{display:block}
+.sec.has-mod .node{border-left-width:8px}
+.sec.or .node{border-left-color:var(--wire-or)} .sec.gr .node{border-left-color:var(--wire-gr)} .sec.bl .node{border-left-color:var(--wire-bl)}
+.rm-end{max-width:64ch;color:var(--muted);margin:14px auto 0;text-align:center}
+/* Panel detail: laci dari kanan di layar lebar, lembar dari bawah di HP. */
+dialog.rm-panel{margin:0;inset:0 0 0 auto;width:min(440px,100vw);max-width:none;height:100%;max-height:none;border:0;border-left:1px solid var(--rule);border-radius:0}
+.rm-panel-in{display:flex;flex-direction:column;gap:12px;padding:18px 22px 28px}
+.rm-close{align-self:flex-end}
+.rm-panel .wk{margin:0;font-size:.85rem;font-weight:700;color:var(--muted)}
+.rm-panel h3{margin:0;font-size:1.45rem;line-height:1.25}
+.rm-panel .en{margin:2px 0 0;color:var(--muted)}
+.rm-panel .topics{margin:12px 0 0;font-size:1.02rem}
+.rm-panel .lab,.rm-panel .soon{margin:10px 0 0;color:var(--muted)}
+.modlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:700}
 .modlink i{display:block;width:10px;height:18px;border-radius:2px}
 .modlink.or i{background:var(--wire-or)} .modlink.gr i{background:var(--wire-gr)} .modlink.bl i{background:var(--wire-bl)}
-.done{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:-10px;font-size:.88rem;color:var(--muted);cursor:pointer;white-space:nowrap}
-.done input{width:20px;height:20px;margin:0;accent-color:var(--ink);cursor:pointer;flex:none}
-.sec.is-done .done{color:var(--ink);font-weight:700}
-.sec.is-done .sec-n{color:var(--ok)}
-.final{padding-left:40px;position:relative}
-.final::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;border:2px dashed var(--edge);box-sizing:border-box}
-.final p:last-child{max-width:64ch}
+.done{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;padding:0 14px;font-weight:700;border:2px solid var(--edge);border-radius:var(--r);cursor:pointer}
+.done input{width:22px;height:22px;margin:0;accent-color:var(--ok);cursor:pointer;flex:none}
+.done:has(input:checked){background:var(--ok-soft);border-color:var(--ok)}
+.node-info{display:none}
+.rm-panel .node-info{display:block}
 .howto p{max-width:68ch}
 footer{margin-top:56px}
 footer .in{max-width:960px}
@@ -79,11 +108,16 @@ footer .in{max-width:960px}
   .wires{height:130px}
   .mod{grid-template-columns:28px minmax(0,1fr);gap:14px}
   .mod .btn{grid-column:2;justify-self:start}
-  .week{padding-left:32px}
-  .final{padding-left:32px}
-  .week-head{grid-template-columns:minmax(0,1fr)}
-  .wk-count{margin-top:2px}
-  .sec{grid-template-columns:26px minmax(0,1fr);gap:4px 10px}
-  .done{grid-column:2;margin-top:0}
   .rm-total .bar{width:120px}
+  .flow::before{left:13px;margin-left:0}
+  .wk-node{margin:0 0 0 34px;text-align:left;max-width:none}
+  .branch{grid-template-columns:minmax(0,1fr);padding-left:34px;margin-top:14px}
+  .sec:nth-child(odd),.sec:nth-child(even){grid-column:1}
+  .sec:nth-child(odd)::after,.sec:nth-child(even)::after{left:-19px;right:auto;width:19px}
+  .rm-end{text-align:left}
+  .node{flex-wrap:wrap;row-gap:6px}
+  .node .t{flex:1 1 0}
+  .tgs{order:3;flex:1 1 100%;justify-content:flex-start;padding-left:calc(2ch + 10px)}
+  .tgs:empty{display:none}
+  dialog.rm-panel{inset:auto 0 0 0;width:100%;height:auto;max-height:85vh;border-left:0;border-top:1px solid var(--rule);border-radius:var(--r-lg) var(--r-lg) 0 0}
 }

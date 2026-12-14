@@ -70,15 +70,26 @@
 
   <section class="roadmap" aria-labelledby="h-road">
     <h2 id="h-road">Roadmap belajar</h2>
-    <p class="rm-intro">Isinya 37 section materi dari course (section 1 dan 2 cuma pengantar), dikelompokkan per minggu mengikuti contoh jadwal 7 minggu dari course. Section yang sudah punya modul bisa langsung dibuka dari sini. Centang section yang sudah kamu pelajari, tandanya tersimpan di browser ini saja.</p>
+    <p class="rm-intro">Isinya 37 section materi dari course (section 1 dan 2 cuma pengantar), dikelompokkan per minggu mengikuti contoh jadwal 7 minggu dari course. Ikuti jalurnya dari atas ke bawah. Klik sebuah section untuk melihat topiknya, membuka modulnya, atau menandainya sudah dipelajari. Tandanya tersimpan di browser ini saja.</p>
     <p class="rm-intro">Course ini mengikuti CCNA 200-301 v1.1. Hari terakhir ujian v1.1 adalah 2 Februari 2027, lalu mulai 3 Februari 2027 yang berlaku v2.0 dengan kode ujian yang sama.</p>
-    <p class="prog rm-total"><span id="rmText">0 dari 37 section ditandai</span><span class="bar" role="progressbar" aria-label="Section yang ditandai sudah dipelajari" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0" id="rmBar"><i id="rmFill"></i></span></p>
-<!-- ROADMAP -->
-    <div class="final">
-      <p class="wk">Minggu 7</p>
-      <h3>Review dan ujian</h3>
-      <p>Contoh jadwal di course menyisakan akhir minggu 6 dan seluruh minggu 7 untuk mengulang materi sebelum ujian. Flashcard Anki dan lab Packet Tracer dari course paling berguna di tahap ini.</p>
+    <div class="rm-bar">
+      <p class="prog rm-total"><span id="rmText">0 dari 37 section ditandai</span><span class="bar" role="progressbar" aria-label="Section yang ditandai sudah dipelajari" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0" id="rmBar"><i id="rmFill"></i></span></p>
+      <ul class="legend" aria-label="Keterangan diagram">
+        <li><span class="lg wk-sw" aria-hidden="true"></span>Tahap per minggu</li>
+        <li><span class="lg mod-sw" aria-hidden="true"></span>Sudah ada modul (warna = modulnya)</li>
+        <li><span class="lg done-sw" aria-hidden="true"></span>Sudah dipelajari</li>
+      </ul>
     </div>
+    <noscript><style>.node-info{display:block!important} .node{pointer-events:none}</style><p class="rm-intro">JavaScript mati, jadi detail tiap section ditampilkan langsung di bawah judulnya dan tanda centang tidak tersedia.</p></noscript>
+<!-- ROADMAP -->
+    <p class="rm-end">Contoh jadwal di course menyisakan akhir minggu 6 dan seluruh minggu 7 untuk mengulang materi sebelum ujian. Flashcard Anki dan lab Packet Tracer dari course paling berguna di tahap ini.</p>
+    <dialog id="rmPanel" class="rm-panel" aria-labelledby="rmPanelTitle">
+      <div class="rm-panel-in">
+        <button type="button" class="btn rm-close" id="rmClose">Tutup</button>
+        <div id="rmBody"></div>
+        <label class="done"><input type="checkbox" id="rmDone"><span>Sudah dipelajari</span></label>
+      </div>
+    </dialog>
   </section>
 
   <section class="howto" aria-labelledby="h-how">
@@ -97,18 +108,30 @@
     document.getElementById(txt).textContent=c+' dari 10 level selesai';}
   prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2');
 
-  /* Centang roadmap. Data dari localStorage tidak dipercaya: hanya nomor section yang ada di halaman ini yang dipakai. */
-  var KEY='ccnaRoadmap.v1', boxes=[].slice.call(document.querySelectorAll('.secs input[type=checkbox]')), done={};
-  var valid={}; boxes.forEach(function(b){valid[b.getAttribute('data-sec')]=true;});
+  /* Roadmap. Data dari localStorage tidak dipercaya: hanya nomor section yang ada di halaman ini yang dipakai. */
+  var KEY='ccnaRoadmap.v1', nodes=[].slice.call(document.querySelectorAll('.flow .node')), done={}, valid={}, current=null;
+  nodes.forEach(function(b){valid[b.getAttribute('data-sec')]=true;});
   var o=read(KEY); if(o&&o.done&&typeof o.done==='object') Object.keys(valid).forEach(function(k){ if(o.done[k]===true) done[k]=true; });
   function save(){try{localStorage.setItem(KEY,JSON.stringify({done:done}));}catch(e){}}
   function render(){var total=0;
-    [].slice.call(document.querySelectorAll('.week')).forEach(function(w){var bs=[].slice.call(w.querySelectorAll('input[type=checkbox]')), c=0;
-      bs.forEach(function(b){var on=!!done[b.getAttribute('data-sec')]; b.checked=on; b.closest('.sec').classList.toggle('is-done',on); if(on) c++;});
-      total+=c; w.querySelector('.cnt').textContent=String(c); w.classList.toggle('complete',c===bs.length);});
-    var n=boxes.length; document.getElementById('rmText').textContent=total+' dari '+n+' section ditandai';
+    [].slice.call(document.querySelectorAll('.flow .week')).forEach(function(w){var bs=[].slice.call(w.querySelectorAll('.node')), c=0;
+      bs.forEach(function(b){var on=!!done[b.getAttribute('data-sec')]; b.parentNode.classList.toggle('is-done',on);
+        b.querySelector('.st').textContent=on?', sudah dipelajari':', belum ditandai'; if(on) c++;});
+      total+=c; var cnt=w.querySelector('.cnt'); if(cnt) cnt.textContent=String(c); if(bs.length) w.classList.toggle('complete',c===bs.length);});
+    var n=nodes.length; document.getElementById('rmText').textContent=total+' dari '+n+' section ditandai';
     document.getElementById('rmFill').style.width=(n?total/n*100:0)+'%'; document.getElementById('rmBar').setAttribute('aria-valuenow',String(total));}
-  boxes.forEach(function(b){b.addEventListener('change',function(){var k=b.getAttribute('data-sec'); if(b.checked) done[k]=true; else delete done[k]; save(); render();});});
+  var dlg=document.getElementById('rmPanel'), body=document.getElementById('rmBody'), box=document.getElementById('rmDone'), opener=null;
+  function openPanel(b){var k=b.getAttribute('data-sec'), info=document.getElementById('info-'+k); if(!info||!valid[k]) return;
+    current=k; opener=b; var c=info.cloneNode(true); c.removeAttribute('id'); c.hidden=false;
+    var h=c.querySelector('h3'); if(h) h.id='rmPanelTitle'; body.replaceChildren(c); box.checked=!!done[k];
+    if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');
+    document.getElementById('rmClose').focus();}
+  function closePanel(){ if(dlg.open){ if(typeof dlg.close==='function') dlg.close(); else dlg.removeAttribute('open'); } }
+  nodes.forEach(function(b){b.addEventListener('click',function(){openPanel(b);});});
+  document.getElementById('rmClose').addEventListener('click',closePanel);
+  dlg.addEventListener('click',function(ev){ if(ev.target===dlg) closePanel(); });
+  dlg.addEventListener('close',function(){ current=null; if(opener) opener.focus(); });
+  box.addEventListener('change',function(){ if(!current) return; if(box.checked) done[current]=true; else delete done[current]; save(); render(); });
   render();
 })();
 </script>
