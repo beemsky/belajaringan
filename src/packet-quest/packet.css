@@ -48,6 +48,9 @@
 #bsSum{margin-top:14px}
 #bsSum h3{font-size:1.05rem;margin:0 0 6px}
 #cliOut{max-height:320px;overflow:auto;white-space:pre-wrap}
+.ctxmap{margin:0 0 12px}
+.ctxmap summary{cursor:pointer;font-weight:700;color:var(--accent-text);min-height:32px;display:flex;align-items:center}
+.ctxmap .tbl-wrap{margin-top:6px;max-width:520px}
 
 @media (max-width: 760px){
   .qa li{grid-template-columns:minmax(0,1fr)}

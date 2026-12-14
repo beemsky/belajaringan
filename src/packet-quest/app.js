@@ -533,7 +533,12 @@ var BOSS={
 /* ================= L9: arena ================= */
 (function(){
   var A={total:0,ok:0,streak:0,done:false,q:null};
-  function mc(text,correct,wrongs,explain){wrongs=wrongs.filter(function(w,i,a){return w!==correct&&a.indexOf(w)===i;}); var opts=shuffle([correct].concat(wrongs.slice(0,3))); return {text:text,opts:opts,a:opts.indexOf(correct),explain:explain};}
+  function mc(text,correct,wrongs,explain,ctx){wrongs=wrongs.filter(function(w,i,a){return w!==correct&&a.indexOf(w)===i;}); var opts=shuffle([correct].concat(wrongs.slice(0,3))); return {text:text,opts:opts,a:opts.indexOf(correct),explain:explain,ctx:ctx||null};}
+  // Pemilik tiap alamat, supaya pilihan jawaban tidak berupa angka tanpa konteks.
+  var OWN={}; [['LP','Laptop'],['PR','Printer'],['AD','PC Admin'],['R1g0','R1 G0/0'],['R1g1','R1 G0/1'],['R1g2','R1 G0/2'],['DNS','DNS server'],['R2g0','R2 G0/0'],['R2g1','R2 G0/1'],['WEB','Server web']].forEach(function(x){OWN[NET[x[0]].ip]=x[1]; OWN[NET[x[0]].mac]=x[1];}); OWN[BC]='broadcast'; OWN['0000.0000.0000']='alamat kosong';
+  function lab(v){return OWN[v]?v+' ('+OWN[v]+')':v;}
+  function addrMap(keys,title){return h('details',{class:'ctxmap'},h('summary',null,title),h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{scope:'col'},'Perangkat'),h('th',{scope:'col'},'IP'),h('th',{scope:'col'},'MAC'))),
+    h('tbody',null,keys.map(function(k){return h('tr',null,h('td',null,OWN[NET[k].ip]),h('td',{class:'mono'},NET[k].ip),h('td',{class:'mono'},NET[k].mac));})))));}
   var N=NET;
   // segmen jalur laptop <-> server web di boss level
   var SEG=[{n:'Laptop ke R1',s:N.LP,d:N.R1g0},{n:'R1 ke R2',s:N.R1g1,d:N.R2g0},{n:'R2 ke server web',s:N.R2g1,d:N.WEB}];
@@ -544,11 +549,12 @@ var BOSS={
       var segName=back?sg.n.split(' ke ').reverse().join(' ke '):sg.n, val={smac:smac,dmac:dmac,sip:sip,dip:dip}[fld];
       var label={smac:'MAC sumber',dmac:'MAC tujuan',sip:'IP sumber',dip:'IP tujuan'}[fld];
       var pool=/mac/.test(fld)?[N.LP.mac,N.R1g0.mac,N.R1g1.mac,N.R2g0.mac,N.R2g1.mac,N.WEB.mac]:[N.LP.ip,N.WEB.ip,N.R1g0.ip,N.R1g1.ip,N.R2g0.ip,N.R2g1.ip];
-      return mc([h('span',null,(back?'Balasan HTTP dari server web ke laptop':'HTTP GET dari laptop ke server web')+', di segmen '+segName+'. '+label+'-nya adalah...')],val,shuffle(pool),
-        /mac/.test(fld)?'MAC hanya berlaku di satu segmen: sumbernya interface yang mengirim di segmen itu, tujuannya interface yang menerima.':'IP tidak berubah sepanjang jalan: '+(back?'dari 172.18.5.80 ke 192.168.30.25.':'dari 192.168.30.25 ke 172.18.5.80.'));},
+      return mc([h('span',null,'Topologi boss Level 6: Laptop (192.168.30.25) ke R1, R1 ke R2, R2 ke server web (172.18.5.80). '+(back?'Balasan HTTP dari server web ke laptop':'HTTP GET dari laptop ke server web')+', di segmen '+segName+'. '+label+'-nya adalah...')],lab(val),shuffle(pool).map(lab),
+        /mac/.test(fld)?'MAC hanya berlaku di satu segmen: sumbernya interface yang mengirim di segmen itu, tujuannya interface yang menerima.':'IP tidak berubah sepanjang jalan: '+(back?'dari 172.18.5.80 ke 192.168.30.25.':'dari 192.168.30.25 ke 172.18.5.80.'),addrMap(['LP','R1g0','R1g1','R2g0','R2g1','WEB'],'Lihat peta alamat topologi Level 6'));},
     arpf:function(){var t=ri(0,3), pair=shuffle(['LP','PR','AD']).slice(0,2), s=N[pair[0]], d=N[pair[1]];
-      if(t===0) return mc([h('span',null,s.label+' mengirim ARP request untuk '+d.ip+'. MAC tujuan frame-nya adalah...')],BC,[d.mac,s.mac,'0000.0000.0000'],'ARP request selalu broadcast.');
-      if(t===1) return mc([h('span',null,d.label+' membalas ARP request dari '+s.label+'. MAC tujuan ARP reply-nya adalah...')],s.mac,[BC,d.mac,'0000.0000.0000'],'ARP reply dikirim unicast langsung ke si penanya.');
+      var map=addrMap(['LP','PR','AD'],'Lihat alamat perangkat di subnet ini');
+      if(t===0) return mc([h('span',null,s.label+' ('+s.ip+') mengirim ARP request untuk '+d.label+' ('+d.ip+'). MAC tujuan frame-nya adalah...')],lab(BC),[lab(d.mac),lab(s.mac),lab('0000.0000.0000')],'ARP request selalu broadcast.',map);
+      if(t===1) return mc([h('span',null,d.label+' ('+d.ip+') membalas ARP request dari '+s.label+' ('+s.ip+'). MAC tujuan ARP reply-nya adalah...')],lab(s.mac),[lab(BC),lab(d.mac),lab('0000.0000.0000')],'ARP reply dikirim unicast langsung ke si penanya.',map);
       if(t===2) return mc([h('span',null,'Setelah '+s.label+' mengirim ARP request untuk '+d.ip+' dan dijawab, siapa saja yang punya entri baru di ARP cache?')],'Keduanya, '+s.label+' dan '+d.label,['Hanya '+s.label,'Hanya '+d.label,'Semua perangkat di subnet'],'Penanya menyimpan jawaban, pemilik IP mencatat penanya dari request-nya. Perangkat lain mengabaikan broadcast itu.');
       return mc([h('span',null,'Router menerima ARP request broadcast di G0/0. Apakah broadcast itu diteruskan ke G0/1?')],'Tidak, router tidak meneruskan broadcast',['Ya, ke semua interface','Ya, kalau IP yang ditanya ada di G0/1','Hanya kalau ada default route'],'Router memisahkan broadcast domain. ARP selalu berhenti di router.');},
     dns:function(){var I=[['DNS biasanya memakai protokol dan port...','UDP 53',['TCP 80','UDP 67','TCP 22'],'UDP 53, dengan TCP 53 kalau jawabannya besar.'],
@@ -569,7 +575,7 @@ var BOSS={
   };
   function newQ(){var mode=$('#aMode').value, k=mode==='mix'?pick(['arp','arp','hop','hop','arpf','dns','cmd']):mode; A.q=GEN[k](); A.done=false; render();}
   function render(){var q=A.q, box=$('#aBox');
-    box.replaceChildren(h('div',{class:'qtext',id:'aQ'},q.text), h('div',{class:'answers',role:'group','aria-labelledby':'aQ'},q.opts.map(function(o,i){return h('button',{class:'btn',type:'button',style:'justify-content:flex-start;text-align:left',onclick:function(){grade(i);}},o);})));}
+    box.replaceChildren.apply(box,[h('div',{class:'qtext',id:'aQ'},q.text), q.ctx, h('div',{class:'answers',role:'group','aria-labelledby':'aQ'},q.opts.map(function(o,i){return h('button',{class:'btn',type:'button',style:'justify-content:flex-start;text-align:left',onclick:function(){grade(i);}},o);}))].filter(Boolean));}
   function grade(i){ if(A.done) return; A.done=true; var ok=i===A.q.a; A.total++;
     if(ok){A.ok++; A.streak++; addXp(10); S.arena=(S.arena||0)+1; save(); if(S.arena>=5) clearLevel('L9');} else A.streak=0;
     $$('#aBox .answers .btn').forEach(function(b,j){b.disabled=true; if(j===A.q.a) b.classList.add('right'); else if(j===i) b.classList.add('wrong');});
