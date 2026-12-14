@@ -37,6 +37,7 @@
 .prog .bar i{display:block;height:100%;width:0}
 .mod.or .prog .bar i{background:var(--wire-or)}
 .mod.gr .prog .bar i{background:var(--wire-gr)}
+.mod.bl .prog .bar i{background:var(--wire-bl)}
 /* Peta level (gaya game). Tiap dunia = satu minggu, diberi warna kabel T568B secara bergiliran dan latar lembut
    warna yang sama supaya batas dunia terlihat. Jalan digambar JavaScript di belakang node (SVG); bagian jalan yang
    sudah dilalui diwarnai warna dunia. Bayangan bawah di tombol level dan boss dipakai sebagai tanda "bisa ditekan"

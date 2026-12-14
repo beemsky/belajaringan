@@ -58,12 +58,14 @@
         </div>
         <a class="btn primary" href="modules/frame-quest/">Buka Frame Quest</a>
       </li>
-      <li class="mod bl soon">
+      <li class="mod bl">
         <span class="swatch" aria-hidden="true"><i></i><i></i></span>
         <div class="mod-body">
           <h3>Packet Quest</h3>
-          <p>Perjalanan sebuah paket: DNS, ARP, dan apa yang berubah di tiap router. Sedang disusun.</p>
+          <p>Perjalanan sebuah paket: DNS, ARP, dan apa yang berubah di tiap router, sampai simulasi lengkap dari laptop ke server web lewat dua router.</p>
+          <p class="prog"><span id="t3">0 dari 10 level selesai</span><span class="bar" role="progressbar" aria-label="Progress Packet Quest" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="p3"></i></span></p>
         </div>
+        <a class="btn primary" href="modules/packet-quest/">Buka Packet Quest</a>
       </li>
     </ol>
   </section>
@@ -112,7 +114,7 @@
     if(o&&o.cleared&&typeof o.cleared==='object') for(var i=0;i<10;i++){ if(o.cleared['L'+i]===true) c++; }
     var b=document.getElementById(bar); b.style.width=(c*10)+'%'; b.parentNode.setAttribute('aria-valuenow',String(c));
     document.getElementById(txt).textContent=c+' dari 10 level selesai';}
-  prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2');
+  prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2'); prog('packetQuest.v1','p3','t3');
 
   /* Peta level. Data dari localStorage tidak dipercaya: hanya nomor level yang ada di halaman ini yang dipakai.
      Semua teks dinamis ditulis lewat textContent. */

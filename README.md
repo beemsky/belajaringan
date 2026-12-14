@@ -12,6 +12,7 @@ Bisa dibuka di https://beemsky.github.io/belajaringan/
 |---|---|---|
 | 01 | [Subnet Quest: subnetting dan VLSM](modules/subnet-quest/) | Bilangan biner, subnet mask, cara cepat mencari network dan broadcast, membagi network, simulasi VLSM, latihan soal acak |
 | 02 | [Frame Quest: Layer 1, Layer 2, dan perangkat Cisco](modules/frame-quest/) | Frame Ethernet, MAC address, jenis kabel, hub dan switch, simulasi MAC address table, collision dan broadcast domain, routing table dasar |
+| 03 | [Packet Quest: DNS, ARP, dan perjalanan sebuah paket](modules/packet-quest/) | DNS dan perintah DNS di router Cisco, ARP dan ARP cache, menentukan ARP untuk tujuan atau gateway, header di tiap hop, dan simulasi lengkap dari laptop ke server web lewat dua router |
 
 Tiap modul dibagi jadi 10 level dengan kuis kecil di akhir level. Progress disimpan di browser masing-masing pengunjung.
 
@@ -21,6 +22,7 @@ Halaman depan juga berisi peta level CCNA, roadmap 37 section course yang dibuat
 ![Simulasi VLSM](docs/screenshots/subnet-quest-vlsm.png)
 ![Simulasi MAC address table](docs/screenshots/frame-quest-mac-learning.png)
 ![Menghitung collision dan broadcast domain](docs/screenshots/frame-quest-domains.png)
+![Perjalanan paket lewat dua router](docs/screenshots/packet-quest-boss.png)
 
 ## Cara dibuat
 
@@ -41,6 +43,7 @@ src/
   shared/fonts/         Atkinson Hyperlegible (woff2) + OFL.txt
   subnet-quest/         template.html + app.js
   frame-quest/          template.html + frame.css + app.js
+  packet-quest/         template.html + packet.css + app.js (memakai frame.css juga)
 build.py                build + pemasangan CSP
 SECURITY.md             catatan keamanan
 docs/screenshots/       gambar untuk README
@@ -54,7 +57,7 @@ python3 build.py
 
 ## Selanjutnya
 
-Modul berikutnya adalah Packet Quest untuk section 12: DNS, ARP, dan perjalanan paket melewati router. Urutan modul selanjutnya mengikuti roadmap di halaman depan.
+Modul berikutnya menyusul mengikuti urutan di peta level halaman depan, dimulai dari section 3 sampai 5 untuk melengkapi Dunia 1.
 
 ## Sumber dan catatan
 

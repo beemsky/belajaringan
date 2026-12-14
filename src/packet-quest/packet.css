@@ -1,0 +1,56 @@
+/* Packet Quest: aksen biru (pasangan kabel ketiga T568B). Dimuat setelah frame.css, jadi gaya topologi,
+   log, CLI, dan tabel ikut dipakai. Token paket data = biru, token ARP/broadcast = oranye, sama dengan warna jalur flood. */
+:root{--accent:#2563B0;--accent-text:#1D4F8C}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--accent:#5E95E1;--accent-text:#93B8EE}}
+[data-theme=dark]{--accent:#5E95E1;--accent-text:#93B8EE}
+.topo .tok{fill:var(--net)}
+.topo .tok.arp{fill:var(--host)}
+
+.cfgwrap{max-width:460px}
+.cfg th{text-align:left;font-weight:700;width:46%}
+
+.qa{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.qa li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 16px;padding:10px 12px;background:var(--surface-2);border-radius:var(--r)}
+.qa .qq{font-weight:700}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.hdr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:12px}
+.hf{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
+.hf .hk{font-size:.78rem;font-weight:700;color:var(--muted)}
+.hf .hv{font-size:.9rem;overflow-wrap:anywhere}
+.hf.ch{border:2px solid var(--host);background:var(--host-soft)}
+.hf.bc .hv{color:var(--host-text);font-weight:700}
+
+.tables3{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin-top:12px}
+.tables4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+
+.cfgset{border:1px solid var(--rule);border-radius:var(--r);padding:8px 14px 10px;margin:12px 0 0}
+.cfgset legend{font-weight:700;padding:0 6px}
+.cb{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.cb input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--net);cursor:pointer}
+.cb.ok{color:var(--ok);font-weight:700}
+.cb.no{color:var(--bad);font-weight:700}
+.muted{color:var(--muted)}
+
+.seg{border:1px solid var(--rule);border-radius:var(--r);padding:8px 14px 12px;margin:0 0 12px}
+.seg legend{font-weight:700;padding:0 6px}
+.segrow{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:center;padding:4px 0}
+.segrow select{width:100%;font-family:var(--mono);font-size:.88rem}
+.segrow select.ok{border-color:var(--ok);background:var(--ok-soft)}
+
+.ask{margin-top:10px;padding:12px;border:2px solid var(--net);border-radius:var(--r);background:var(--surface)}
+.ask .qq{font-weight:700;margin:0 0 8px}
+.answers .btn.right{background:var(--ok-soft);border-color:var(--ok);opacity:1}
+.answers .btn.wrong{background:var(--bad-soft);border-color:var(--bad);opacity:1}
+
+.steps-list{margin:12px 0 0;padding-left:1.4em}
+.steps-list li{margin:4px 0}
+#bsSum{margin-top:14px}
+#bsSum h3{font-size:1.05rem;margin:0 0 6px}
+#cliOut{max-height:320px;overflow:auto;white-space:pre-wrap}
+
+@media (max-width: 760px){
+  .qa li{grid-template-columns:minmax(0,1fr)}
+  .tables3{grid-template-columns:minmax(0,1fr)}
+  .segrow{grid-template-columns:minmax(0,1fr);gap:4px}
+}

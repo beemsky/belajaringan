@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packet Quest: DNS, ARP &amp; Perjalanan Sebuah Paket (CCNA)</title>
+<meta name="description" content="Modul interaktif persiapan CCNA: DNS, DNS di router Cisco, ARP, ARP untuk trafik yang melewati router, dan perjalanan lengkap sebuah paket dari laptop ke server web.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%23E07A1F%27/%3E%3Crect x=%2711%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%232F8F4E%27/%3E%3Crect x=%2718%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%232563B0%27/%3E%3Crect x=%2725%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%237B4B2A%27/%3E%3C/svg%3E">
+<style id="css"></style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke materi</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span class="h"></span><span></span></div>
+      <h1>Packet Quest<small>CCNA 200-301 · DNS, ARP &amp; perjalanan sebuah paket</small></h1>
+    </div>
+    <div class="xp" aria-live="polite">
+      <span id="xpText">XP 0</span>
+      <div class="xp-bar" role="progressbar" aria-label="Level selesai" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="xpBar"><div class="xp-fill" id="xpFill"></div></div>
+      <span id="lvText">0/10</span>
+    </div>
+    <div class="tb-btns">
+      <button class="btn small" id="openCheat" type="button" aria-haspopup="dialog"><span aria-hidden="true">#</span><span class="lbl">Contekan</span><span class="sr">Buka tabel contekan</span></button>
+      <button class="btn small icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap"><svg class="theme-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="map" aria-label="Peta level"><h2>Peta Level</h2><ol id="mapList"></ol></nav>
+  <main id="main" tabindex="-1">
+
+<!-- L0 -->
+<section class="level" id="L0" aria-labelledby="h-L0">
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">0</div><div><p class="lv-kicker">Level 0 · Gambaran besar</p><h2 id="h-L0">Sebelum paket pertama berangkat</h2></div></div>
+  <p class="lead">Waktu kamu membuka sebuah alamat web, laptop harus menjawab beberapa pertanyaan dulu sebelum paket pertama bisa dikirim. Modul ini mengikuti jawaban-jawaban itu satu per satu, sampai paketnya tiba di server.</p>
+  <div class="card">
+    <h3>Laptop yang kita pakai di modul ini</h3>
+    <div class="tbl-wrap cfgwrap"><table class="cfg"><tbody>
+      <tr><th scope="row">IP address</th><td class="mono">192.168.30.25</td></tr>
+      <tr><th scope="row">Subnet mask</th><td class="mono">255.255.255.0 (/24)</td></tr>
+      <tr><th scope="row">Default gateway</th><td class="mono">192.168.30.1</td></tr>
+      <tr><th scope="row">DNS server</th><td class="mono">192.168.40.53</td></tr>
+      <tr><th scope="row">MAC address</th><td class="mono">5c26.0a8f.11e4</td></tr>
+    </tbody></table></div>
+    <p class="sum" style="margin-top:10px">Semua alamat dan MAC di modul ini karangan sendiri.</p>
+  </div>
+  <div class="card">
+    <h3>Empat pertanyaan laptop</h3>
+    <p>Pilih apa yang mau dilakukan, lalu lihat jawaban laptop untuk tiap pertanyaan.</p>
+    <div class="ctrl" id="taskBtns" role="group" aria-label="Pilih tugas"></div>
+    <ol class="qa" id="taskQA" aria-live="polite"></ol>
+  </div>
+  <div class="card flat">
+    <h3>Isi header dan dari mana asalnya</h3>
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Kolom header</th><th scope="col">Asalnya</th></tr></thead><tbody>
+      <tr><td>IP sumber</td><td>Konfigurasi laptop sendiri</td></tr>
+      <tr><td>IP tujuan</td><td>Diketik langsung, atau hasil tanya DNS (Level 1)</td></tr>
+      <tr><td>MAC sumber</td><td>Kartu jaringan laptop sendiri</td></tr>
+      <tr><td>MAC tujuan</td><td>Hasil ARP (Level 3), untuk tujuan itu sendiri atau untuk default gateway (Level 4)</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="quiz" data-quiz="L0"></div>
+  <div class="lv-nav"><span></span><a class="btn primary" href="#L1">Lanjut ke Level 1: DNS</a></div>
+</section>
+
+<!-- L1 -->
+<section class="level" id="L1" aria-labelledby="h-L1" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">1</div><div><p class="lv-kicker">Level 1 · DNS</p><h2 id="h-L1">DNS: dari nama ke IP</h2></div></div>
+  <p class="lead">Nama lebih mudah diingat manusia, tapi paket butuh IP. DNS (Domain Name System) menerjemahkan nama seperti <span class="mono">wiki.kantor.lab</span> menjadi alamat IP. Laptop mengirim pertanyaannya ke DNS server lewat UDP port 53. Kalau jawabannya terlalu besar untuk UDP, DNS beralih ke TCP port 53.</p>
+  <div class="grid2">
+    <div class="card net"><span class="tag">DNS server kantor</span><p>Menyimpan nama-nama internal seperti <span class="mono">wiki.kantor.lab</span>. Pertanyaan untuk nama di luar kantor diteruskan ke DNS server publik, lalu jawabannya dikirim balik ke laptop.</p></div>
+    <div class="card host"><span class="tag">Cache</span><p>Laptop menyimpan jawaban DNS untuk sementara. Selama jawaban masih di cache, nama yang sama tidak perlu ditanyakan lagi ke server.</p></div>
+  </div>
+  <div class="card">
+    <h3>Simulator DNS</h3>
+    <p>Pilih nama lalu akses. Coba akses nama yang sama dua kali, lalu kosongkan cache dan ulangi.</p>
+    <div class="ctrl">
+      <label for="dnsName">Nama</label>
+      <select id="dnsName">
+        <option value="wiki.kantor.lab">wiki.kantor.lab</option>
+        <option value="mail.kantor.lab">mail.kantor.lab</option>
+        <option value="printer.kantor.lab">printer.kantor.lab</option>
+        <option value="toko.example">toko.example (di luar kantor)</option>
+        <option value="salah.kantor.lab">salah.kantor.lab (tidak terdaftar)</option>
+      </select>
+      <button class="btn primary" type="button" id="dnsGo">Akses</button>
+      <button class="btn small" type="button" id="dnsFlush">ipconfig /flushdns</button>
+    </div>
+    <div id="dnsSvg"></div>
+    <div class="tables2" id="dnsTables"></div>
+    <ol class="log" id="dnsLog" aria-live="polite"></ol>
+  </div>
+  <div class="card flat">
+    <h3>Mengecek dari command prompt</h3>
+    <p><span class="mono">nslookup</span> selalu bertanya langsung ke DNS server, tanpa melihat cache laptop. Hasilnya untuk nama internal:</p>
+    <pre class="cli">C:\&gt;nslookup wiki.kantor.lab
+Server:  dns.kantor.lab
+Address:  192.168.40.53
+
+Name:    wiki.kantor.lab
+Address:  172.18.5.80</pre>
+  </div>
+  <div class="quiz" data-quiz="L1"></div>
+  <div class="lv-nav"><a class="btn" href="#L0">Level 0</a><a class="btn primary" href="#L2">Lanjut ke Level 2: DNS di Router</a></div>
+</section>
+
+<!-- L2 -->
+<section class="level" id="L2" aria-labelledby="h-L2" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">2</div><div><p class="lv-kicker">Level 2 · Cisco IOS</p><h2 id="h-L2">DNS di router Cisco</h2></div></div>
+  <p class="lead">Router juga bisa memakai DNS, misalnya supaya kamu bisa <span class="mono">ping</span> sebuah server pakai nama dari CLI. Perintahnya sedikit, tapi ada satu perilaku bawaan IOS yang sering bikin bingung di lab.</p>
+  <div class="card flat">
+    <pre class="cli">R1(config)#ip domain-lookup              ! default sudah aktif
+R1(config)#ip name-server 192.168.40.53  ! DNS server yang ditanya router
+R1(config)#ip domain-name kantor.lab     ! akhiran untuk nama pendek
+R1(config)#ip domain-list cabang.lab     ! akhiran tambahan untuk dicoba
+R1(config)#ip host wiki 172.18.5.80      ! entri manual, tanpa DNS server
+R1(config)#ip dns server                 ! router menjawab DNS untuk host lain</pre>
+  </div>
+  <div class="card">
+    <h3>Simulator: konfigurasi R1, lalu ping</h3>
+    <p>DNS server kantor hanya punya nama lengkap <span class="mono">wiki.kantor.lab</span>. Nyalakan dan matikan perintah di bawah, lalu jalankan perintah di CLI dan bandingkan hasilnya.</p>
+    <fieldset class="cfgset"><legend>Konfigurasi R1</legend>
+      <label class="cb"><input type="checkbox" id="cLookup" checked> <span class="mono">ip domain-lookup</span></label>
+      <label class="cb"><input type="checkbox" id="cNs"> <span class="mono">ip name-server 192.168.40.53</span></label>
+      <label class="cb"><input type="checkbox" id="cDom"> <span class="mono">ip domain-name kantor.lab</span></label>
+      <label class="cb"><input type="checkbox" id="cHost"> <span class="mono">ip host wiki 172.18.5.80</span></label>
+    </fieldset>
+    <div class="ctrl" role="group" aria-label="Jalankan perintah">
+      <button class="btn" type="button" data-cmd="ping wiki">ping wiki</button>
+      <button class="btn" type="button" data-cmd="ping wiki.kantor.lab">ping wiki.kantor.lab</button>
+      <button class="btn" type="button" data-cmd="pnig">pnig (salah ketik)</button>
+      <button class="btn small" type="button" id="cliClear">Bersihkan layar</button>
+    </div>
+    <pre class="cli" id="cliOut" aria-live="polite">R1#</pre>
+    <p class="sum" id="cliWhy" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+  <div class="card trap">
+    <span class="tag">Jebakan di lab</span>
+    <h3>Salah ketik, lalu router diam lama</h3>
+    <p>Kalau kamu mengetik sesuatu yang bukan perintah di mode EXEC, IOS menganggapnya nama host yang mau di-telnet. Dengan <span class="mono">ip domain-lookup</span> aktif, router mencoba menerjemahkan nama itu lewat DNS dan menunggu sampai timeout. Di lab yang tidak punya DNS server, banyak orang mematikannya dengan <span class="mono">no ip domain-lookup</span>.</p>
+  </div>
+  <div class="quiz" data-quiz="L2"></div>
+  <div class="lv-nav"><a class="btn" href="#L1">Level 1</a><a class="btn primary" href="#L3">Lanjut ke Level 3: ARP</a></div>
+</section>
+
+<!-- L3 -->
+<section class="level" id="L3" aria-labelledby="h-L3" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">3</div><div><p class="lv-kicker">Level 3 · ARP</p><h2 id="h-L3">ARP: dari IP ke MAC</h2></div></div>
+  <p class="lead">IP tujuan sudah ketemu, tapi frame Ethernet juga butuh MAC tujuan. ARP (Address Resolution Protocol) mencari MAC milik sebuah IP yang ada di subnet yang sama.</p>
+  <div class="grid3">
+    <div class="card host"><span class="tag">ARP request</span><p>Dikirim broadcast ke <span class="mono">FFFF.FFFF.FFFF</span>: "Siapa yang punya 192.168.30.40? Beritahu 192.168.30.25." Semua perangkat di subnet menerimanya.</p></div>
+    <div class="card net"><span class="tag">ARP reply</span><p>Hanya pemilik IP itu yang menjawab, langsung (unicast) ke si penanya, berisi MAC-nya.</p></div>
+    <div class="card"><span class="tag">ARP cache</span><p>Jawaban disimpan sementara. Paket berikutnya ke IP yang sama langsung pakai MAC dari cache tanpa ARP lagi.</p></div>
+  </div>
+  <p class="prose">Ada satu detail kecil yang sering keluar di soal. Pemilik IP yang ditanya juga ikut mencatat IP dan MAC si penanya dari ARP request, jadi saat ia membalas atau mengirim paket balik, ia tidak perlu ARP lagi.</p>
+  <div class="card">
+    <h3>Simulator ARP di satu subnet</h3>
+    <p>Laptop, printer, dan PC Admin ada di switch yang sama, subnet 192.168.30.0/24. Ikuti misinya: tebak dulu apakah pengirim perlu ARP, baru lihat paketnya jalan.</p>
+    <div id="arpMission" class="vstep" aria-live="polite"></div>
+    <div id="arpSvg"></div>
+    <div class="ctrl">
+      <label for="arpSrc">Dari</label><select id="arpSrc"><option value="LP">Laptop</option><option value="PR">Printer</option><option value="AD">PC Admin</option></select>
+      <label for="arpDst">Ping ke</label><select id="arpDst"><option value="LP">Laptop</option><option value="PR" selected>Printer</option><option value="AD">PC Admin</option></select>
+      <button class="btn primary" type="button" id="arpSend">Ping</button>
+      <button class="btn small" type="button" id="arpFlush">Kosongkan semua ARP cache</button>
+    </div>
+    <div class="tables3" id="arpTables"></div>
+    <ol class="log" id="arpLog" aria-live="polite"></ol>
+  </div>
+  <div class="card flat">
+    <h3>Melihat dan mengosongkan ARP cache</h3>
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Sistem</th><th scope="col">Lihat</th><th scope="col">Kosongkan</th></tr></thead><tbody>
+      <tr><td>Windows</td><td class="mono">arp -a</td><td class="mono">netsh interface ip delete arpcache</td></tr>
+      <tr><td>Linux</td><td class="mono">arp -n</td><td class="mono">ip -s -s neigh flush all</td></tr>
+      <tr><td>Cisco IOS</td><td class="mono">show arp</td><td class="mono">clear arp-cache</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="quiz" data-quiz="L3"></div>
+  <div class="lv-nav"><a class="btn" href="#L2">Level 2</a><a class="btn primary" href="#L4">Lanjut ke Level 4: ARP untuk Siapa?</a></div>
+</section>
+
+<!-- L4 -->
+<section class="level" id="L4" aria-labelledby="h-L4" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">4</div><div><p class="lv-kicker">Level 4 · Lokal atau jauh</p><h2 id="h-L4">ARP untuk siapa?</h2></div></div>
+  <p class="lead">Sebelum ARP, laptop mengecek dulu apakah tujuan ada di subnet yang sama. Caranya persis hitungan network address di Subnet Quest. Hasilnya menentukan IP mana yang dicari MAC-nya.</p>
+  <div class="grid2">
+    <div class="card net"><span class="tag">Satu subnet</span><p>ARP untuk IP tujuan itu sendiri, lalu frame dikirim langsung ke tujuan.</p></div>
+    <div class="card host"><span class="tag">Beda subnet</span><p>ARP untuk IP default gateway, lalu frame dikirim ke router. Host tidak pernah ARP untuk IP di subnet lain.</p></div>
+  </div>
+  <div class="card">
+    <h3>Latihan: ARP untuk siapa?</h3>
+    <p>Hitung network address pengirim dan tujuan, lalu pilih jawabannya.</p>
+    <div class="score"><span id="lgScore">Benar 0/0</span></div>
+    <div class="qbox" id="lgBox"></div>
+  </div>
+  <div class="quiz" data-quiz="L4"></div>
+  <div class="lv-nav"><a class="btn" href="#L3">Level 3</a><a class="btn primary" href="#L5">Lanjut ke Level 5: ARP Lewat Router</a></div>
+</section>
+
+<!-- L5 -->
+<section class="level" id="L5" aria-labelledby="h-L5" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">5</div><div><p class="lv-kicker">Level 5 · Routing</p><h2 id="h-L5">ARP lewat router</h2></div></div>
+  <p class="lead">Kalau tujuan ada di subnet lain, paket diserahkan ke router. Setiap segmen punya ARP sendiri, dan router membuat header Ethernet yang baru di setiap hop. Header IP-nya tetap sama dari ujung ke ujung.</p>
+  <div class="card">
+    <h3>Satu paket, dua segmen</h3>
+    <p>PC-A (10.50.1.20) mengirim ping ke PC-B (10.50.2.30) lewat R1. Semua ARP cache masih kosong.</p>
+    <div id="rtSvg"></div>
+    <div class="ctrl"><button class="btn" type="button" id="rtPrev">Mundur</button><button class="btn primary" type="button" id="rtNext">Langkah berikutnya</button><button class="btn small" type="button" id="rtReset">Ulang</button></div>
+    <div class="vstep" id="rtSay" aria-live="polite"></div>
+    <div id="rtHdr"></div>
+  </div>
+  <div class="card">
+    <h3>Isi header di tiap segmen</h3>
+    <p>Lengkapi header ping dari PC-A ke PC-B di kedua segmen.</p>
+    <div id="segForm"></div>
+  </div>
+  <div class="quiz" data-quiz="L5"></div>
+  <div class="lv-nav"><a class="btn" href="#L4">Level 4</a><a class="btn primary" href="#L6">Lanjut ke Level 6: Perjalanan Lengkap</a></div>
+</section>
+
+<!-- L6 -->
+<section class="level" id="L6" aria-labelledby="h-L6" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">6</div><div><p class="lv-kicker">Level 6 · Boss level</p><h2 id="h-L6">Perjalanan lengkap sebuah paket</h2></div></div>
+  <p class="lead">Semua digabung di sini. Kamu mengetik <span class="mono">http://wiki.kantor.lab</span> di browser laptop. Laptop harus bertanya ke DNS server di subnet lain, lalu mengirim permintaan HTTP ke server web yang ada di balik dua router. Semua ARP cache, MAC address table, dan cache DNS masih kosong.</p>
+  <div class="card">
+    <div class="ctrl">
+      <label class="cb"><input type="checkbox" id="bsAskOn" checked> Mode tebak (jawab dulu sebelum langkah tertentu)</label>
+    </div>
+    <div id="bsSvg"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="bsNext">Mulai</button><button class="btn small" type="button" id="bsReset">Ulang dari awal</button></div>
+    <div class="vstep" id="bsSay" aria-live="polite"></div>
+    <div id="bsHdr"></div>
+    <div class="tables4" id="bsTables"></div>
+    <div id="bsSum"></div>
+  </div>
+  <div class="card flat">
+    <h3>Tabel routing yang dipakai</h3>
+    <pre class="cli">R1#show ip route
+C    192.168.30.0/24 is directly connected, GigabitEthernet0/0
+C    10.20.0.0/30 is directly connected, GigabitEthernet0/1
+C    192.168.40.0/24 is directly connected, GigabitEthernet0/2
+S    172.18.5.0/24 [1/0] via 10.20.0.2
+
+R2#show ip route
+C    10.20.0.0/30 is directly connected, GigabitEthernet0/0
+C    172.18.5.0/24 is directly connected, GigabitEthernet0/1
+S    192.168.30.0/24 [1/0] via 10.20.0.1
+S    192.168.40.0/24 [1/0] via 10.20.0.1</pre>
+    <p class="sum" style="margin-top:10px">Output disederhanakan: baris local route (L) tidak ditampilkan.</p>
+  </div>
+  <div class="quiz" data-quiz="L6"></div>
+  <div class="lv-nav"><a class="btn" href="#L5">Level 5</a><a class="btn primary" href="#L7">Lanjut ke Level 7: ARP Cache Router</a></div>
+</section>
+
+<!-- L7 -->
+<section class="level" id="L7" aria-labelledby="h-L7" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">7</div><div><p class="lv-kicker">Level 7 · Lab</p><h2 id="h-L7">Tebak isi ARP cache router</h2></div></div>
+  <p class="lead">ARP hanya bekerja di dalam satu subnet, jadi ARP cache sebuah router hanya berisi alamat di subnet yang terhubung langsung dengannya. Di soal ini kamu menebak isi <span class="mono">show ip arp</span> dari tiga router.</p>
+  <div class="card">
+    <h3>Skenario</h3>
+    <div id="cacheSvg"></div>
+    <ol class="steps-list">
+      <li>Ketiga router memakai DNS server 172.31.1.53 (<span class="mono">ip name-server 172.31.1.53</span>).</li>
+      <li>Dari R1: <span class="mono">ping r3</span>. R1 bertanya ke DNS dulu, lalu mengirim ping ke R3 lewat R2.</li>
+      <li>Dari R3: <span class="mono">ping r1</span>. R3 bertanya ke DNS lewat R2, lalu mengirim ping ke R1 lewat R2.</li>
+      <li>Belum ada traffic lain. Semua ARP cache kosong sebelum langkah 2.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Centang IP yang muncul di ARP cache</h3>
+    <div class="ctrl" role="group" aria-label="Pilih router" id="cacheTabs"></div>
+    <div id="cacheQ"></div>
+  </div>
+  <div class="quiz" data-quiz="L7"></div>
+  <div class="lv-nav"><a class="btn" href="#L6">Level 6</a><a class="btn primary" href="#L8">Lanjut ke Level 8: Empat Tabel</a></div>
+</section>
+
+<!-- L8 -->
+<section class="level" id="L8" aria-labelledby="h-L8" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">8</div><div><p class="lv-kicker">Level 8 · Rangkuman</p><h2 id="h-L8">Empat tabel yang bekerja bersama</h2></div></div>
+  <p class="lead">Satu paket yang sampai ke tujuan memakai empat tabel berbeda di sepanjang jalan. Tiap tabel menjawab pertanyaan yang berbeda dan disimpan di perangkat yang berbeda.</p>
+  <div class="tbl-wrap"><table><thead><tr><th scope="col">Tabel</th><th scope="col">Menjawab</th><th scope="col">Ada di</th><th scope="col">Diisi oleh</th></tr></thead><tbody>
+    <tr><td>Cache DNS</td><td>IP dari sebuah nama</td><td>Host (dan DNS server)</td><td>Jawaban DNS</td></tr>
+    <tr><td>ARP cache</td><td>MAC dari sebuah IP di subnet sendiri</td><td>Host dan router</td><td>ARP request dan reply</td></tr>
+    <tr><td>MAC address table</td><td>Port tempat sebuah MAC berada</td><td>Switch</td><td>MAC sumber frame yang masuk</td></tr>
+    <tr><td>Routing table</td><td>Interface atau next hop untuk sebuah network</td><td>Router</td><td>Interface yang terhubung, static route, routing protocol</td></tr>
+  </tbody></table></div>
+  <div class="card">
+    <h3>Pasangkan situasi dengan tabelnya</h3>
+    <div class="match" id="tblMatch"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="tblCheck">Cek</button></div>
+  </div>
+  <div class="card host">
+    <h3>Yang tetap dan yang berganti</h3>
+    <p>Di sepanjang perjalanan, IP sumber dan IP tujuan tidak berubah. MAC sumber dan MAC tujuan dibuat ulang di setiap hop karena hanya berlaku di satu segmen. Pengecualiannya NAT, yang nanti dibahas di section 29: perangkat NAT memang sengaja mengganti IP.</p>
+  </div>
+  <div class="quiz" data-quiz="L8"></div>
+  <div class="lv-nav"><a class="btn" href="#L7">Level 7</a><a class="btn primary" href="#L9">Lanjut ke Level 9: Arena</a></div>
+</section>
+
+<!-- L9 -->
+<section class="level" id="L9" aria-labelledby="h-L9" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">9</div><div><p class="lv-kicker">Level 9 · Arena</p><h2 id="h-L9">Arena latihan</h2></div></div>
+  <p class="lead">Soalnya diambil acak dari semua level, dan level ini selesai setelah 5 jawaban benar. Sesudah itu, coba lab Packet Tracer di folder section 12: atur DNS di router, ping pakai nama, lalu cocokkan <span class="mono">show arp</span> dengan tebakanmu.</p>
+  <div class="card">
+    <div class="arena-top">
+      <label for="aMode">Jenis soal</label>
+      <select id="aMode">
+        <option value="mix">Campur semua</option>
+        <option value="arp">ARP untuk siapa</option>
+        <option value="hop">Header di tiap hop</option>
+        <option value="arpf">Frame ARP</option>
+        <option value="dns">DNS</option>
+        <option value="cmd">Perintah</option>
+      </select>
+      <div class="score"><span id="aScore">Benar 0/0</span><span id="aStreak">Beruntun 0</span></div>
+    </div>
+    <div class="qbox" id="aBox"></div>
+  </div>
+  <div class="lv-nav"><a class="btn" href="#L8">Level 8</a><a class="btn" href="#L0">Kembali ke Level 0</a></div>
+</section>
+
+  </main>
+</div>
+
+<footer><div class="in"><p><a id="homeLink" href="../../" hidden>Kembali ke peta level</a></p>Catatan belajar pribadi, disusun sambil belajar dari course <i>Cisco CCNA 200-301: The Complete Guide to Getting Certified</i> karya Neil Anderson (Udemy). Penjelasan, contoh, topologi, dan simulasi di halaman ini dibuat sendiri. Nama domain, IP, dan MAC address di simulator adalah karangan, bukan milik perangkat nyata. Bukan materi resmi Cisco atau Udemy. Progress dan XP disimpan di browser ini saja.</div></footer>
+
+<dialog id="cheat" aria-labelledby="cheatTitle">
+  <div class="dlg-head"><h2 id="cheatTitle">Contekan DNS &amp; ARP</h2><button class="btn small" type="button" id="closeCheat">Tutup</button></div>
+  <div class="dlg-body">
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Topik</th><th scope="col">Yang wajib ingat</th></tr></thead><tbody>
+      <tr><td>DNS</td><td>Nama ke IP. UDP port 53, beralih ke TCP 53 kalau jawabannya besar. Hasil disimpan di cache</td></tr>
+      <tr><td>DNS di IOS</td><td class="mono">ip domain-lookup, ip name-server, ip domain-name, ip domain-list, ip host, ip dns server</td></tr>
+      <tr><td>Salah ketik di IOS</td><td>Dianggap nama host dan dicari lewat DNS. Matikan dengan <span class="mono">no ip domain-lookup</span></td></tr>
+      <tr><td>ARP</td><td>IP ke MAC di subnet yang sama. Request broadcast, reply unicast</td></tr>
+      <tr><td>Pemilik IP</td><td>Ikut mencatat IP dan MAC si penanya dari ARP request</td></tr>
+      <tr><td>Satu subnet</td><td>ARP untuk IP tujuan</td></tr>
+      <tr><td>Beda subnet</td><td>ARP untuk default gateway. Router ARP lagi di segmen berikutnya</td></tr>
+      <tr><td>Router</td><td>Tidak meneruskan broadcast ARP. ARP cache hanya berisi subnet yang terhubung langsung</td></tr>
+      <tr><td>Tiap hop</td><td>IP sumber dan tujuan tetap. MAC sumber dan tujuan berganti</td></tr>
+      <tr><td>Perintah ARP</td><td>Windows <span class="mono">arp -a</span>, Linux <span class="mono">arp -n</span>, IOS <span class="mono">show arp</span> dan <span class="mono">clear arp-cache</span></td></tr>
+    </tbody></table></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="app"></script>
+</body>
+</html>

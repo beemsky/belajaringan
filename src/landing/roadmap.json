@@ -103,7 +103,12 @@
           "en": "The Life of a Packet",
           "topics": "DNS, DNS di router Cisco, ARP, ARP untuk trafik yang melewati router.",
           "lab": true,
-          "soon": "Packet Quest"
+          "mod": {
+            "name": "Packet Quest",
+            "href": "modules/packet-quest/",
+            "part": "Level 0 sampai 9",
+            "c": "bl"
+          }
         }
       ],
       "boss": {

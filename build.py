@@ -22,6 +22,8 @@ PAGES = [
     ("src/subnet-quest/template.html", "src/subnet-quest/app.js", BASE, "modules/subnet-quest/index.html"),
     ("src/frame-quest/template.html", "src/frame-quest/app.js",
      BASE + ["src/frame-quest/frame.css"], "modules/frame-quest/index.html"),
+    ("src/packet-quest/template.html", "src/packet-quest/app.js",
+     BASE + ["src/frame-quest/frame.css", "src/packet-quest/packet.css"], "modules/packet-quest/index.html"),
 ]
 
 
