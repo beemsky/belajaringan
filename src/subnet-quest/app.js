@@ -250,7 +250,7 @@ function buildQuiz(box){
     if(p==null){err.append(h('p',{class:'err'},'Prefix harus angka 0 sampai 32.'));return;}
     var i=info(ip,p);
     var steps=[
-      [h('b',null,'Tulis IP dalam biner. '),'Garis merah ada setelah bit ke-'+p+'.',h('div',{class:'row-lab'},'IP ',h('span',{class:'dec'},ipStr(ip))),strip(ip,p)],
+      [h('b',null,'Tulis IP dalam biner. '),'Garis pemisah ada setelah bit ke-'+p+'.',h('div',{class:'row-lab'},'IP ',h('span',{class:'dec'},ipStr(ip))),strip(ip,p)],
       [h('b',null,'Tulis subnet mask di bawahnya. '),'Bit 1 = network, bit 0 = host.',h('div',{class:'row-lab'},'Mask ',h('span',{class:'dec'},ipStr(i.mask)+' (/'+p+')')),strip(i.mask,p)],
       [h('b',null,'Network address: semua bit host jadi 0. '),'Bit network disalin apa adanya dari IP (ini hasil operasi AND).',h('div',{class:'row-lab'},'Network ',h('span',{class:'dec'},ipStr(i.net))),strip(i.net,p,{hl:true})],
       [h('b',null,'Broadcast address: semua bit host jadi 1. '),'Bit network tetap sama.',h('div',{class:'row-lab'},'Broadcast ',h('span',{class:'dec'},ipStr(i.bc))),strip(i.bc,p,{hl:true})],

@@ -11,7 +11,7 @@ CCNA Quest adalah situs **statis**: hanya HTML, CSS, dan JavaScript yang berjala
 | **Script injection** | Dimitigasi | Content Security Policy: `default-src 'none'` dan `script-src` hanya mengizinkan hash SHA-256 dari script milik halaman itu sendiri. Script sisipan, handler `onerror`/`onclick` inline, `eval`, dan script eksternal ditolak browser. Hash dihitung otomatis oleh `build.py`. |
 | **Manipulasi localStorage** | Dimitigasi | Progress dibaca ulang lewat `cleanState()`: hanya field yang dikenal, dengan tipe dan rentang yang valid, yang dipakai. Data rusak atau berbahaya diabaikan. |
 | **Manipulasi URL (hash)** | Dimitigasi | `#L0` sampai `#L9` dicocokkan dengan daftar level yang tetap. Nilai lain diarahkan ke Level 0. |
-| **Supply chain (library/CDN)** | Tidak berlaku | Tidak ada dependensi, library, font, atau gambar dari luar. |
+| **Supply chain (library/CDN)** | Tidak berlaku | Tidak ada library, CDN, atau gambar dari luar. Satu-satunya aset pihak ketiga adalah font Atkinson Hyperlegible (OFL), yang di-embed sebagai data URI saat build, jadi tidak ada request ke server lain. CSP-nya `font-src data:`. |
 | **Kebocoran referrer** | Dimitigasi | `<meta name="referrer" content="no-referrer">`. |
 | **Data pribadi** | Tidak ada | Situs tidak mengumpulkan data. Progress hanya tersimpan di browser pengunjung dan tidak dikirim ke mana pun. |
 

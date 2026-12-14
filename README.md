@@ -1,62 +1,61 @@
-# CCNA Quest
+# belajaringan
 
-Modul belajar interaktif **CCNA 200-301** bergaya game. Setiap konsep jaringan dijelaskan lewat visual dan simulasi yang bisa langsung dicoba di browser, bukan sekadar teks untuk dihafal.
+Ringkasan pembelajaran jaringan komputer yang saya susun selama persiapan CCNA 200-301. Tiap topik saya buat jadi satu halaman yang bisa dicoba langsung di browser, jadi materinya bisa diulang sambil mengutak-atik contohnya.
 
-**Coba langsung:** https://beemsky.github.io/belajaringan/
+Bisa dibuka di https://beemsky.github.io/belajaringan/
 
-![Halaman depan CCNA Quest](docs/screenshots/landing.png)
+![Halaman depan](docs/screenshots/landing.png)
 
-## Modul
+## Materi
 
-| Modul | Materi | Isi utama |
+| No | Modul | Isi |
 |---|---|---|
-| [Subnet Quest](modules/subnet-quest/) | IPv4, subnetting, VLSM | 8 lampu biner, slider garis subnet mask 32 bit, kalkulator network/broadcast langkah demi langkah, metode magic number dengan garis bilangan, simulator VLSM, arena soal acak |
-| [Frame Quest](modules/frame-quest/) | Layer 1, Layer 2, perangkat Cisco | Anatomi frame Ethernet & FCS, bedah MAC address, kabel straight vs crossover, simulator hub vs switch (CSMA/CD), simulator MAC learning dengan 2 switch, puzzle collision & broadcast domain, simulasi routing table |
+| 01 | [Subnet Quest: subnetting dan VLSM](modules/subnet-quest/) | Bilangan biner, subnet mask, cara cepat mencari network dan broadcast, membagi network, simulasi VLSM, latihan soal acak |
+| 02 | [Frame Quest: Layer 1, Layer 2, dan perangkat Cisco](modules/frame-quest/) | Frame Ethernet, MAC address, jenis kabel, hub dan switch, simulasi MAC address table, collision dan broadcast domain, routing table dasar |
 
-Setiap modul punya 10 level. Tiap level ditutup kuis singkat, dan progress (XP serta level selesai) disimpan di browser pengguna.
+Tiap halaman dibagi jadi 10 level dengan kuis kecil di akhir level. Progress disimpan di browser masing-masing pengunjung.
 
-![Slider subnet mask di Subnet Quest](docs/screenshots/subnet-quest-mask.png)
-![Simulator VLSM](docs/screenshots/subnet-quest-vlsm.png)
-![Simulator MAC learning di Frame Quest](docs/screenshots/frame-quest-mac-learning.png)
-![Puzzle collision dan broadcast domain](docs/screenshots/frame-quest-domains.png)
+![Mengatur subnet mask](docs/screenshots/subnet-quest-mask.png)
+![Simulasi VLSM](docs/screenshots/subnet-quest-vlsm.png)
+![Simulasi MAC address table](docs/screenshots/frame-quest-mac-learning.png)
+![Menghitung collision dan broadcast domain](docs/screenshots/frame-quest-domains.png)
 
-## Fitur teknis
+## Cara dibuat
 
-- **HTML, CSS, dan JavaScript murni.** Tanpa framework, tanpa library dari CDN.
-- **Bisa offline.** Tiap modul di-bundle jadi satu file HTML mandiri. File-nya cukup disimpan dan dibuka langsung di browser.
-- **Responsif.** Diagram topologi otomatis berubah ke layout vertikal di layar HP.
-- **Tema terang dan gelap.** Mengikuti setelan sistem, bisa diganti manual.
-- **Aksesibel.** Bisa dipakai dengan keyboard, kontras warna memenuhi WCAG AA, dan animasi dimatikan kalau sistem meminta *reduced motion*.
-- **Aman secara default.** Content Security Policy ketat (script hanya yang hash-nya cocok), tanpa `innerHTML`/`eval`, validasi input dan data `localStorage`, tanpa dependensi luar. Detail di [SECURITY.md](SECURITY.md).
-- **Logika dihitung, bukan ditulis tangan.** Kalkulator subnet, alokasi VLSM, keputusan switch (forward, flood, filter), dan soal latihan semuanya dihitung langsung di browser.
+Semua halaman ditulis dengan HTML, CSS, dan JavaScript biasa, tanpa framework atau library dari luar. `build.py` menggabungkan template, CSS, dan JavaScript tiap materi jadi satu file HTML, jadi file itu bisa disimpan dan dibuka tanpa internet.
 
-## Struktur repo
+Hitungan subnet, alokasi VLSM, keputusan switch, dan soal latihan dihitung langsung di browser. Tampilannya menyesuaikan layar HP, ada tema terang dan gelap, dan bisa dipakai dengan keyboard.
+
+Warnanya diambil dari urutan kabel UTP standar T568B (oranye, hijau, biru, cokelat), dan tiap modul memakai satu pasang warna. Hurufnya Atkinson Hyperlegible dari Braille Institute, dipilih karena angka 0, O, 1, dan l mudah dibedakan saat membaca alamat IP dan MAC. Font ini berlisensi SIL Open Font License dan ikut di-embed ke tiap halaman.
+
+Soal keamanan (Content Security Policy, validasi input, dan pengujiannya) saya tulis di [SECURITY.md](SECURITY.md).
 
 ```
-index.html              halaman depan (hasil build, dibuka GitHub Pages)
-modules/                hasil build, satu file HTML per modul
+index.html              halaman depan (hasil build)
+modules/                hasil build, satu file HTML per materi
 src/
-  landing/template.html halaman depan
-  shared/base.css       gaya dasar seri Quest
+  landing/              template.html + landing.css
+  shared/base.css       gaya dasar yang dipakai bersama
+  shared/fonts/         Atkinson Hyperlegible (woff2) + OFL.txt
   subnet-quest/         template.html + app.js
   frame-quest/          template.html + frame.css + app.js
-build.py                menggabungkan template, CSS, dan JS jadi satu file + memasang CSP
-SECURITY.md             model ancaman dan langkah keamanan
+build.py                build + pemasangan CSP
+SECURITY.md             catatan keamanan
 docs/screenshots/       gambar untuk README
 ```
 
-Untuk build ulang setelah mengubah `src/`:
+Build ulang setelah mengubah isi `src/`:
 
 ```bash
 python3 build.py
 ```
 
-## Rencana
+## Selanjutnya
 
-Modul berikutnya akan menyusul mengikuti urutan belajar CCNA, mulai dari perjalanan sebuah paket di jaringan (ARP, DNS, dan routing).
+Materi berikutnya saya tambahkan sambil lanjut belajar, mulai dari perjalanan sebuah paket di jaringan (ARP, DNS, dan routing).
 
-## Kredit
+## Sumber dan catatan
 
-- Materi disusun sebagai catatan belajar pribadi sambil mengikuti course *Cisco CCNA 200-301: The Complete Guide to Getting Certified* karya Neil Anderson (Udemy). Penjelasan, contoh soal, topologi, dan simulasi dibuat sendiri. Repo ini **tidak** berisi file, video, slide, atau file lab dari course.
-- Dikembangkan dengan bantuan AI (Claude dari Anthropic).
-- Cisco dan CCNA adalah merek dagang Cisco Systems, Inc. Proyek ini tidak berafiliasi dengan Cisco maupun Udemy.
+- Sumber belajar saya adalah course *Cisco CCNA 200-301: The Complete Guide to Getting Certified* oleh Neil Anderson di Udemy. Penjelasan, contoh soal, topologi, dan simulasi di repo ini saya susun sendiri. Repo ini juga tidak berisi video, slide, atau file lab dari course.
+- Dikerjakan dengan bantuan AI (Claude dari Anthropic).
+- Cisco dan CCNA adalah merek dagang Cisco Systems, Inc. Repo ini tidak berafiliasi dengan Cisco maupun Udemy.

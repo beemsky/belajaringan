@@ -188,7 +188,7 @@ function macKind(m){ if(m==='ffffffffffff') return 'broadcast'; return (parseInt
     for(var i=0;i<6;i++){var byte=m.slice(i*2,i*2+2), bits=parseInt(byte,16).toString(2).padStart(8,'0');
       var sp=h('span',null,i===0?[bits.slice(0,7),h('span',{class:'ig'},bits[7])]:bits);
       bin.append(h('div',{class:'by'+(i>=3?' vv':'')},h('b',null,byte.toUpperCase()),sp));}
-    var desc={broadcast:'BROADCAST: semua bit 1. Dikirim ke semua perangkat di LAN.',multicast:'MULTICAST: bit terakhir byte pertama (garis bawah merah) = 1. Dikirim ke sekelompok perangkat.',unicast:'UNICAST: bit terakhir byte pertama (garis bawah merah) = 0. Ditujukan ke satu kartu jaringan.'}[kind];
+    var desc={broadcast:'BROADCAST: semua bit 1. Dikirim ke semua perangkat di LAN.',multicast:'MULTICAST: bit terakhir byte pertama (yang bergaris bawah) = 1. Dikirim ke sekelompok perangkat.',unicast:'UNICAST: bit terakhir byte pertama (yang bergaris bawah) = 0. Ditujukan ke satu kartu jaringan.'}[kind];
     out.append(
       h('div',{class:'macbig','aria-label':'OUI '+c.slice(0,8)+', bagian vendor '+c.slice(9)},h('span',{class:'o'},c.slice(0,8)),h('span',{class:'v'},c.slice(9))),
       h('div',{class:'addr-cap',style:'margin-top:6px'},h('span',{class:'cap-n'},'OUI (24 bit, dari IEEE untuk pabrik)'),h('span',{class:'cap-h'},'24 bit, diisi pabrik')),
