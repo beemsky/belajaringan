@@ -514,7 +514,7 @@ makeMagic($('#magic7'),['172.25.141.9/22','10.130.77.4/19','10.20.130.7/18','172
       b=b>>>0; var ib=info(b,p), truth=ia.net===ib.net;
       return {text:[h('span',{class:'mono'},ipStr(a)+'/'+p),h('span',null,' dan '),h('span',{class:'mono'},ipStr(b)+'/'+p),h('span',null,'. Satu subnet atau beda?')],
         choice:[{v:true,l:'Satu subnet'},{v:false,l:'Beda subnet'}],
-        check:function(v){return {c:v===truth};},
+        check:function(v){return {c:v.c===truth};},
         explain:function(){return h('ol',null,h('li',null,'Block size '+ia.block+' di oktet '+(ia.oi+1)+'.'),h('li',null,ipStr(a)+' ada di network '+ipStr(ia.net)+'.'),h('li',null,ipStr(b)+' ada di network '+ipStr(ib.net)+'.'),h('li',null,truth?'Network sama, jadi satu subnet.':'Network beda, jadi beda subnet (harus lewat router).'));}};
     }
   };
@@ -553,7 +553,7 @@ makeMagic($('#magic7'),['172.25.141.9/22','10.130.77.4/19','10.20.130.7/18','172
     $('#aScore').textContent='Benar '+A.ok+'/'+A.total; $('#aStreak').textContent='Beruntun '+A.streak; $('#aTime').textContent=secs+' dtk';
     var box=$('#aBox');
     box.append(h('div',{class:'explain','aria-live':'polite'},
-      h('p',{class:'fb '+(ok?'ok':'no'),style:'margin-top:0'},ok?('Benar! +10 XP. Waktu '+secs+' detik.'):(v?'Belum tepat. Kolom merah yang salah. Ini pembahasannya:':'Pembahasan:')),
+      h('p',{class:'fb '+(ok?'ok':'no'),style:'margin-top:0'},ok?('Benar! +10 XP. Waktu '+secs+' detik.'):(v?(q.choice?'Belum tepat. Ini pembahasannya:':'Belum tepat. Kolom merah yang salah. Ini pembahasannya:'):'Pembahasan:')),
       q.explain(),
       h('div',{class:'ctrl'},h('button',{class:'btn primary',type:'button',id:'aNext',onclick:newQ},'Soal berikutnya'))));
     $('#aNext').focus({preventScroll:false});
