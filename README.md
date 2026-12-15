@@ -10,14 +10,17 @@ Bisa dibuka di https://beemsky.github.io/belajaringan/
 
 | No | Modul | Isi |
 |---|---|---|
-| 01 | [Subnet Quest: subnetting dan VLSM](modules/subnet-quest/) | Bilangan biner, subnet mask, cara cepat mencari network dan broadcast, membagi network, simulasi VLSM, latihan soal acak |
-| 02 | [Frame Quest: Layer 1, Layer 2, dan perangkat Cisco](modules/frame-quest/) | Frame Ethernet, MAC address, jenis kabel, hub dan switch, simulasi MAC address table, collision dan broadcast domain, routing table dasar |
-| 03 | [Packet Quest: DNS, ARP, dan perjalanan sebuah paket](modules/packet-quest/) | DNS dan perintah DNS di router Cisco, ARP dan ARP cache, menentukan ARP untuk tujuan atau gateway, header di tiap hop, dan simulasi lengkap dari laptop ke server web lewat dua router |
+| 01 | [Stack Quest: model OSI, Cisco IOS, dan Layer 4](modules/stack-quest/) | Karakteristik jaringan, model OSI dan TCP/IP, enkapsulasi, cara masuk ke perangkat Cisco, simulator CLI untuk mode, bantuan `?`, singkatan, filter pipe, menyimpan dan menghapus konfigurasi, port dan sesi, simulasi TCP dan UDP saat segmen hilang atau tertukar |
+| 02 | [Subnet Quest: subnetting dan VLSM](modules/subnet-quest/) | Bilangan biner, subnet mask, cara cepat mencari network dan broadcast, membagi network, simulasi VLSM, latihan soal acak |
+| 03 | [Frame Quest: Layer 1, Layer 2, dan perangkat Cisco](modules/frame-quest/) | Frame Ethernet, MAC address, jenis kabel, hub dan switch, simulasi MAC address table, collision dan broadcast domain, routing table dasar |
+| 04 | [Packet Quest: DNS, ARP, dan perjalanan sebuah paket](modules/packet-quest/) | DNS dan perintah DNS di router Cisco, ARP dan ARP cache, menentukan ARP untuk tujuan atau gateway, header di tiap hop, dan simulasi lengkap dari laptop ke server web lewat dua router |
 
 Tiap modul dibagi jadi 10 level dengan kuis kecil di akhir level. Progress disimpan di browser masing-masing pengunjung.
 
 Halaman depan juga berisi peta level CCNA, roadmap 37 section course yang dibuat seperti peta game. Tiap minggu dari contoh jadwal 7 minggu di course jadi satu dunia, tiap section jadi level di jalur berkelok, dan di ujung tiap dunia ada boss berbentuk perangkat jaringan (router, terminal, switch, kabel UTP, firewall, access point, dan rak server sebagai bos terakhir). HP boss turun setiap kali level di dunianya ditandai selesai. Karakter boss digambar sendiri sebagai SVG di `src/landing/art.py`.
 
+![Simulator CLI Cisco IOS](docs/screenshots/stack-quest-cli.png)
+![TCP mengirim ulang segmen yang hilang](docs/screenshots/stack-quest-tcp.png)
 ![Mengatur subnet mask](docs/screenshots/subnet-quest-mask.png)
 ![Simulasi VLSM](docs/screenshots/subnet-quest-vlsm.png)
 ![Simulasi MAC address table](docs/screenshots/frame-quest-mac-learning.png)
@@ -44,6 +47,7 @@ src/
   subnet-quest/         template.html + app.js
   frame-quest/          template.html + frame.css + app.js
   packet-quest/         template.html + packet.css + app.js (memakai frame.css juga)
+  stack-quest/          template.html + stack.css + app.js (memakai frame.css dan packet.css)
 build.py                build + pemasangan CSP
 SECURITY.md             catatan keamanan
 docs/screenshots/       gambar untuk README
@@ -57,7 +61,7 @@ python3 build.py
 
 ## Selanjutnya
 
-Modul berikutnya menyusul mengikuti urutan di peta level halaman depan, dimulai dari section 3 sampai 5 untuk melengkapi Dunia 1.
+Semua section di Dunia 1 sekarang punya modul. Berikutnya boss fight Dunia 1 dibuat jadi kuis campuran, lalu modul lanjut mengikuti urutan di peta level, mulai section 13.
 
 ## Sumber dan catatan
 

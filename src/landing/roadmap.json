@@ -9,20 +9,38 @@
           "n": "03",
           "t": "Komunikasi antar-host",
           "en": "Host to Host Communications",
-          "topics": "Model OSI dan TCP/IP, layer atas dan layer bawah."
+          "topics": "Model OSI dan TCP/IP, layer atas dan layer bawah.",
+          "mod": {
+            "name": "Stack Quest",
+            "href": "modules/stack-quest/#L0",
+            "part": "Level 0 sampai 2",
+            "c": "br"
+          }
         },
         {
           "n": "04",
           "t": "Sistem operasi Cisco IOS",
           "en": "The IOS Operating System",
           "topics": "Masuk ke perangkat Cisco, navigasi CLI, manajemen konfigurasi.",
-          "lab": true
+          "lab": true,
+          "mod": {
+            "name": "Stack Quest",
+            "href": "modules/stack-quest/#L3",
+            "part": "Level 3 sampai 6",
+            "c": "br"
+          }
         },
         {
           "n": "05",
           "t": "Layer 4: transport",
           "en": "OSI Layer 4 - The Transport Layer",
-          "topics": "Header transport, TCP dan UDP."
+          "topics": "Header transport, TCP dan UDP.",
+          "mod": {
+            "name": "Stack Quest",
+            "href": "modules/stack-quest/#L7",
+            "part": "Level 7 sampai 9",
+            "c": "br"
+          }
         },
         {
           "n": "06",

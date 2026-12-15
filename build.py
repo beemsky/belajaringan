@@ -24,6 +24,8 @@ PAGES = [
      BASE + ["src/frame-quest/frame.css"], "modules/frame-quest/index.html"),
     ("src/packet-quest/template.html", "src/packet-quest/app.js",
      BASE + ["src/frame-quest/frame.css", "src/packet-quest/packet.css"], "modules/packet-quest/index.html"),
+    ("src/stack-quest/template.html", "src/stack-quest/app.js",
+     BASE + ["src/frame-quest/frame.css", "src/packet-quest/packet.css", "src/stack-quest/stack.css"], "modules/stack-quest/index.html"),
 ]
 
 
@@ -85,7 +87,7 @@ def roadmap_html() -> str:
             tags, meta = [], []
             if s.get("mod"):
                 m = s["mod"]
-                assert m["c"] in ("or", "gr", "bl") and m["href"].startswith("modules/"), m
+                assert m["c"] in ("or", "gr", "bl", "br") and m["href"].startswith("modules/"), m
                 tags.append(f'<span class="tg modtag {m["c"]}">{e(m["name"])}</span>')
                 meta.append(f'<a class="modlink {m["c"]}" href="{e(m["href"])}"><i aria-hidden="true"></i>'
                             f'Buka {e(m["name"])}, {e(m["part"])}</a>')

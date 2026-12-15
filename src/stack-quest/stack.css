@@ -1,0 +1,98 @@
+/* Stack Quest: aksen cokelat (pasangan kabel keempat T568B). Dimuat setelah frame.css dan packet.css,
+   jadi topologi, log, CLI, .cb, .ask, dan tombol aria-pressed ikut dipakai. */
+:root{--accent:#7B4B2A;--accent-text:#6A3F22;--upper:#F3E8DF}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--accent:#C99A74;--accent-text:#D9B08E;--upper:#2E2119}}
+[data-theme=dark]{--accent:#C99A74;--accent-text:#D9B08E;--upper:#2E2119}
+
+/* L0 zona LAN */
+.topo .zone{fill:none;stroke:var(--rule);stroke-width:2;stroke-dasharray:6 6}
+.topo .zone-t{fill:var(--muted);font-size:13px;font-weight:700}
+.topo .zone-t.wan{fill:var(--accent-text)}
+
+/* L1 tumpukan OSI: layer 5-7 (yang jarang disentuh engineer jaringan) diberi latar lembut berbeda dari layer 1-4. */
+.osi-wrap{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:18px;align-items:start}
+.osi{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.osi-b{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 12px;font:inherit;font-weight:700;text-align:left;color:var(--ink);background:var(--surface-2);border:2px solid transparent;border-radius:var(--r);cursor:pointer}
+.osi-b.l7,.osi-b.l6,.osi-b.l5{background:var(--upper)}
+.osi-b:hover{border-color:var(--edge)}
+.osi-b[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.osi-num{font-family:var(--mono);width:1.4em;text-align:center}
+.osi-info{padding:14px 16px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
+.osi-info .osi-n{margin:0;font-size:.82rem;font-weight:700;color:var(--muted)}
+.osi-info h4{margin:2px 0 8px;font-size:1.25rem}
+.osi-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0}
+.osi-dl dt{font-weight:700;color:var(--muted);font-size:.9rem}
+.osi-dl dd{margin:0}
+.order-out{margin:12px 0 0;padding-left:1.6em;font-weight:700}
+
+/* L2 enkapsulasi */
+.enc{margin-top:12px;padding:14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
+.enc-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-weight:700}
+.enc-pdu{color:var(--accent-text)}
+.enc-row{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 10px}
+.enc-b{padding:10px 12px;border-radius:6px;font-weight:700;font-size:.92rem;border:2px solid transparent}
+.enc-b.data{background:var(--surface-2);border-color:var(--edge);flex:1;min-width:110px}
+.enc-b.tcp{background:var(--upper);border-color:var(--brown)}
+.enc-b.ip{background:var(--net-soft);border-color:var(--net)}
+.enc-b.eth,.enc-b.fcs{background:var(--ok-soft);border-color:var(--ok)}
+.enc-b.bits{font-family:var(--mono);background:var(--host-soft);border-color:var(--host);flex:1;overflow-wrap:anywhere}
+.enc-dots{display:flex;gap:6px}
+.enc-dots span{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.enc-dots span.past{background:var(--muted)}
+.enc-dots span.on{background:var(--accent)}
+.mapt td.tcpip{font-weight:700;background:var(--surface-2)}
+
+/* L4 / L6 terminal */
+.term{margin-top:12px;border-radius:var(--r);overflow:hidden;background:#17191E;color:#E9EBEF;border:1px solid #2B2F36}
+.term-out{margin:0;padding:12px 14px 4px;min-height:180px;max-height:340px;overflow:auto;white-space:pre-wrap;font:14px/1.5 var(--mono);background:none;color:inherit;border:0}
+.term-row{display:flex;align-items:center;padding:0 14px 10px;font:14px/1.5 var(--mono);cursor:text}
+.term-pr{white-space:pre}
+.term input.term-in,.term input.term-in:hover{flex:1;min-width:0;min-height:36px;padding:4px 0;font:inherit;color:#FFFFFF;background:transparent;border:0;border-radius:0;outline:none;caret-color:#F2B632}
+.term-row:focus-within{box-shadow:inset 0 0 0 2px #93B8EE}
+.term-keys{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 12px;background:#1F2228;border-top:1px solid #2B2F36}
+.term-keys .btn{background:#2B2F36;color:#E9EBEF;border-color:#3A3F48}
+.term-keys .btn:hover{background:#343942}
+.missions{margin-top:10px;padding:12px 14px;background:var(--surface-2);border-radius:var(--r)}
+.missions p{margin:0}
+.missions details{margin-top:6px}
+.missions summary{cursor:pointer;color:var(--accent-text);font-weight:700;min-height:32px;display:flex;align-items:center}
+
+/* L6 memori */
+.mem{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr) 170px minmax(0,1fr);gap:8px;align-items:stretch;margin:14px 0}
+.mem-b{position:relative;padding:12px;border:2px solid var(--edge);border-radius:var(--r);background:var(--surface)}
+.mem-b.ram{border-color:var(--accent)}
+.mem-where{margin:0;font-size:.8rem;font-weight:700;color:var(--muted)}
+.mem-b h4{margin:2px 0 6px;font-size:1rem}
+.mem-c{margin:0;font:13px/1.4 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:none;border:0;padding:0}
+.mem-badge{display:inline-block;margin-top:8px;padding:2px 8px;font-size:.78rem;font-weight:700;border-radius:4px;background:var(--host-soft);color:var(--host-text);border:1px solid var(--host)}
+.mem-ar{display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:.78rem;color:var(--muted);text-align:center}
+.mem-ar span{display:block;padding:4px 6px;border-top:2px solid var(--rule)}
+
+/* L7 sesi */
+.ses tr.sel td{background:var(--upper)}
+.linkbtn{font:inherit;font-weight:700;color:var(--accent-text);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.seq{width:100%;height:auto;display:block;margin-top:12px}
+.seq .seq-box{fill:var(--surface);stroke:var(--edge);stroke-width:2}
+.seq .seq-t{fill:var(--ink);font-weight:700;font-size:14px}
+.seq .seq-s{fill:var(--muted);font:12px var(--mono)}
+.seq .seq-life{stroke:var(--rule);stroke-width:2;stroke-dasharray:4 5}
+.seq .seq-a{stroke-width:2.5;fill:none}
+.seq .seq-a.req,.seq .seq-a.seg{stroke:var(--net)}
+.seq .seq-a.rep,.seq .seq-a.ack{stroke:var(--ok)}
+.seq .seq-a.ctl{stroke:var(--accent)}
+.seq .seq-a.re{stroke:var(--host);stroke-dasharray:6 4}
+.seq .seq-head{fill:var(--ink)}
+.seq .seq-l{fill:var(--ink);font-size:13px}
+.seq .seq-l.sm{font-size:11px}
+.seq .seq-x{fill:var(--bad);font-weight:700;font-size:13px}
+.app-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px}
+.seg-chip{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;font-family:var(--mono);font-weight:700;border-radius:6px;background:var(--net-soft);border:1px solid var(--net)}
+
+@media (max-width: 920px){
+  .mem{grid-template-columns:minmax(0,1fr)}
+  .mem-ar{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left}
+  .mem-ar span{border-top:0;border-left:2px solid var(--rule)}
+}
+@media (max-width: 760px){
+  .osi-wrap{grid-template-columns:minmax(0,1fr)}
+}

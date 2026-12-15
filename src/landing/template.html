@@ -40,6 +40,15 @@
   <section aria-labelledby="h-mod">
     <h2 id="h-mod">Modul</h2>
     <ol class="mods">
+      <li class="mod br">
+        <span class="swatch" aria-hidden="true"><i></i><i></i></span>
+        <div class="mod-body">
+          <h3>Stack Quest</h3>
+          <p>Model OSI dan TCP/IP, enkapsulasi, simulator CLI Cisco IOS untuk berlatih mode, bantuan, dan menyimpan konfigurasi, lalu port, TCP, dan UDP.</p>
+          <p class="prog"><span id="t4">0 dari 10 level selesai</span><span class="bar" role="progressbar" aria-label="Progress Stack Quest" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="p4"></i></span></p>
+        </div>
+        <a class="btn primary" href="modules/stack-quest/">Buka Stack Quest</a>
+      </li>
       <li class="mod or">
         <span class="swatch" aria-hidden="true"><i></i><i></i></span>
         <div class="mod-body">
@@ -114,7 +123,7 @@
     if(o&&o.cleared&&typeof o.cleared==='object') for(var i=0;i<10;i++){ if(o.cleared['L'+i]===true) c++; }
     var b=document.getElementById(bar); b.style.width=(c*10)+'%'; b.parentNode.setAttribute('aria-valuenow',String(c));
     document.getElementById(txt).textContent=c+' dari 10 level selesai';}
-  prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2'); prog('packetQuest.v1','p3','t3');
+  prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2'); prog('packetQuest.v1','p3','t3'); prog('stackQuest.v1','p4','t4');
 
   /* Peta level. Data dari localStorage tidak dipercaya: hanya nomor level yang ada di halaman ini yang dipakai.
      Semua teks dinamis ditulis lewat textContent. */

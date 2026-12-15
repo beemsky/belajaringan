@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack Quest: Model OSI, Cisco IOS &amp; Layer 4 (CCNA)</title>
+<meta name="description" content="Modul interaktif persiapan CCNA: model OSI dan TCP/IP, enkapsulasi, simulator CLI Cisco IOS, running-config dan startup-config, port, TCP dan UDP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%23E07A1F%27/%3E%3Crect x=%2711%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%232F8F4E%27/%3E%3Crect x=%2718%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%232563B0%27/%3E%3Crect x=%2725%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%237B4B2A%27/%3E%3C/svg%3E">
+<style id="css"></style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke materi</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span class="h"></span></div>
+      <h1>Stack Quest<small>CCNA 200-301 · Model OSI, Cisco IOS &amp; Layer 4</small></h1>
+    </div>
+    <div class="xp" aria-live="polite">
+      <span id="xpText">XP 0</span>
+      <div class="xp-bar" role="progressbar" aria-label="Level selesai" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="xpBar"><div class="xp-fill" id="xpFill"></div></div>
+      <span id="lvText">0/10</span>
+    </div>
+    <div class="tb-btns">
+      <button class="btn small" id="openCheat" type="button" aria-haspopup="dialog"><span aria-hidden="true">#</span><span class="lbl">Contekan</span><span class="sr">Buka tabel contekan</span></button>
+      <button class="btn small icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap"><svg class="theme-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="map" aria-label="Peta level"><h2>Peta Level</h2><ol id="mapList"></ol></nav>
+  <main id="main" tabindex="-1">
+
+<!-- L0 -->
+<section class="level" id="L0" aria-labelledby="h-L0">
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">0</div><div><p class="lv-kicker">Level 0 · Section 03</p><h2 id="h-L0">Jaringan itu apa</h2></div></div>
+  <p class="lead">Jaringan adalah perangkat-perangkat yang saling tersambung supaya bisa bertukar data. Perangkat di satu gedung membentuk LAN (Local Area Network). LAN di kota berbeda disambungkan lewat WAN (Wide Area Network), dan internet adalah jaringan dari banyak sekali jaringan.</p>
+  <div class="card">
+    <h3>LAN, WAN, dan internet</h3>
+    <div id="lanSvg"></div>
+    <p class="sum" style="margin-top:8px">Dua kantor contoh di modul ini: Jakarta dan Surabaya. Masing-masing punya LAN sendiri, lalu keduanya disambungkan lewat WAN.</p>
+  </div>
+  <div class="card flat">
+    <h3>Tujuh karakteristik jaringan</h3>
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Karakteristik</th><th scope="col">Pertanyaannya</th></tr></thead><tbody>
+      <tr><td>Topologi</td><td>Perangkat-perangkatnya disambungkan dengan bentuk seperti apa?</td></tr>
+      <tr><td>Kecepatan</td><td>Seberapa cepat data bisa dikirim?</td></tr>
+      <tr><td>Biaya</td><td>Berapa biaya membangun dan merawatnya?</td></tr>
+      <tr><td>Keamanan</td><td>Seberapa terlindungi jaringan dan datanya?</td></tr>
+      <tr><td>Ketersediaan</td><td>Seberapa sering jaringan bisa dipakai saat dibutuhkan?</td></tr>
+      <tr><td>Skalabilitas</td><td>Seberapa mudah jaringan diperbesar?</td></tr>
+      <tr><td>Keandalan</td><td>Seberapa jarang komponennya bermasalah atau membuat error?</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>Karakteristik mana yang sedang bermasalah?</h3>
+    <div class="match" id="charMatch"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="charCheck">Cek</button></div>
+  </div>
+  <div class="quiz" data-quiz="L0"></div>
+  <div class="lv-nav"><span></span><a class="btn primary" href="#L1">Lanjut ke Level 1: Model OSI</a></div>
+</section>
+
+<!-- L1 -->
+<section class="level" id="L1" aria-labelledby="h-L1" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">1</div><div><p class="lv-kicker">Level 1 · Section 03</p><h2 id="h-L1">Model OSI, tujuh layer</h2></div></div>
+  <p class="lead">Model OSI dari ISO membagi proses komunikasi jaringan menjadi tujuh layer. Setiap layer melayani layer di atasnya dan dilayani layer di bawahnya. Pembuat teknologi cukup fokus di layer-nya sendiri asal mengikuti standar layer di atas dan di bawahnya, jadi perangkat dari vendor berbeda tetap bisa bekerja sama.</p>
+  <div class="card">
+    <h3>Klik sebuah layer</h3>
+    <div class="osi-wrap">
+      <ol class="osi" id="osiStack" aria-label="Tujuh layer OSI, dari atas"></ol>
+      <div class="osi-info" id="osiInfo" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card host"><span class="tag">Dari bawah ke atas</span><p><b>P</b>ak <b>D</b>edi <b>N</b>onton <b>T</b>elevisi <b>S</b>ambil <b>P</b>egang <b>A</b>pel: Physical, Data Link, Network, Transport, Session, Presentation, Application.</p></div>
+    <div class="card net"><span class="tag">Dari atas ke bawah</span><p><b>A</b>yo <b>P</b>ergi <b>S</b>ekolah <b>T</b>anpa <b>N</b>geluh <b>D</b>ong <b>P</b>ak: Application, Presentation, Session, Transport, Network, Data Link, Physical.</p></div>
+  </div>
+  <div class="card">
+    <h3>Susun ketujuh layer</h3>
+    <p>Klik nama layer berurutan dari Layer 1 (paling bawah) sampai Layer 7.</p>
+    <div class="ctrl" id="orderBtns" role="group" aria-label="Nama layer"></div>
+    <ol class="order-out" id="orderOut" aria-live="polite"></ol>
+    <p class="fb" id="orderFb" aria-live="polite"></p>
+  </div>
+  <div class="quiz" data-quiz="L1"></div>
+  <div class="lv-nav"><a class="btn" href="#L0">Level 0</a><a class="btn primary" href="#L2">Lanjut ke Level 2: Enkapsulasi</a></div>
+</section>
+
+<!-- L2 -->
+<section class="level" id="L2" aria-labelledby="h-L2" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">2</div><div><p class="lv-kicker">Level 2 · Section 03</p><h2 id="h-L2">Enkapsulasi, PDU, dan TCP/IP</h2></div></div>
+  <p class="lead">Di pengirim, data turun dari Layer 7 ke Layer 1 dan setiap layer menambahkan header-nya sendiri (enkapsulasi). Di penerima, prosesnya terbalik: header dibuka satu per satu dari Layer 1 ke atas (de-enkapsulasi). Bentuk data di tiap tahap punya nama sendiri, disebut PDU (Protocol Data Unit).</p>
+  <div class="card">
+    <h3>Ikuti satu email dari pengirim ke penerima</h3>
+    <div class="ctrl"><button class="btn primary" type="button" id="encNext">Langkah berikutnya</button><button class="btn small" type="button" id="encReset">Ulang</button></div>
+    <div class="enc" id="encView"></div>
+    <p class="vstep" id="encSay" aria-live="polite"></p>
+  </div>
+  <div class="card flat">
+    <h3>OSI dan TCP/IP</h3>
+    <p>OSI adalah model konseptual. Yang benar-benar dipakai mengirim data di jaringan sungguhan adalah TCP/IP, yang dikembangkan ARPA milik Departemen Pertahanan AS. Lapisannya lebih sedikit, tapi fungsinya setara.</p>
+    <div class="map-osi" id="osiMap"></div>
+  </div>
+  <div class="card">
+    <h3>Ini terjadi di layer berapa?</h3>
+    <div class="score"><span id="lyScore">Benar 0/0</span></div>
+    <div class="qbox" id="lyBox"></div>
+  </div>
+  <div class="quiz" data-quiz="L2"></div>
+  <div class="lv-nav"><a class="btn" href="#L1">Level 1</a><a class="btn primary" href="#L3">Lanjut ke Level 3: Masuk ke Perangkat Cisco</a></div>
+</section>
+
+<!-- L3 -->
+<section class="level" id="L3" aria-labelledby="h-L3" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">3</div><div><p class="lv-kicker">Level 3 · Section 04</p><h2 id="h-L3">Sistem operasi Cisco dan cara masuk ke perangkat</h2></div></div>
+  <p class="lead">Router dan switch Cisco dikelola lewat CLI (Command Line Interface). Sistem operasinya berbeda menurut lini produk, tapi perintah CLI-nya hampir sama semua.</p>
+  <div class="tbl-wrap"><table><thead><tr><th scope="col">Sistem operasi</th><th scope="col">Dipakai di</th></tr></thead><tbody>
+    <tr><td>IOS</td><td>Sebagian besar router dan switch enterprise Cisco. Dipakai di router Cisco sejak awal</td></tr>
+    <tr><td>IOS-XE</td><td>Router ASR1000 untuk service provider</td></tr>
+    <tr><td>IOS-XR</td><td>Router service provider seperti NCS, CRS, ASR9000, XR12000</td></tr>
+    <tr><td>NX-OS</td><td>Switch data center Nexus dan MDS</td></tr>
+    <tr><td>CatOS</td><td>Switch Catalyst generasi awal. Sudah tidak dipakai lagi</td></tr>
+  </tbody></table></div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card host"><span class="tag">Console</span><p>Kabel console dari laptop langsung ke port console perangkat. Dipakai untuk konfigurasi awal (perangkat baru belum punya IP), saat IP-nya tidak bisa dijangkau, dan untuk melihat proses booting.</p></div>
+    <div class="card net"><span class="tag">SSH</span><p>Masuk lewat jaringan ke IP manajemen perangkat, dengan koneksi terenkripsi. Cara yang dipakai sehari-hari, sering dipadukan dengan server AAA.</p></div>
+    <div class="card"><span class="tag">Telnet</span><p>Juga lewat jaringan, tapi semua isinya termasuk password dikirim tanpa enkripsi. Didukung, tapi tidak disarankan.</p></div>
+  </div>
+  <div class="card">
+    <h3>In-band dan out-of-band</h3>
+    <div class="ctrl" role="group" aria-label="Pilih jalur manajemen"><button class="btn" type="button" id="ibBtn" aria-pressed="true">In-band</button><button class="btn" type="button" id="oobBtn" aria-pressed="false">Out-of-band</button></div>
+    <div id="oobSvg"></div>
+    <p class="sum" id="oobSay" aria-live="polite" style="margin-top:8px"></p>
+  </div>
+  <div class="card">
+    <h3>Pakai cara apa?</h3>
+    <div class="match" id="accMatch"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="accCheck">Cek</button></div>
+  </div>
+  <div class="quiz" data-quiz="L3"></div>
+  <div class="lv-nav"><a class="btn" href="#L2">Level 2</a><a class="btn primary" href="#L4">Lanjut ke Level 4: Mode CLI</a></div>
+</section>
+
+<!-- L4 -->
+<section class="level" id="L4" aria-labelledby="h-L4" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">4</div><div><p class="lv-kicker">Level 4 · Section 04</p><h2 id="h-L4">Mode-mode CLI IOS</h2></div></div>
+  <p class="lead">CLI IOS bertingkat. Setiap mode punya daftar perintahnya sendiri, dan prompt selalu memberi tahu kamu sedang di mode apa. Perintah yang benar di mode yang salah akan ditolak.</p>
+  <div class="tbl-wrap"><table><thead><tr><th scope="col">Prompt</th><th scope="col">Mode</th><th scope="col">Masuk dengan</th></tr></thead><tbody>
+    <tr><td class="mono">Router&gt;</td><td>User EXEC</td><td>Login</td></tr>
+    <tr><td class="mono">Router#</td><td>Privileged EXEC</td><td class="mono">enable</td></tr>
+    <tr><td class="mono">Router(config)#</td><td>Global configuration</td><td class="mono">configure terminal</td></tr>
+    <tr><td class="mono">Router(config-if)#</td><td>Interface configuration</td><td class="mono">interface GigabitEthernet0/0</td></tr>
+  </tbody></table></div>
+  <p class="prose"><span class="mono">exit</span> turun satu tingkat. <span class="mono">end</span> (atau Ctrl+Z) langsung kembali ke Privileged EXEC dari tingkat mana pun.</p>
+  <div class="card">
+    <h3>Simulator CLI</h3>
+    <p>Ketik perintah lalu tekan Enter. Simulator ini mengenal perintah yang dibahas di section 04, termasuk singkatan, <span class="mono">?</span>, Tab, panah atas dan bawah, Ctrl+A, Ctrl+E, Ctrl+U, dan Ctrl+Z.</p>
+    <div class="missions" id="cliMissions" aria-live="polite"></div>
+    <div class="term" id="term1"></div>
+  </div>
+  <div class="quiz" data-quiz="L4"></div>
+  <div class="lv-nav"><a class="btn" href="#L3">Level 3</a><a class="btn primary" href="#L5">Lanjut ke Level 5: Bantuan, Singkatan, Pipe</a></div>
+</section>
+
+<!-- L5 -->
+<section class="level" id="L5" aria-labelledby="h-L5" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">5</div><div><p class="lv-kicker">Level 5 · Section 04</p><h2 id="h-L5">Bantuan, singkatan, dan pipe</h2></div></div>
+  <p class="lead">Tidak ada yang hafal semua perintah IOS. Yang perlu dikuasai adalah cara menemukannya dengan cepat dan cara menyaring output yang panjang.</p>
+  <div class="grid2">
+    <div class="card net"><span class="tag">Bantuan dengan ?</span><p><span class="mono">sh?</span> (tanpa spasi) menampilkan semua perintah yang diawali "sh". <span class="mono">show ?</span> (dengan spasi) menampilkan kata kunci yang bisa ditulis sesudah <span class="mono">show</span>.</p></div>
+    <div class="card host"><span class="tag">Singkatan</span><p>Perintah boleh disingkat selama singkatannya hanya cocok dengan satu perintah. <span class="mono">en</span> diterima sebagai <span class="mono">enable</span>, tapi <span class="mono">di</span> di Privileged EXEC ditolak karena cocok dengan <span class="mono">dir</span>, <span class="mono">disable</span>, dan <span class="mono">disconnect</span>.</p></div>
+  </div>
+  <div class="card">
+    <h3>Diterima, ambigu, atau ditolak?</h3>
+    <div class="score"><span id="abScore">Benar 0/0</span></div>
+    <div class="qbox" id="abBox"></div>
+  </div>
+  <div class="card flat">
+    <h3>Tombol yang menghemat waktu</h3>
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Tombol</th><th scope="col">Fungsi</th></tr></thead><tbody>
+      <tr><td>Panah atas dan bawah</td><td>Memanggil ulang perintah sebelumnya di tingkat mode yang sama</td></tr>
+      <tr><td>Ctrl+A / Ctrl+E</td><td>Pindah ke awal / akhir baris</td></tr>
+      <tr><td>Ctrl+U</td><td>Menghapus seluruh baris</td></tr>
+      <tr><td>Tab</td><td>Melengkapi perintah yang sudah diketik sebagian</td></tr>
+      <tr><td>Enter / Spasi (saat output panjang)</td><td>Lanjut satu baris / satu halaman</td></tr>
+      <tr><td>Ctrl+C</td><td>Berhenti menampilkan output dan kembali ke prompt</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>Menyaring output dengan pipe</h3>
+    <p>Output <span class="mono">show running-config</span> bisa sangat panjang. Tanda <span class="mono">|</span> menyaringnya. Pencarian di pipe membedakan huruf besar dan kecil, walaupun perintah IOS sendiri tidak.</p>
+    <div class="ctrl">
+      <span class="mono">R1#show running-config |</span>
+      <label class="sr" for="pipeOp">Jenis filter</label>
+      <select id="pipeOp"><option value="include">include</option><option value="exclude">exclude</option><option value="begin">begin</option><option value="section">section</option></select>
+      <label class="sr" for="pipeWord">Kata kunci</label>
+      <input id="pipeWord" type="text" value="interface" maxlength="30" autocomplete="off" spellcheck="false">
+      <button class="btn primary" type="button" id="pipeGo">Jalankan</button>
+    </div>
+    <div class="ctrl" role="group" aria-label="Contoh cepat">
+      <button class="btn small" type="button" data-pipe="begin|hostname">begin hostname</button>
+      <button class="btn small" type="button" data-pipe="begin|Hostname">begin Hostname</button>
+      <button class="btn small" type="button" data-pipe="include|address">include address</button>
+      <button class="btn small" type="button" data-pipe="section|line">section line</button>
+    </div>
+    <pre class="cli" id="pipeOut" aria-live="polite"></pre>
+    <p class="sum" id="pipeWhy" aria-live="polite" style="margin-top:8px"></p>
+  </div>
+  <div class="quiz" data-quiz="L5"></div>
+  <div class="lv-nav"><a class="btn" href="#L4">Level 4</a><a class="btn primary" href="#L6">Lanjut ke Level 6: Menyimpan Konfigurasi</a></div>
+</section>
+
+<!-- L6 -->
+<section class="level" id="L6" aria-labelledby="h-L6" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">6</div><div><p class="lv-kicker">Level 6 · Section 04</p><h2 id="h-L6">Running-config dan startup-config</h2></div></div>
+  <p class="lead">Perintah konfigurasi langsung berlaku begitu diketik, tapi hanya disimpan di RAM. Kalau perangkat restart, konfigurasi yang belum disimpan ke NVRAM hilang.</p>
+  <div class="mem" id="memView" aria-live="polite"></div>
+  <div class="card">
+    <h3>Coba sendiri</h3>
+    <div class="missions" id="memMissions" aria-live="polite"></div>
+    <div class="term" id="term2"></div>
+  </div>
+  <div class="card trap">
+    <span class="tag">Jebakan</span>
+    <h3>Pertanyaan "Save?" saat reload</h3>
+    <p>Kalau ada perubahan yang belum disimpan, <span class="mono">reload</span> bertanya <span class="mono">System configuration has been modified. Save? [yes/no]</span>. Menjawab <span class="mono">yes</span> menyimpan running-config ke NVRAM. Saat factory reset setelah <span class="mono">erase startup-config</span>, jawablah <span class="mono">no</span>. Kalau tidak, konfigurasi lama tersimpan lagi.</p>
+  </div>
+  <div class="quiz" data-quiz="L6"></div>
+  <div class="lv-nav"><a class="btn" href="#L5">Level 5</a><a class="btn primary" href="#L7">Lanjut ke Level 7: Port</a></div>
+</section>
+
+<!-- L7 -->
+<section class="level" id="L7" aria-labelledby="h-L7" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">7</div><div><p class="lv-kicker">Level 7 · Section 05</p><h2 id="h-L7">Layer 4: port dan banyak sesi sekaligus</h2></div></div>
+  <p class="lead">Layer 4 mengantar data dari aplikasi di satu host ke aplikasi di host lain. Port tujuan menunjukkan aplikasi mana yang dituju di server, misalnya 80 untuk HTTP. Pengirim juga memasang port sumber, dan pasangan port sumber dan tujuan inilah yang membuat satu laptop bisa membuka banyak sesi sekaligus lewat satu kabel. Ini disebut session multiplexing.</p>
+  <div class="card">
+    <h3>Buka beberapa sesi dari laptop</h3>
+    <p>Laptop 192.168.30.25 membuka koneksi ke server 172.18.5.80. Tiap sesi mendapat port sumber acak dari sistem operasi. Klik baris tabel untuk melihat permintaan dan balasannya.</p>
+    <div class="ctrl" role="group" aria-label="Buka sesi">
+      <button class="btn" type="button" data-app="http">Tab web (HTTP)</button>
+      <button class="btn" type="button" data-app="https">Tab web aman (HTTPS)</button>
+      <button class="btn" type="button" data-app="smtp">Kirim email (SMTP)</button>
+      <button class="btn" type="button" data-app="ssh">SSH ke server</button>
+      <button class="btn" type="button" data-app="dns">Tanya DNS</button>
+      <button class="btn small" type="button" id="sesClear">Tutup semua</button>
+    </div>
+    <div class="tbl-wrap"><table class="ses"><thead><tr><th scope="col">Aplikasi</th><th scope="col">Protokol</th><th scope="col">Port sumber</th><th scope="col">Port tujuan</th></tr></thead><tbody id="sesBody"></tbody></table></div>
+    <div id="sesSvg"></div>
+    <p class="sum" id="sesSay" aria-live="polite" style="margin-top:8px"></p>
+  </div>
+  <div class="card">
+    <h3>Port tujuan yang wajib hafal</h3>
+    <div class="match" id="portMatch"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="portCheck">Cek</button></div>
+  </div>
+  <div class="quiz" data-quiz="L7"></div>
+  <div class="lv-nav"><a class="btn" href="#L6">Level 6</a><a class="btn primary" href="#L8">Lanjut ke Level 8: TCP vs UDP</a></div>
+</section>
+
+<!-- L8 -->
+<section class="level" id="L8" aria-labelledby="h-L8" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">8</div><div><p class="lv-kicker">Level 8 · Boss level</p><h2 id="h-L8">TCP vs UDP</h2></div></div>
+  <p class="lead">TCP dan UDP adalah dua protokol Layer 4 yang paling umum. TCP membangun koneksi dulu, menomori segmen, meminta konfirmasi, dan mengirim ulang yang hilang. UDP langsung mengirim tanpa semua itu. TCP lebih andal, UDP lebih ringan.</p>
+  <div class="tbl-wrap"><table><thead><tr><th scope="col"></th><th scope="col">TCP</th><th scope="col">UDP</th></tr></thead><tbody>
+    <tr><td>Koneksi</td><td>Dibangun dulu lewat three-way handshake</td><td>Tidak ada, langsung kirim</td></tr>
+    <tr><td>Urutan</td><td>Segmen bernomor, disusun ulang sesuai urutan</td><td>Diteruskan apa adanya</td></tr>
+    <tr><td>Keandalan</td><td>Penerima mengirim ACK, yang hilang dikirim ulang</td><td>Tidak ada ACK, yang hilang ya hilang</td></tr>
+    <tr><td>Flow control</td><td>Ada</td><td>Tidak ada</td></tr>
+    <tr><td>Cocok untuk</td><td>Web, email, transfer file, SSH</td><td>Suara dan video real-time, DNS, SNMP, TFTP</td></tr>
+  </tbody></table></div>
+  <div class="card" style="margin-top:16px">
+    <h3>Kirim lima segmen</h3>
+    <fieldset class="cfgset"><legend>Skenario</legend>
+      <div class="ctrl" role="radiogroup" aria-label="Protokol">
+        <label class="cb"><input type="radio" name="proto" value="tcp" checked> TCP</label>
+        <label class="cb"><input type="radio" name="proto" value="udp"> UDP</label>
+      </div>
+      <label class="cb"><input type="checkbox" id="lose3" checked> Segmen 3 hilang di jalan</label>
+      <label class="cb"><input type="checkbox" id="swap45"> Segmen 4 dan 5 tiba tertukar</label>
+    </fieldset>
+    <div class="ask" id="tuAsk"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="tuRun">Kirim</button></div>
+    <div id="tuSvg"></div>
+    <div id="tuApp" aria-live="polite"></div>
+  </div>
+  <div class="quiz" data-quiz="L8"></div>
+  <div class="lv-nav"><a class="btn" href="#L7">Level 7</a><a class="btn primary" href="#L9">Lanjut ke Level 9: Arena</a></div>
+</section>
+
+<!-- L9 -->
+<section class="level" id="L9" aria-labelledby="h-L9" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">9</div><div><p class="lv-kicker">Level 9 · Arena</p><h2 id="h-L9">Arena latihan</h2></div></div>
+  <p class="lead">Soalnya diambil acak dari semua level, dan level ini selesai setelah 5 jawaban benar. Sesudah itu, kerjakan lab Packet Tracer di folder section 04 untuk mencoba CLI di router simulasi.</p>
+  <div class="card">
+    <div class="arena-top">
+      <label for="aMode">Jenis soal</label>
+      <select id="aMode">
+        <option value="mix">Campur semua</option>
+        <option value="osi">Layer OSI</option>
+        <option value="pdu">PDU dan TCP/IP</option>
+        <option value="cli">Mode dan perintah CLI</option>
+        <option value="mem">Menyimpan konfigurasi</option>
+        <option value="port">Port</option>
+        <option value="tu">TCP atau UDP</option>
+      </select>
+      <div class="score"><span id="aScore">Benar 0/0</span><span id="aStreak">Beruntun 0</span></div>
+    </div>
+    <div class="qbox" id="aBox"></div>
+  </div>
+  <div class="lv-nav"><a class="btn" href="#L8">Level 8</a><a class="btn" href="#L0">Kembali ke Level 0</a></div>
+</section>
+
+  </main>
+</div>
+
+<footer><div class="in"><p><a id="homeLink" href="../../" hidden>Kembali ke peta level</a></p>Catatan belajar pribadi, disusun sambil belajar dari course <i>Cisco CCNA 200-301: The Complete Guide to Getting Certified</i> karya Neil Anderson (Udemy). Penjelasan, contoh, simulasi, dan jembatan keledai di halaman ini dibuat sendiri. Simulator CLI hanya mengenal sebagian kecil perintah IOS dan outputnya disederhanakan. Bukan materi resmi Cisco atau Udemy. Progress dan XP disimpan di browser ini saja.</div></footer>
+
+<dialog id="cheat" aria-labelledby="cheatTitle">
+  <div class="dlg-head"><h2 id="cheatTitle">Contekan OSI, IOS &amp; Layer 4</h2><button class="btn small" type="button" id="closeCheat">Tutup</button></div>
+  <div class="dlg-body">
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Topik</th><th scope="col">Yang wajib ingat</th></tr></thead><tbody>
+      <tr><td>OSI (7 ke 1)</td><td>Application, Presentation, Session, Transport, Network, Data Link, Physical</td></tr>
+      <tr><td>TCP/IP</td><td>Application (OSI 5-7), Transport, Internet, Link (OSI 1-2)</td></tr>
+      <tr><td>PDU</td><td>Data, Segment (L4), Packet (L3), Frame (L2), Bit (L1)</td></tr>
+      <tr><td>Perangkat</td><td>Router di L3, switch di L2, hub di L1</td></tr>
+      <tr><td>Masuk perangkat</td><td>Console untuk awal dan darurat, SSH sehari-hari, Telnet tidak aman</td></tr>
+      <tr><td>Mode CLI</td><td>&gt; user, # privileged, (config)# global, (config-if)# interface. exit turun satu, end ke #</td></tr>
+      <tr><td>do</td><td>Menjalankan perintah EXEC dari mode konfigurasi</td></tr>
+      <tr><td>Memori</td><td>IOS di Flash, startup-config di NVRAM, running-config di RAM</td></tr>
+      <tr><td>Simpan</td><td class="mono">copy running-config startup-config</td></tr>
+      <tr><td>Factory reset</td><td class="mono">erase startup-config lalu reload (jawab no saat Save?)</td></tr>
+      <tr><td>Port TCP</td><td>FTP 21, SSH 22, Telnet 23, HTTP 80, HTTPS 443</td></tr>
+      <tr><td>Port UDP</td><td>TFTP 69, SNMP 161. DNS 53 memakai UDP dan TCP</td></tr>
+      <tr><td>Handshake TCP</td><td>SYN, SYN-ACK, ACK</td></tr>
+    </tbody></table></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="app"></script>
+</body>
+</html>

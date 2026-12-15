@@ -27,6 +27,7 @@
 .swatch i{flex:1;border-radius:3px}
 .mod.or .swatch i:first-child{background:repeating-linear-gradient(160deg,var(--wire-wh) 0 8px,var(--wire-or) 8px 13px)} .mod.or .swatch i:last-child{background:var(--wire-or)}
 .mod.gr .swatch i:first-child{background:repeating-linear-gradient(160deg,var(--wire-wh) 0 8px,var(--wire-gr) 8px 13px)} .mod.gr .swatch i:last-child{background:var(--wire-gr)}
+.mod.br .swatch i:first-child{background:repeating-linear-gradient(160deg,var(--wire-wh) 0 8px,var(--wire-br) 8px 13px)} .mod.br .swatch i:last-child{background:var(--wire-br)}
 .mod.bl .swatch i:first-child{background:repeating-linear-gradient(160deg,var(--wire-wh) 0 8px,var(--wire-bl) 8px 13px)} .mod.bl .swatch i:last-child{background:var(--wire-bl)}
 .mod h3{font-size:1.25rem;margin:0 0 4px}
 .mod p{margin:0 0 6px;max-width:60ch}
@@ -38,6 +39,7 @@
 .mod.or .prog .bar i{background:var(--wire-or)}
 .mod.gr .prog .bar i{background:var(--wire-gr)}
 .mod.bl .prog .bar i{background:var(--wire-bl)}
+.mod.br .prog .bar i{background:var(--wire-br)}
 /* Peta level (gaya game). Tiap dunia = satu minggu, diberi warna kabel T568B secara bergiliran dan latar lembut
    warna yang sama supaya batas dunia terlihat. Jalan digambar JavaScript di belakang node (SVG); bagian jalan yang
    sudah dilalui diwarnai warna dunia. Bayangan bawah di tombol level dan boss dipakai sebagai tanda "bisa ditekan"
@@ -90,7 +92,7 @@
 .lbl .t{font-weight:700;font-size:.92rem;line-height:1.25}
 .tgs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .tg{font-size:.72rem;line-height:1.5;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:0 5px;white-space:nowrap}
-.tg.modtag.or{border-color:var(--host);color:var(--host-text)} .tg.modtag.gr{border-color:var(--ok);color:var(--ok)} .tg.modtag.bl{border-color:var(--net);color:var(--net-text)}
+.tg.modtag.or{border-color:var(--host);color:var(--host-text)} .tg.modtag.gr{border-color:var(--ok);color:var(--ok)} .tg.modtag.bl{border-color:var(--net);color:var(--net-text)} .tg.modtag.br{border-color:var(--brown);color:var(--ink)}
 .you{position:absolute;z-index:2;top:-18px;left:50%;display:flex;align-items:center;gap:2px;pointer-events:none;
   transform:translateX(calc(var(--amp) * var(--zx,0) + 22px))}
 .you-art{width:40px;height:34px}
@@ -136,7 +138,7 @@ dialog.rm-panel{margin:0;inset:0 0 0 auto;width:min(440px,100vw);max-width:none;
 .rm-panel .lab,.rm-panel .soon{margin:10px 0 0;color:var(--muted)}
 .modlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:700}
 .modlink i{display:block;width:10px;height:18px;border-radius:2px}
-.modlink.or i{background:var(--wire-or)} .modlink.gr i{background:var(--wire-gr)} .modlink.bl i{background:var(--wire-bl)}
+.modlink.or i{background:var(--wire-or)} .modlink.gr i{background:var(--wire-gr)} .modlink.bl i{background:var(--wire-bl)} .modlink.br i{background:var(--wire-br)}
 .done{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;padding:0 14px;font-weight:700;border:2px solid var(--edge);border-radius:var(--r);cursor:pointer}
 .done input{width:22px;height:22px;margin:0;accent-color:var(--ok);cursor:pointer;flex:none}
 .done:has(input:checked){background:var(--ok-soft);border-color:var(--ok)}

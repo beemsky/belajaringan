@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1wdfbkXaqDxDPKZULlX/jWlGoKjKpTfYnjFiKQPfRkI='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rOLZEbP4zYqMqrpgxgU/ZeNj+66atIVtlyMD7hK7POo='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CCNA Quest: Ringkasan Belajar Jaringan Komputer</title>
@@ -403,6 +403,7 @@ footer .in{max-width:1180px;margin:0 auto}
 .swatch i{flex:1;border-radius:3px}
 .mod.or .swatch i:first-child{background:repeating-linear-gradient(160deg,var(--wire-wh) 0 8px,var(--wire-or) 8px 13px)} .mod.or .swatch i:last-child{background:var(--wire-or)}
 .mod.gr .swatch i:first-child{background:repeating-linear-gradient(160deg,var(--wire-wh) 0 8px,var(--wire-gr) 8px 13px)} .mod.gr .swatch i:last-child{background:var(--wire-gr)}
+.mod.br .swatch i:first-child{background:repeating-linear-gradient(160deg,var(--wire-wh) 0 8px,var(--wire-br) 8px 13px)} .mod.br .swatch i:last-child{background:var(--wire-br)}
 .mod.bl .swatch i:first-child{background:repeating-linear-gradient(160deg,var(--wire-wh) 0 8px,var(--wire-bl) 8px 13px)} .mod.bl .swatch i:last-child{background:var(--wire-bl)}
 .mod h3{font-size:1.25rem;margin:0 0 4px}
 .mod p{margin:0 0 6px;max-width:60ch}
@@ -414,6 +415,7 @@ footer .in{max-width:1180px;margin:0 auto}
 .mod.or .prog .bar i{background:var(--wire-or)}
 .mod.gr .prog .bar i{background:var(--wire-gr)}
 .mod.bl .prog .bar i{background:var(--wire-bl)}
+.mod.br .prog .bar i{background:var(--wire-br)}
 /* Peta level (gaya game). Tiap dunia = satu minggu, diberi warna kabel T568B secara bergiliran dan latar lembut
    warna yang sama supaya batas dunia terlihat. Jalan digambar JavaScript di belakang node (SVG); bagian jalan yang
    sudah dilalui diwarnai warna dunia. Bayangan bawah di tombol level dan boss dipakai sebagai tanda "bisa ditekan"
@@ -466,7 +468,7 @@ footer .in{max-width:1180px;margin:0 auto}
 .lbl .t{font-weight:700;font-size:.92rem;line-height:1.25}
 .tgs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .tg{font-size:.72rem;line-height:1.5;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:0 5px;white-space:nowrap}
-.tg.modtag.or{border-color:var(--host);color:var(--host-text)} .tg.modtag.gr{border-color:var(--ok);color:var(--ok)} .tg.modtag.bl{border-color:var(--net);color:var(--net-text)}
+.tg.modtag.or{border-color:var(--host);color:var(--host-text)} .tg.modtag.gr{border-color:var(--ok);color:var(--ok)} .tg.modtag.bl{border-color:var(--net);color:var(--net-text)} .tg.modtag.br{border-color:var(--brown);color:var(--ink)}
 .you{position:absolute;z-index:2;top:-18px;left:50%;display:flex;align-items:center;gap:2px;pointer-events:none;
   transform:translateX(calc(var(--amp) * var(--zx,0) + 22px))}
 .you-art{width:40px;height:34px}
@@ -512,7 +514,7 @@ dialog.rm-panel{margin:0;inset:0 0 0 auto;width:min(440px,100vw);max-width:none;
 .rm-panel .lab,.rm-panel .soon{margin:10px 0 0;color:var(--muted)}
 .modlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:700}
 .modlink i{display:block;width:10px;height:18px;border-radius:2px}
-.modlink.or i{background:var(--wire-or)} .modlink.gr i{background:var(--wire-gr)} .modlink.bl i{background:var(--wire-bl)}
+.modlink.or i{background:var(--wire-or)} .modlink.gr i{background:var(--wire-gr)} .modlink.bl i{background:var(--wire-bl)} .modlink.br i{background:var(--wire-br)}
 .done{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;padding:0 14px;font-weight:700;border:2px solid var(--edge);border-radius:var(--r);cursor:pointer}
 .done input{width:22px;height:22px;margin:0;accent-color:var(--ok);cursor:pointer;flex:none}
 .done:has(input:checked){background:var(--ok-soft);border-color:var(--ok)}
@@ -578,6 +580,15 @@ footer .in{max-width:960px}
   <section aria-labelledby="h-mod">
     <h2 id="h-mod">Modul</h2>
     <ol class="mods">
+      <li class="mod br">
+        <span class="swatch" aria-hidden="true"><i></i><i></i></span>
+        <div class="mod-body">
+          <h3>Stack Quest</h3>
+          <p>Model OSI dan TCP/IP, enkapsulasi, simulator CLI Cisco IOS untuk berlatih mode, bantuan, dan menyimpan konfigurasi, lalu port, TCP, dan UDP.</p>
+          <p class="prog"><span id="t4">0 dari 10 level selesai</span><span class="bar" role="progressbar" aria-label="Progress Stack Quest" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="p4"></i></span></p>
+        </div>
+        <a class="btn primary" href="modules/stack-quest/">Buka Stack Quest</a>
+      </li>
       <li class="mod or">
         <span class="swatch" aria-hidden="true"><i></i><i></i></span>
         <div class="mod-body">
@@ -628,9 +639,9 @@ footer .in{max-width:960px}
     <noscript><style>.node-info,.boss-info{display:block!important} .node,.boss-btn{pointer-events:none}</style><p class="rm-intro">JavaScript mati, jadi detail tiap level ditampilkan langsung di peta dan tanda selesai tidak tersedia.</p></noscript>
 <ol class="worlds">
 <li class="world w-or" data-week="1"><div class="world-head"><p class="wk">Dunia 1 &middot; Minggu 1</p><h3>Fondasi: dari host ke host sampai perjalanan paket</h3><p class="wk-count"><span class="cnt">0</span> dari 10 level selesai</p></div><div class="lvmap"><svg class="lvroad" aria-hidden="true" focusable="false"></svg><ol class="lvls">
-<li class="lvl z0" data-sec="03"><button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="03"><span class="orb"><span class="n">03</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl"><span class="t">Komunikasi antar-host</span><span class="tgs"></span></span><span class="sr st">, belum selesai</span></button><div class="node-info" id="info-03" hidden><p class="wk">Dunia 1 &middot; Level 03</p><h3>Komunikasi antar-host</h3><p class="en" lang="en">Host to Host Communications</p><p class="topics">Model OSI dan TCP/IP, layer atas dan layer bawah.</p></div></li>
-<li class="lvl z1" data-sec="04"><button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="04"><span class="orb"><span class="n">04</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl"><span class="t">Sistem operasi Cisco IOS</span><span class="tgs"><span class="tg">lab</span></span></span><span class="sr st">, belum selesai</span></button><div class="node-info" id="info-04" hidden><p class="wk">Dunia 1 &middot; Level 04</p><h3>Sistem operasi Cisco IOS</h3><p class="en" lang="en">The IOS Operating System</p><p class="topics">Masuk ke perangkat Cisco, navigasi CLI, manajemen konfigurasi.</p><p class="lab">Ada lab Packet Tracer di folder section ini.</p></div></li>
-<li class="lvl z2" data-sec="05"><button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="05"><span class="orb"><span class="n">05</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl"><span class="t">Layer 4: transport</span><span class="tgs"></span></span><span class="sr st">, belum selesai</span></button><div class="node-info" id="info-05" hidden><p class="wk">Dunia 1 &middot; Level 05</p><h3>Layer 4: transport</h3><p class="en" lang="en">OSI Layer 4 - The Transport Layer</p><p class="topics">Header transport, TCP dan UDP.</p></div></li>
+<li class="lvl z0" data-sec="03"><button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="03"><span class="orb"><span class="n">03</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl"><span class="t">Komunikasi antar-host</span><span class="tgs"><span class="tg modtag br">Stack Quest</span></span></span><span class="sr st">, belum selesai</span></button><div class="node-info" id="info-03" hidden><p class="wk">Dunia 1 &middot; Level 03</p><h3>Komunikasi antar-host</h3><p class="en" lang="en">Host to Host Communications</p><p class="topics">Model OSI dan TCP/IP, layer atas dan layer bawah.</p><a class="modlink br" href="modules/stack-quest/#L0"><i aria-hidden="true"></i>Buka Stack Quest, Level 0 sampai 2</a></div></li>
+<li class="lvl z1" data-sec="04"><button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="04"><span class="orb"><span class="n">04</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl"><span class="t">Sistem operasi Cisco IOS</span><span class="tgs"><span class="tg modtag br">Stack Quest</span><span class="tg">lab</span></span></span><span class="sr st">, belum selesai</span></button><div class="node-info" id="info-04" hidden><p class="wk">Dunia 1 &middot; Level 04</p><h3>Sistem operasi Cisco IOS</h3><p class="en" lang="en">The IOS Operating System</p><p class="topics">Masuk ke perangkat Cisco, navigasi CLI, manajemen konfigurasi.</p><p class="lab">Ada lab Packet Tracer di folder section ini.</p><a class="modlink br" href="modules/stack-quest/#L3"><i aria-hidden="true"></i>Buka Stack Quest, Level 3 sampai 6</a></div></li>
+<li class="lvl z2" data-sec="05"><button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="05"><span class="orb"><span class="n">05</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl"><span class="t">Layer 4: transport</span><span class="tgs"><span class="tg modtag br">Stack Quest</span></span></span><span class="sr st">, belum selesai</span></button><div class="node-info" id="info-05" hidden><p class="wk">Dunia 1 &middot; Level 05</p><h3>Layer 4: transport</h3><p class="en" lang="en">OSI Layer 4 - The Transport Layer</p><p class="topics">Header transport, TCP dan UDP.</p><a class="modlink br" href="modules/stack-quest/#L7"><i aria-hidden="true"></i>Buka Stack Quest, Level 7 sampai 9</a></div></li>
 <li class="lvl z1" data-sec="06"><button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="06"><span class="orb"><span class="n">06</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl"><span class="t">Layer 3: network</span><span class="tgs"><span class="tg modtag or">Subnet Quest</span></span></span><span class="sr st">, belum selesai</span></button><div class="node-info" id="info-06" hidden><p class="wk">Dunia 1 &middot; Level 06</p><h3>Layer 3: network</h3><p class="en" lang="en">OSI Layer 3 - The Network Layer</p><p class="topics">Header IP, unicast, broadcast, multicast, bilangan biner, IPv4, subnet mask, notasi slash.</p><a class="modlink or" href="modules/subnet-quest/#L1"><i aria-hidden="true"></i>Buka Subnet Quest, Level 1 dan 2</a></div></li>
 <li class="lvl z0" data-sec="07"><button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="07"><span class="orb"><span class="n">07</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl"><span class="t">Kelas IP address</span><span class="tgs"><span class="tg modtag or">Subnet Quest</span></span></span><span class="sr st">, belum selesai</span></button><div class="node-info" id="info-07" hidden><p class="wk">Dunia 1 &middot; Level 07</p><h3>Kelas IP address</h3><p class="en" lang="en">IP Address Classes</p><p class="topics">Kelas A, B, C, D, dan E.</p><a class="modlink or" href="modules/subnet-quest/#L8"><i aria-hidden="true"></i>Buka Subnet Quest, Level 8</a></div></li>
 <li class="lvl z3" data-sec="08"><button type="button" class="node" aria-haspopup="dialog" aria-controls="rmPanel" data-sec="08"><span class="orb"><span class="n">08</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl"><span class="t">Subnetting</span><span class="tgs"><span class="tg modtag or">Subnet Quest</span></span></span><span class="sr st">, belum selesai</span></button><div class="node-info" id="info-08" hidden><p class="wk">Dunia 1 &middot; Level 08</p><h3>Subnetting</h3><p class="topics">CIDR, subnetting, VLSM, subnet di oktet 3 dan 4, IP private.</p><a class="modlink or" href="modules/subnet-quest/"><i aria-hidden="true"></i>Buka Subnet Quest, Level 0 sampai 9</a></div></li>
@@ -710,7 +721,7 @@ footer .in{max-width:960px}
     if(o&&o.cleared&&typeof o.cleared==='object') for(var i=0;i<10;i++){ if(o.cleared['L'+i]===true) c++; }
     var b=document.getElementById(bar); b.style.width=(c*10)+'%'; b.parentNode.setAttribute('aria-valuenow',String(c));
     document.getElementById(txt).textContent=c+' dari 10 level selesai';}
-  prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2'); prog('packetQuest.v1','p3','t3');
+  prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2'); prog('packetQuest.v1','p3','t3'); prog('stackQuest.v1','p4','t4');
 
   /* Peta level. Data dari localStorage tidak dipercaya: hanya nomor level yang ada di halaman ini yang dipakai.
      Semua teks dinamis ditulis lewat textContent. */
