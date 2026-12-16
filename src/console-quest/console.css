@@ -1,0 +1,80 @@
+/* Console Quest: modul pertama Dunia 2. Warnanya ikut warna dunia di peta level (hijau, pasangan kabel 3 T568B).
+   Dimuat setelah frame.css, packet.css, dan stack.css supaya terminal, topologi, dan komponen umum dipakai ulang. */
+:root{--accent:#2F8F4E;--accent-text:#24703C;--upper:#E4F2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--accent:#62C98A;--accent-text:#7FD6A0;--upper:#163020}}
+[data-theme=dark]{--accent:#62C98A;--accent-text:#7FD6A0;--upper:#163020}
+
+h3.sub{margin-top:28px}
+pre.cfg{margin:12px 0 0;padding:10px 12px;font:13.5px/1.55 var(--mono);white-space:pre;overflow-x:auto;background:var(--surface-2);border-radius:6px;border:1px solid var(--rule)}
+.card pre.cfg{margin-bottom:10px}
+.warn{margin:10px 0 0;padding:10px 12px;border-radius:6px;background:var(--bad-soft);border:1px solid var(--bad)}
+.out-t{margin:12px 0 0;font:700 13px var(--mono);color:var(--muted)}
+
+/* L0 tujuh langkah */
+.steps7{margin:6px 0 0;padding-left:1.5em;display:grid;gap:6px}
+.steps7 li::marker{font-weight:700;color:var(--accent-text)}
+
+/* L1 kasus */
+.case{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-areas:"diag log" "fix log";gap:14px 16px;margin-top:12px;align-items:start}
+.case-diag{grid-area:diag}.case-fix{grid-area:fix}.case-log{grid-area:log;align-self:stretch}
+.case h4{margin:0 0 6px;font-size:.9rem;color:var(--muted)}
+.case-btns{display:flex;flex-direction:column;gap:6px}
+.case-btns .btn{justify-content:flex-start;text-align:left;font-weight:400}
+.case-stat{margin:12px 0 0;font-weight:700}
+.case-log{margin:0;min-height:320px;max-height:520px;overflow:auto;padding:12px 14px;font:13px/1.5 var(--mono);white-space:pre;background:#17191E;color:#E9EBEF;border-radius:var(--r)}
+.case-log:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* L2 dua console */
+.devtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.devtabs .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* L3 lab link */
+.link-lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:6px}
+.link-lab .side{padding:12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface-2)}
+.link-lab h4{margin:0 0 6px;font-family:var(--mono)}
+.link-lab label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.link-lab select{width:100%}
+.ln-res .grid2{margin-top:10px}
+
+/* L4 */
+.cdp-tg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0}
+#cdpOut,#lldpOut,#cdpRead{min-height:60px}
+
+/* L6 boot */
+.boot-set{display:grid;grid-template-columns:auto minmax(0,260px);gap:8px 14px;align-items:center;margin-top:6px}
+.boot-set .cb{grid-column:1 / -1}
+.boot-flow{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.boot-flow li{padding:8px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--surface)}
+.boot-flow li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;background:var(--ok);vertical-align:1px}
+.boot-flow .bf-warn::before{background:var(--host)}
+.boot-flow .bf-bad::before,.boot-flow .bf-end::before{background:var(--bad)}
+.boot-flow .bf-bad,.boot-flow .bf-end{border-color:var(--bad);font-weight:700}
+
+/* L8 boss */
+.card.boss{border:2px solid var(--accent)}
+.boss-hp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 10px;font-weight:700}
+.pips{display:flex;gap:4px}
+.pips i{display:block;width:18px;height:10px;border-radius:2px;background:var(--rule)}
+.pips i.on{background:var(--bad)}
+.tftp{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start}
+.tftp .term{margin-top:12px}
+.tftp-box{margin-top:12px;padding:12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface-2);font-size:.85rem}
+.tftp-box h4{margin:0 0 6px;font-size:.9rem}
+.tftp-box h4:not(:first-child){margin-top:14px}
+.tftp-box ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tftp-box li{overflow-wrap:anywhere}
+
+@media (max-width: 920px){
+  .case{grid-template-columns:minmax(0,1fr);grid-template-areas:"diag" "log" "fix"}
+  .tftp{grid-template-columns:minmax(0,1fr)}
+  .case-log{min-height:220px}
+}
+@media (max-width: 640px){
+  .link-lab{grid-template-columns:minmax(0,1fr)}
+  .boot-set{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Prompt panjang (nama file IOS, pertanyaan konfirmasi) boleh turun baris supaya kolom ketik tetap punya ruang. */
+.term-row{flex-wrap:wrap}
+.term .term-pr{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.term input.term-in,.term input.term-in:hover{flex:1 1 14ch;min-width:14ch}

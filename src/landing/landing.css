@@ -152,6 +152,36 @@ dialog.rm-panel{margin:0;inset:0 0 0 auto;width:min(440px,100vw);max-width:none;
 .todo-btn:hover{background:var(--surface-2)}
 .rm-msg{margin:0;min-height:1.4em;font-weight:700;color:var(--ok)}
 .rm-panel .node-info{display:block}
+/* Duel kuis boss */
+.ready .boss-btn{outline:3px solid var(--wc);outline-offset:4px}
+.ready .hp-t{font-weight:700;color:var(--ink)}
+.bq-rule{margin:8px 0 0;color:var(--muted)}
+.bq-go{align-self:flex-start;margin-top:10px}
+.bq{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.bq-head{display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--surface-2);border-radius:var(--r)}
+.bq-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;font-size:.9rem;font-weight:700}
+.pips{display:flex;gap:4px}
+.pips i{display:block;width:16px;height:10px;border-radius:2px;background:var(--rule)}
+.pips.boss i.on{background:var(--bad)}
+.pips.life i{width:12px;height:12px;border-radius:50%}
+.pips.life i.on{background:var(--ok)}
+.bq-n{margin:4px 0 0;font-size:.85rem;font-weight:700;color:var(--muted)}
+.bq-q{margin:0;font-size:1.06rem;font-weight:700}
+.bq-q:focus{outline:none}
+.bq-c{display:block;padding:8px 10px;font-family:var(--mono);font-size:.9rem;background:var(--surface-2);border-radius:6px;overflow-wrap:anywhere}
+.bq-opts{display:flex;flex-direction:column;gap:6px}
+.bq-o{justify-content:flex-start;text-align:left;font-weight:400;border-width:2px}
+.bq-o.right{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+.bq-o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.bq-o[disabled]{opacity:1;cursor:default}
+.bq-fb{margin:0;min-height:1.4em}
+.bq-fb.ok,.bq-end.ok{color:var(--ok)}
+.bq-fb.bad,.bq-end.bad{color:var(--bad)}
+.bq-end{margin:6px 0 0;font-weight:700;font-size:1.05rem}
+@media (prefers-reduced-motion: no-preference){
+  .bq.shake .bq-head{animation:bqhit .35s ease-out}
+  @keyframes bqhit{20%{transform:translateX(-5px)}50%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+}
 .howto p{max-width:68ch}
 footer{margin-top:56px}
 footer .in{max-width:960px}

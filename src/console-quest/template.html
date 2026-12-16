@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console Quest: Troubleshooting, Konfigurasi Dasar &amp; Manajemen Perangkat Cisco (CCNA)</title>
+<meta name="description" content="Modul interaktif persiapan CCNA: metode troubleshooting Cisco, konfigurasi dasar router dan switch, speed dan duplex, CDP dan LLDP, proses boot, password recovery, backup dan upgrade IOS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%23E07A1F%27/%3E%3Crect x=%2711%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%232F8F4E%27/%3E%3Crect x=%2718%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%232563B0%27/%3E%3Crect x=%2725%27 y=%274%27 width=%275%27 height=%2724%27 rx=%272%27 fill=%27%237B4B2A%27/%3E%3C/svg%3E">
+<style id="css"></style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke materi</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span class="h"></span><span></span><span></span></div>
+      <h1>Console Quest<small>CCNA 200-301 · Troubleshooting &amp; manajemen perangkat</small></h1>
+    </div>
+    <div class="xp" aria-live="polite">
+      <span id="xpText">XP 0</span>
+      <div class="xp-bar" role="progressbar" aria-label="Level selesai" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="xpBar"><div class="xp-fill" id="xpFill"></div></div>
+      <span id="lvText">0/10</span>
+    </div>
+    <div class="tb-btns">
+      <button class="btn small" id="openCheat" type="button" aria-haspopup="dialog"><span aria-hidden="true">#</span><span class="lbl">Contekan</span><span class="sr">Buka tabel contekan</span></button>
+      <button class="btn small icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap"><svg class="theme-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="map" aria-label="Peta level"><h2>Peta Level</h2><ol id="mapList"></ol></nav>
+  <main id="main" tabindex="-1">
+
+<!-- L0 -->
+<section class="level" id="L0" aria-labelledby="h-L0">
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">0</div><div><p class="lv-kicker">Level 0 · Section 13</p><h2 id="h-L0">Metode troubleshooting Cisco</h2></div></div>
+  <p class="lead">Saat jaringan bermasalah, godaan terbesarnya adalah langsung mengganti konfigurasi berdasarkan firasat. Cisco memakai tujuh langkah supaya setiap perubahan didasari bukti, dan supaya kamu tahu kapan masalahnya benar-benar selesai.</p>
+  <div class="card flat">
+    <h3>Tujuh langkah</h3>
+    <ol class="steps7">
+      <li><b>Definisikan masalahnya.</b> Apa yang tidak jalan, sejak kapan, dan siapa saja yang terdampak.</li>
+      <li><b>Kumpulkan informasi.</b> Output show, hasil ping, log, keterangan pengguna.</li>
+      <li><b>Analisis informasinya.</b> Bandingkan dengan kondisi normal yang kamu tahu.</li>
+      <li><b>Coret penyebab yang tidak mungkin.</b> Kalau ping ke server berhasil, kabel server tidak perlu dicurigai.</li>
+      <li><b>Ajukan dugaan.</b> Pilih penyebab yang paling masuk akal dari yang tersisa.</li>
+      <li><b>Uji dugaannya.</b> Ubah satu hal, lalu cek lagi. Kalau tidak berhasil, kembalikan perubahan dan kembali ke langkah 5.</li>
+      <li><b>Selesaikan dan dokumentasikan.</b> Catat penyebab dan perbaikannya supaya kejadian berikutnya lebih cepat.</li>
+    </ol>
+    <p class="prose">Dua pertanyaan pertama yang hampir selalu membantu: <i>apakah ini dulu pernah jalan, dan apa yang berubah sejak itu?</i> serta <i>apakah semua orang kena, atau cuma satu pengguna?</i> Kalau cuma satu pengguna, kemungkinan besar masalahnya ada di sisi dia.</p>
+  </div>
+  <div class="card">
+    <h3>Susun ulang langkahnya</h3>
+    <p>Klik langkah-langkah di bawah sesuai urutan, dari langkah 1 sampai 7.</p>
+    <div class="ctrl" id="stepBtns" role="group" aria-label="Langkah troubleshooting yang bisa dipilih"></div>
+    <ol class="order-out" id="stepOut"></ol>
+    <p class="fb" id="stepFb" aria-live="polite"></p>
+  </div>
+  <h3 class="sub">Cara menelusuri layer</h3>
+  <div class="grid3">
+    <div class="card"><span class="tag">Top down</span><p>Mulai dari Layer 7 lalu turun. Cocok kalau keluhannya soal aplikasi dan jaringan terlihat sehat.</p></div>
+    <div class="card"><span class="tag">Bottom up</span><p>Mulai dari kabel dan lampu port lalu naik. Cocok kalau gejalanya fisik atau semua layanan mati sekaligus.</p></div>
+    <div class="card"><span class="tag">Divide and conquer</span><p>Mulai dari tengah, biasanya Layer 3 dengan ping. Berhasil berarti cari ke atas, gagal berarti cari ke bawah.</p></div>
+  </div>
+  <p class="prose">Ada juga tiga teknik yang tidak terikat layer: <b>membandingkan konfigurasi</b> dengan perangkat sejenis yang sehat, <b>menelusuri jalur</b> hop demi hop dari sumber ke tujuan, dan <b>menukar komponen</b> (kabel, port, modul SFP) untuk melihat apakah masalahnya ikut pindah.</p>
+  <div class="card">
+    <h3>Pilih teknik yang paling pas</h3>
+    <div class="match" id="methMatch"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="methCheck">Cek</button></div>
+  </div>
+  <div class="quiz" data-quiz="L0"></div>
+  <div class="lv-nav"><span></span><a class="btn primary" href="#L1">Lanjut ke Level 1: Kasus DNS kantor</a></div>
+</section>
+
+<!-- L1 -->
+<section class="level" id="L1" aria-labelledby="h-L1" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">1</div><div><p class="lv-kicker">Level 1 · Section 13</p><h2 id="h-L1">Ping, traceroute, telnet, dan kasus DNS kantor</h2></div></div>
+  <p class="lead">Tiga alat ini menjawab pertanyaan yang berbeda. Ping mengecek apakah alamat tujuan bisa dicapai di Layer 3. Traceroute menunjukkan sampai hop mana paket berjalan. Telnet ke nomor port tertentu mengecek apakah layanan di Layer 4 menerima koneksi.</p>
+  <div class="card flat">
+    <h3>Cara membaca hasilnya</h3>
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Yang muncul</th><th scope="col">Artinya</th></tr></thead><tbody>
+      <tr><td class="mono">!!!!!</td><td>Kelima ping dibalas.</td></tr>
+      <tr><td class="mono">.!!!!</td><td>Ping pertama habis waktu karena router masih menunggu ARP. Normal untuk ping pertama ke tujuan baru.</td></tr>
+      <tr><td class="mono">.....</td><td>Tidak ada balasan sama sekali. Tujuan mati, jalur pulang tidak ada, atau ada yang memblokir.</td></tr>
+      <tr><td class="mono">U.U.U</td><td>Router di tengah jalan membalas "destination unreachable": dia tidak punya route ke tujuan.</td></tr>
+      <tr><td class="mono">traceroute berhenti di hop 2 dengan !H</td><td>Hop 2 masih bisa dicapai, tapi dia tidak bisa meneruskan ke tujuan. Cari masalahnya di sekitar hop itu.</td></tr>
+      <tr><td class="mono">telnet 10.88.8.53 53: Connection refused</td><td>Host-nya hidup dan terjangkau, tapi tidak ada layanan yang mendengarkan di port itu.</td></tr>
+      <tr><td class="mono">telnet ...: Connection timed out</td><td>Tidak ada jawaban sama sekali. Biasanya masalah konektivitas, bukan layanannya.</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>Kasus: aplikasi absensi tidak bisa dibuka</h3>
+    <p>Pagi ini semua staf di Gedung A melapor bahwa <span class="mono">absen.kantor.local</span> tidak bisa dibuka. Kemarin sore masih normal. Ada <b>lebih dari satu</b> penyebab. Kumpulkan bukti dengan tombol diagnosis, lalu pilih perbaikan. Perbaikan yang ditebak tanpa bukti tetap dihitung sebagai langkah.</p>
+    <div id="caseSvg"></div>
+    <div class="case">
+      <div class="case-diag">
+        <h4>Diagnosis</h4>
+        <div class="case-btns" id="caseDiag" role="group" aria-label="Langkah diagnosis"></div>
+      </div>
+      <pre class="case-log" id="caseLog" role="log" aria-label="Hasil diagnosis" tabindex="0"></pre>
+      <div class="case-fix">
+        <h4>Perbaikan</h4>
+        <div class="case-btns" id="caseFix" role="group" aria-label="Langkah perbaikan"></div>
+        <p class="case-stat" id="caseStat" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="L1"></div>
+  <div class="lv-nav"><a class="btn" href="#L0">Level 0</a><a class="btn primary" href="#L2">Lanjut ke Level 2: Konfigurasi dasar</a></div>
+</section>
+
+<!-- L2 -->
+<section class="level" id="L2" aria-labelledby="h-L2" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">2</div><div><p class="lv-kicker">Level 2 · Section 14</p><h2 id="h-L2">Konfigurasi dasar router dan switch</h2></div></div>
+  <p class="lead">Router menghubungkan subnet yang berbeda, jadi setiap interface router yang dipakai butuh IP address di subnet tempat dia tersambung. Switch Layer 2 tidak melakukan routing. Dia cuma butuh satu IP untuk dikelola, dipasang di interface virtual VLAN 1, plus default gateway supaya bisa dihubungi dari subnet lain.</p>
+  <div class="grid2">
+    <div class="card net"><span class="tag">Router</span>
+<pre class="cfg">interface GigabitEthernet0/0
+ ip address 10.20.30.1 255.255.255.0
+ no shutdown</pre>
+      <p>Interface router mati (shutdown) secara default, jadi <span class="mono">no shutdown</span> wajib.</p></div>
+    <div class="card host"><span class="tag">Switch</span>
+<pre class="cfg">interface vlan 1
+ ip address 10.20.30.5 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 10.20.30.1</pre>
+      <p>Port FastEthernet switch sudah aktif secara default. Interface Vlan1 (SVI) yang perlu dinyalakan.</p></div>
+  </div>
+  <p class="prose">Dua kebiasaan kecil yang menghemat waktu saat troubleshooting: hostname yang menjelaskan lokasi (misalnya <span class="mono">JKT-LT3-SW1</span>) dan <span class="mono">description</span> di setiap interface yang menyebut perangkat di seberangnya.</p>
+  <div class="card">
+    <h3>Coba sendiri: R1 dan SW1</h3>
+    <div id="labSvg"></div>
+    <div class="missions" id="labMissions" aria-live="polite"></div>
+    <div class="devtabs" role="group" aria-label="Pilih perangkat">
+      <button class="btn" type="button" id="tabR1" aria-pressed="true">Console ke R1</button>
+      <button class="btn" type="button" id="tabSW1" aria-pressed="false">Console ke SW1</button>
+    </div>
+    <div class="term" id="termR1"></div>
+    <div class="term" id="termSW1" hidden></div>
+  </div>
+  <div class="quiz" data-quiz="L2"></div>
+  <div class="lv-nav"><a class="btn" href="#L1">Level 1</a><a class="btn primary" href="#L3">Lanjut ke Level 3: Speed dan duplex</a></div>
+</section>
+
+<!-- L3 -->
+<section class="level" id="L3" aria-labelledby="h-L3" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">3</div><div><p class="lv-kicker">Level 3 · Section 14</p><h2 id="h-L3">Speed dan duplex</h2></div></div>
+  <p class="lead">Secara default, port Cisco memakai speed dan duplex <span class="mono">auto</span>, dan dua sisi link yang sama-sama auto akan sepakat di kecepatan tertinggi dengan full duplex. Masalah muncul saat satu sisi di-set manual dan sisi lain dibiarkan auto.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">Kenapa bisa tidak cocok</span><p>Sisi yang auto masih bisa menebak kecepatan lawannya dari sinyal listrik. Duplex tidak bisa ditebak, jadi pada 10 dan 100 Mbps sisi auto memilih <b>half duplex</b>. Kalau lawannya di-set full, terjadilah duplex mismatch.</p></div>
+    <div class="card"><span class="tag">Aturan praktis</span><p>Port ke perangkat jaringan lain atau ke server di-set manual, dan <b>di kedua sisi</b>. Port ke PC pengguna biasanya dibiarkan auto di kedua sisi.</p></div>
+  </div>
+<pre class="cfg">SW1(config)# interface FastEthernet0/1
+SW1(config-if)# speed 100
+SW1(config-if)# duplex full</pre>
+  <div class="card">
+    <h3>Lab link: SW1 Fa0/1 ke R2 Gi0/0</h3>
+    <div class="link-lab">
+      <div class="side"><h4>SW1 Fa0/1</h4><label for="lnA">Setelan</label><select id="lnA"></select></div>
+      <div class="side"><h4>R2 Gi0/0</h4><label for="lnB">Setelan</label><select id="lnB"></select></div>
+    </div>
+    <p class="ask" id="lnAsk"><b>Tebak dulu:</b> link ini akan bagaimana?</p>
+    <div class="ctrl" id="lnGuess" role="group" aria-labelledby="lnAsk"></div>
+    <div class="ln-res" id="lnRes" aria-live="polite"></div>
+    <p class="sum">Catatan: di Packet Tracer, duplex mismatch kadang langsung membuat link down. Di perangkat sungguhan, link biasanya tetap up tapi lambat dan penuh error, seperti yang disimulasikan di sini.</p>
+  </div>
+  <div class="quiz" data-quiz="L3"></div>
+  <div class="lv-nav"><a class="btn" href="#L2">Level 2</a><a class="btn primary" href="#L4">Lanjut ke Level 4: CDP dan LLDP</a></div>
+</section>
+
+<!-- L4 -->
+<section class="level" id="L4" aria-labelledby="h-L4" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">4</div><div><p class="lv-kicker">Level 4 · Section 14</p><h2 id="h-L4">CDP dan LLDP</h2></div></div>
+  <p class="lead">CDP (Cisco Discovery Protocol) membuat perangkat Cisco saling memperkenalkan diri ke tetangga yang tersambung langsung: nama, model, port, versi IOS, dan IP address. Karena berjalan di Layer 2, CDP tetap bekerja walaupun perangkat belum punya IP. Ini sangat membantu saat menggambar ulang topologi yang tidak terdokumentasi.</p>
+  <div class="tbl-wrap"><table><thead><tr><th scope="col"></th><th scope="col">CDP</th><th scope="col">LLDP</th></tr></thead><tbody>
+    <tr><td>Standar</td><td>Milik Cisco</td><td>Standar terbuka (IEEE 802.1AB)</td></tr>
+    <tr><td>Default di perangkat Cisco</td><td>Aktif</td><td>Tergantung model dan versi, sering mati</td></tr>
+    <tr><td>Bisa melihat server Linux</td><td>Tidak</td><td>Ya, kalau servernya menjalankan LLDP</td></tr>
+    <tr><td>Nyalakan atau matikan global</td><td class="mono">cdp run / no cdp run</td><td class="mono">lldp run / no lldp run</td></tr>
+    <tr><td>Matikan di satu interface</td><td class="mono">no cdp enable</td><td class="mono">no lldp transmit, no lldp receive</td></tr>
+    <tr><td>Lihat tetangga</td><td class="mono">show cdp neighbors [detail]</td><td class="mono">show lldp neighbors [detail]</td></tr>
+  </tbody></table></div>
+  <div class="card">
+    <h3>Apa yang dilihat SW-INTI?</h3>
+    <div id="cdpSvg"></div>
+    <div class="cdp-tg" role="group" aria-label="Setelan CDP dan LLDP">
+      <label class="cb"><input type="checkbox" id="cdpRun" checked> <span class="mono">cdp run</span> di SW-INTI</label>
+      <label class="cb"><input type="checkbox" id="cdpF1"> <span class="mono">no cdp enable</span> di Fa0/1 SW-INTI</label>
+      <label class="cb"><input type="checkbox" id="lldpRun"> <span class="mono">lldp run</span> di semua perangkat Cisco</label>
+    </div>
+    <p class="out-t">SW-INTI# show cdp neighbors</p><pre class="cli" id="cdpOut"></pre>
+    <p class="out-t">SW-INTI# show lldp neighbors</p><pre class="cli" id="lldpOut"></pre>
+  </div>
+  <div class="card">
+    <h3>Baca outputnya</h3>
+    <p>Pakai output CDP di bawah (dari switch lain, SW-LT5) untuk menentukan perangkat apa yang tersambung di setiap port lokal.</p>
+<pre class="cli" id="cdpRead"></pre>
+    <div class="match" id="cdpMatch"></div>
+    <div class="ctrl"><button class="btn primary" type="button" id="cdpCheck">Cek</button></div>
+  </div>
+  <div class="quiz" data-quiz="L4"></div>
+  <div class="lv-nav"><a class="btn" href="#L3">Level 3</a><a class="btn primary" href="#L5">Lanjut ke Level 5: Status dan error interface</a></div>
+</section>
+
+<!-- L5 -->
+<section class="level" id="L5" aria-labelledby="h-L5" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">5</div><div><p class="lv-kicker">Level 5 · Section 14</p><h2 id="h-L5">Status dan error interface</h2></div></div>
+  <p class="lead">Troubleshooting switch biasanya dimulai dari Layer 1 dan 2. Kabel tembaga dan fiber mudah rusak kalau ditekuk, ditarik, atau konektornya longgar, dan motor atau microwave di dekat kabel bisa menimbulkan interferensi (EMI).</p>
+  <div class="tbl-wrap"><table><thead><tr><th scope="col">show ip interface brief</th><th scope="col">Artinya</th><th scope="col">Yang dicek</th></tr></thead><tbody>
+    <tr><td class="mono">administratively down / down</td><td>Interface dimatikan dengan shutdown</td><td class="mono">no shutdown</td></tr>
+    <tr><td class="mono">down / down</td><td>Masalah Layer 1</td><td>Kabel di kedua ujung, perangkat seberang menyala, konektor</td></tr>
+    <tr><td class="mono">up / down</td><td>Layer 1 jalan, tapi ada masalah Layer 2 atau speed tidak cocok</td><td>Konfigurasi di kedua sisi link harus sama</td></tr>
+    <tr><td class="mono">up / up</td><td>Interface jalan</td><td>Kalau tetap lambat, lihat counter error di show interfaces</td></tr>
+  </tbody></table></div>
+  <div class="card flat">
+    <h3>Counter di show interfaces yang perlu dilirik</h3>
+<pre class="cli">FastEthernet0/7 is up, line protocol is up (connected)
+  Full-duplex, 100Mb/s, media type is 10/100BaseTX
+  ...
+     12 input errors, 12 CRC, 0 frame, 0 overrun, 0 ignored
+     0 runts, 0 giants, 0 throttles
+     0 output errors, 0 collisions, 1 interface resets
+     0 late collision, 0 deferred</pre>
+    <p><b>CRC</b> berarti frame yang diterima rusak. <b>Runts</b> adalah frame yang lebih pendek dari 64 byte. <b>Late collision</b> adalah tabrakan yang terjadi setelah 64 byte pertama terkirim, dan itu tanda khas duplex mismatch di sisi yang half duplex. CRC yang naik terus di link yang setelannya cocok biasanya menunjuk ke kabel atau interferensi.</p>
+  </div>
+  <div class="card">
+    <h3>Diagnosis cepat</h3>
+    <p>Baca output, pilih penyebab yang paling mungkin. Lima diagnosis benar menyelesaikan latihan ini.</p>
+    <div class="qbox" id="dxBox"></div>
+    <p class="score"><span id="dxScore">Benar 0/0</span></p>
+  </div>
+  <div class="quiz" data-quiz="L5"></div>
+  <div class="lv-nav"><a class="btn" href="#L4">Level 4</a><a class="btn primary" href="#L6">Lanjut ke Level 6: Proses boot</a></div>
+</section>
+
+<!-- L6 -->
+<section class="level" id="L6" aria-labelledby="h-L6" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">6</div><div><p class="lv-kicker">Level 6 · Section 15</p><h2 id="h-L6">Proses boot dan config register</h2></div></div>
+  <p class="lead">Router dan switch Cisco punya empat tempat penyimpanan. Tiga di antaranya permanen, satu hilang saat listrik mati. Proses boot pada dasarnya adalah memindahkan isi tempat-tempat itu ke RAM dengan urutan tertentu.</p>
+  <div class="tbl-wrap"><table><thead><tr><th scope="col">Memori</th><th scope="col">Isinya</th><th scope="col">Saat listrik mati</th></tr></thead><tbody>
+    <tr><td>ROM</td><td>POST (Power On Self Test), bootstrap, dan ROMMON untuk pemulihan</td><td>Tetap</td></tr>
+    <tr><td>Flash</td><td>Image IOS, file backup. Di switch, kadang juga vlan.dat</td><td>Tetap</td></tr>
+    <tr><td>NVRAM</td><td>startup-config</td><td>Tetap</td></tr>
+    <tr><td>RAM</td><td>IOS yang sedang jalan, running-config, tabel-tabel</td><td>Hilang</td></tr>
+  </tbody></table></div>
+  <div class="tbl-wrap"><table><thead><tr><th scope="col">Config register</th><th scope="col">Efek saat boot</th></tr></thead><tbody>
+    <tr><td class="mono">0x2102</td><td>Normal: muat IOS, lalu muat startup-config</td></tr>
+    <tr><td class="mono">0x2142</td><td>Muat IOS tapi abaikan startup-config (dipakai untuk password recovery)</td></tr>
+    <tr><td class="mono">0x2120</td><td>Langsung masuk ROMMON</td></tr>
+  </tbody></table></div>
+  <p class="prose">Ubah dari IOS dengan <span class="mono">config-register 0x2142</span> di global configuration, atau dari ROMMON dengan <span class="mono">confreg 0x2142</span>. Nilainya baru berlaku pada boot berikutnya, dan <span class="mono">show version</span> menunjukkan nilai sekarang beserta nilai untuk reload berikutnya.</p>
+  <div class="card">
+    <h3>Simulator boot</h3>
+    <div class="boot-set">
+      <label class="cb"><input type="checkbox" id="bImg" checked> Ada image IOS di Flash</label>
+      <label class="cb"><input type="checkbox" id="bCfg" checked> Ada startup-config di NVRAM</label>
+      <label for="bBoot">Perintah boot system</label>
+      <select id="bBoot"><option value="none">Tidak ada</option><option value="ok">Menunjuk file yang ada</option><option value="miss">Menunjuk file yang sudah dihapus</option></select>
+      <label for="bReg">Config register</label>
+      <select id="bReg"><option>0x2102</option><option>0x2142</option><option>0x2120</option></select>
+    </div>
+    <p class="ask" id="bAsk"><b>Tebak dulu:</b> router akan berakhir di mana?</p>
+    <div class="ctrl" id="bGuess" role="group" aria-labelledby="bAsk"></div>
+    <ol class="boot-flow" id="bFlow"></ol>
+    <p class="fb" id="bFb" aria-live="polite"></p>
+  </div>
+  <div class="quiz" data-quiz="L6"></div>
+  <div class="lv-nav"><a class="btn" href="#L5">Level 5</a><a class="btn primary" href="#L7">Lanjut ke Level 7: Password recovery</a></div>
+</section>
+
+<!-- L7 -->
+<section class="level" id="L7" aria-labelledby="h-L7" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">7</div><div><p class="lv-kicker">Level 7 · Section 15</p><h2 id="h-L7">Factory reset dan password recovery</h2></div></div>
+  <p class="lead">Factory reset gampang: <span class="mono">write erase</span> menghapus startup-config, lalu <span class="mono">reload</span>. Password recovery lebih halus, karena tujuannya mengganti enable secret yang terlupa <b>tanpa</b> kehilangan konfigurasi lainnya.</p>
+  <div class="card flat">
+    <h3>Logikanya</h3>
+    <p>Dengan register 0x2142, router boot tanpa membaca startup-config. Running-config kosong, jadi tidak ada enable secret dan kamu bisa langsung masuk ke mode #. Startup-config yang lama masih utuh di NVRAM. Salin ke running-config, ganti secret-nya, kembalikan register ke 0x2102, lalu simpan.</p>
+    <p class="warn"><b>Jebakan:</b> kalau kamu menjalankan <span class="mono">copy running-config startup-config</span> sebelum menyalin startup ke running, konfigurasi lama tertimpa konfigurasi kosong. Hasilnya sama dengan factory reset.</p>
+    <p><b>Satu lagi:</b> menyalin ke running-config itu <i>menggabungkan</i>, tidak mengganti. Interface router mati secara default, dan baris <span class="mono">no shutdown</span> tidak pernah tertulis di konfigurasi, jadi setelah digabung semua interface berstatus shutdown. Nyalakan lagi satu per satu.</p>
+    <p class="sum">Di switch langkahnya mirip, tapi untuk masuk ke switch loader biasanya kamu menahan tombol Mode di depan switch saat menyalakannya.</p>
+  </div>
+  <div class="card">
+    <h3>Coba sendiri: enable secret R-GUDANG hilang</h3>
+    <p>Admin sebelumnya pindah kerja dan tidak ada yang tahu enable secret router ini. Pulihkan aksesnya tanpa menghapus konfigurasi.</p>
+    <div class="missions" id="pwMissions" aria-live="polite"></div>
+    <div class="term" id="termPw"></div>
+  </div>
+  <div class="quiz" data-quiz="L7"></div>
+  <div class="lv-nav"><a class="btn" href="#L6">Level 6</a><a class="btn primary" href="#L8">Lanjut ke Level 8: Boss backup dan upgrade</a></div>
+</section>
+
+<!-- L8 -->
+<section class="level" id="L8" aria-labelledby="h-L8" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">8</div><div><p class="lv-kicker">Level 8 · Section 15 · Boss</p><h2 id="h-L8">Backup, upgrade IOS, dan pemulihan</h2></div></div>
+  <p class="lead">Image IOS dan file konfigurasi bisa disalin ke Flash, USB, FTP, atau TFTP. Di level ini kamu memakai server TFTP: protokol sederhana tanpa login di UDP 69 yang memang biasa dipakai untuk memindahkan image dan konfigurasi.</p>
+  <div class="tbl-wrap"><table><thead><tr><th scope="col">Tugas</th><th scope="col">Perintah</th></tr></thead><tbody>
+    <tr><td>Backup konfigurasi ke Flash</td><td class="mono">copy running-config flash:</td></tr>
+    <tr><td>Backup konfigurasi ke TFTP</td><td class="mono">copy startup-config tftp:</td></tr>
+    <tr><td>Backup image ke TFTP</td><td class="mono">copy flash: tftp:</td></tr>
+    <tr><td>Ambil image baru dari TFTP</td><td class="mono">copy tftp: flash:</td></tr>
+    <tr><td>Pilih image yang dipakai saat boot</td><td class="mono">boot system flash:nama-file.bin</td></tr>
+    <tr><td>Hapus file di Flash</td><td class="mono">delete flash:nama-file</td></tr>
+  </tbody></table></div>
+  <p class="prose">Nama file peka huruf besar-kecil. Menyalin konfigurasi ke running-config selalu menggabungkan. Kalau ingin mengganti total, lakukan factory reset dulu, lalu salin konfigurasinya ke startup-config dan reload.</p>
+  <div class="card boss">
+    <h3>Boss: upgrade R-PUSAT, lalu selamatkan dari bencana</h3>
+    <div class="boss-hp"><span>Pertahanan boss</span><span class="pips" id="bossPips" role="img" aria-label="Pertahanan boss"></span></div>
+    <div class="missions" id="upMissions" aria-live="polite"></div>
+    <div class="tftp">
+      <div class="term" id="termUp"></div>
+      <aside class="tftp-box" aria-labelledby="tftpT">
+        <h4 id="tftpT">Server TFTP 10.40.0.50</h4>
+        <ul id="tftpList"></ul>
+        <h4>Flash R-PUSAT</h4>
+        <ul id="flashList"></ul>
+      </aside>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="L8"></div>
+  <div class="lv-nav"><a class="btn" href="#L7">Level 7</a><a class="btn primary" href="#L9">Lanjut ke Level 9: Arena</a></div>
+</section>
+
+<!-- L9 -->
+<section class="level" id="L9" aria-labelledby="h-L9" hidden>
+  <div class="lv-head"><div class="lv-badge" aria-hidden="true">9</div><div><p class="lv-kicker">Level 9 · Arena</p><h2 id="h-L9">Arena latihan</h2></div></div>
+  <p class="lead">Soalnya diambil acak dari semua level, dan level ini selesai setelah 5 jawaban benar. Sesudah itu, kerjakan lab Packet Tracer di folder section 13, 14, dan 15.</p>
+  <div class="card">
+    <div class="arena-top">
+      <label for="aMode">Jenis soal</label>
+      <select id="aMode">
+        <option value="mix">Campur semua</option>
+        <option value="ts">Metode troubleshooting</option>
+        <option value="ping">Membaca ping dan traceroute</option>
+        <option value="cfg">Perintah konfigurasi</option>
+        <option value="dup">Speed dan duplex</option>
+        <option value="st">Status interface</option>
+        <option value="boot">Boot dan config register</option>
+        <option value="mgmt">Backup, upgrade, recovery</option>
+      </select>
+      <div class="score"><span id="aScore">Benar 0/0</span><span id="aStreak">Beruntun 0</span></div>
+    </div>
+    <div class="qbox" id="aBox"></div>
+  </div>
+  <div class="lv-nav"><a class="btn" href="#L8">Level 8</a><a class="btn" href="#L0">Kembali ke Level 0</a></div>
+</section>
+
+  </main>
+</div>
+
+<footer><div class="in"><p><a id="homeLink" href="../../" hidden>Kembali ke peta level</a></p>Catatan belajar pribadi, disusun sambil belajar dari course <i>Cisco CCNA 200-301: The Complete Guide to Getting Certified</i> karya Neil Anderson (Udemy). Penjelasan, contoh, kasus, topologi, dan simulasi di halaman ini dibuat sendiri. Simulator CLI hanya mengenal perintah yang dibahas di section 13 sampai 15, dan outputnya disederhanakan. Bukan materi resmi Cisco atau Udemy. Progress dan XP disimpan di browser ini saja.</div></footer>
+
+<dialog id="cheat" aria-labelledby="cheatTitle">
+  <div class="dlg-head"><h2 id="cheatTitle">Contekan troubleshooting &amp; manajemen perangkat</h2><button class="btn small" type="button" id="closeCheat">Tutup</button></div>
+  <div class="dlg-body">
+    <div class="tbl-wrap"><table><thead><tr><th scope="col">Topik</th><th scope="col">Yang wajib ingat</th></tr></thead><tbody>
+      <tr><td>7 langkah</td><td>Definisikan, kumpulkan info, analisis, coret penyebab, ajukan dugaan, uji, selesaikan dan dokumentasikan</td></tr>
+      <tr><td>Arah telusur</td><td>Top down, bottom up, divide and conquer (mulai dari Layer 3)</td></tr>
+      <tr><td>Ping</td><td>! balasan, . habis waktu, U unreachable dari router</td></tr>
+      <tr><td>Interface router</td><td class="mono">ip address A M, no shutdown</td></tr>
+      <tr><td>IP switch</td><td class="mono">interface vlan 1, ip address A M, no shutdown, ip default-gateway G</td></tr>
+      <tr><td>Speed/duplex</td><td>Set manual di kedua sisi, atau auto di kedua sisi. Auto lawan full = mismatch</td></tr>
+      <tr><td>Status</td><td>admin down: no shutdown. down/down: Layer 1. up/down: Layer 2 atau speed</td></tr>
+      <tr><td>CDP / LLDP</td><td>CDP milik Cisco, aktif default. LLDP terbuka, bisa melihat server Linux</td></tr>
+      <tr><td>Boot</td><td>ROM (POST, bootstrap), IOS dari Flash, startup-config dari NVRAM, semuanya ke RAM</td></tr>
+      <tr><td>Register</td><td>0x2102 normal, 0x2142 abaikan NVRAM, 0x2120 ROMMON</td></tr>
+      <tr><td>Password recovery</td><td>Break, confreg 0x2142, reset, copy start run, ganti secret, no shutdown, config-register 0x2102, copy run start</td></tr>
+      <tr><td>Factory reset</td><td class="mono">write erase, lalu reload</td></tr>
+      <tr><td>Backup/upgrade</td><td class="mono">copy flash: tftp:, copy tftp: flash:, boot system flash:file</td></tr>
+      <tr><td>Image hilang</td><td>ROMMON: set IP_ADDRESS, IP_SUBNET_MASK, DEFAULT_GATEWAY, TFTP_SERVER, TFTP_FILE, lalu tftpdnld</td></tr>
+    </tbody></table></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="app"></script>
+</body>
+</html>

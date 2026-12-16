@@ -26,6 +26,9 @@ PAGES = [
      BASE + ["src/frame-quest/frame.css", "src/packet-quest/packet.css"], "modules/packet-quest/index.html"),
     ("src/stack-quest/template.html", "src/stack-quest/app.js",
      BASE + ["src/frame-quest/frame.css", "src/packet-quest/packet.css", "src/stack-quest/stack.css"], "modules/stack-quest/index.html"),
+    ("src/console-quest/template.html", "src/console-quest/app.js",
+     BASE + ["src/frame-quest/frame.css", "src/packet-quest/packet.css", "src/stack-quest/stack.css", "src/console-quest/console.css"],
+     "modules/console-quest/index.html"),
 ]
 
 

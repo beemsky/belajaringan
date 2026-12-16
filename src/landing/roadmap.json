@@ -144,21 +144,39 @@
           "t": "Metode troubleshooting Cisco",
           "en": "The Cisco Troubleshooting Methodology",
           "topics": "Langkah troubleshooting yang terstruktur.",
-          "lab": true
+          "lab": true,
+          "mod": {
+            "name": "Console Quest",
+            "href": "modules/console-quest/#L0",
+            "part": "Level 0 dan 1",
+            "c": "gr"
+          }
         },
         {
           "n": "14",
           "t": "Dasar router dan switch Cisco",
           "en": "Cisco Router and Switch Basics",
           "topics": "Konfigurasi dasar, speed dan duplex, CDP dan LLDP, troubleshooting Layer 1 dan 2.",
-          "lab": true
+          "lab": true,
+          "mod": {
+            "name": "Console Quest",
+            "href": "modules/console-quest/#L2",
+            "part": "Level 2 sampai 5",
+            "c": "gr"
+          }
         },
         {
           "n": "15",
           "t": "Manajemen perangkat Cisco",
           "en": "Cisco Device Management",
           "topics": "Proses boot, factory reset dan password recovery, backup image dan konfigurasi, upgrade IOS.",
-          "lab": true
+          "lab": true,
+          "mod": {
+            "name": "Console Quest",
+            "href": "modules/console-quest/#L6",
+            "part": "Level 6 sampai 9",
+            "c": "gr"
+          }
         },
         {
           "n": "16",

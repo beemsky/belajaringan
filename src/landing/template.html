@@ -76,12 +76,21 @@
         </div>
         <a class="btn primary" href="modules/packet-quest/">Buka Packet Quest</a>
       </li>
+      <li class="mod gr">
+        <span class="swatch" aria-hidden="true"><i></i><i></i></span>
+        <div class="mod-body">
+          <h3>Console Quest</h3>
+          <p>Modul pertama Dunia 2: metode troubleshooting, kasus DNS kantor, konfigurasi dasar router dan switch, speed dan duplex, CDP dan LLDP, proses boot, password recovery lewat ROMMON, serta backup dan upgrade IOS lewat TFTP.</p>
+          <p class="prog"><span id="t5">0 dari 10 level selesai</span><span class="bar" role="progressbar" aria-label="Progress Console Quest" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="p5"></i></span></p>
+        </div>
+        <a class="btn primary" href="modules/console-quest/">Buka Console Quest</a>
+      </li>
     </ol>
   </section>
 
   <section class="roadmap" aria-labelledby="h-road">
     <h2 id="h-road">Peta level CCNA</h2>
-    <p class="rm-intro">Roadmap ini saya susun seperti peta game. Tiap minggu dari contoh jadwal 7 minggu di course jadi satu dunia, tiap section jadi satu level (37 level, section 1 dan 2 cuma pengantar), dan di ujung tiap dunia ada boss. HP boss turun setiap kali kamu menandai level di dunianya selesai. Klik sebuah level untuk melihat topiknya, membuka modulnya, atau menandainya selesai. Tandanya tersimpan di browser ini saja.</p>
+    <p class="rm-intro">Roadmap ini saya susun seperti peta game. Tiap minggu dari contoh jadwal 7 minggu di course jadi satu dunia, tiap section jadi satu level (37 level, section 1 dan 2 cuma pengantar), dan di ujung tiap dunia ada boss. HP boss turun setiap kali kamu menandai level di dunianya selesai. Bos Router di Dunia 1 lebih keras kepala: setelah HP-nya habis, dia baru jatuh kalau kamu menang duel kuis dari empat modulnya. Klik sebuah level untuk melihat topiknya, membuka modulnya, atau menandainya selesai. Tandanya tersimpan di browser ini saja.</p>
     <p class="rm-intro">Course ini mengikuti CCNA 200-301 v1.1. Hari terakhir ujian v1.1 adalah 2 Februari 2027, lalu mulai 3 Februari 2027 yang berlaku v2.0 dengan kode ujian yang sama.</p>
     <div class="hud" aria-label="Status pemain">
       <p class="hud-item"><span class="hud-k">Level selesai</span><span class="hud-v"><span id="hudLv">0</span>/37</span></p>
@@ -123,20 +132,67 @@
     if(o&&o.cleared&&typeof o.cleared==='object') for(var i=0;i<10;i++){ if(o.cleared['L'+i]===true) c++; }
     var b=document.getElementById(bar); b.style.width=(c*10)+'%'; b.parentNode.setAttribute('aria-valuenow',String(c));
     document.getElementById(txt).textContent=c+' dari 10 level selesai';}
-  prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2'); prog('packetQuest.v1','p3','t3'); prog('stackQuest.v1','p4','t4');
+  prog('subnetQuest.v1','p1','t1'); prog('frameQuest.v1','p2','t2'); prog('packetQuest.v1','p3','t3'); prog('stackQuest.v1','p4','t4'); prog('consoleQuest.v1','p5','t5');
 
   /* Peta level. Data dari localStorage tidak dipercaya: hanya nomor level yang ada di halaman ini yang dipakai.
      Semua teks dinamis ditulis lewat textContent. */
   var KEY='ccnaRoadmap.v1', nodes=[].slice.call(document.querySelectorAll('.worlds .node')), bossBtns=[].slice.call(document.querySelectorAll('.boss-btn'));
-  var done={}, valid={}, order=[], title={}, worldOf={}, current=null, opener=null;
+  var done={}, valid={}, order=[], title={}, worldOf={}, current=null, opener=null, beaten={};
+  /* Bank soal boss. Kunci = nomor dunia. Boss di dunia ini baru kalah kalau kuisnya dimenangkan.
+     m = modul asal soal, c = potongan perintah (opsional), a = indeks jawaban benar di o. */
+  var BOSSQ={'1':{need:8,lives:3,take:{s:3,n:3,f:2,p:2},bank:[
+    {m:'s',q:'Router memilih jalur berdasarkan alamat IP tujuan. Itu pekerjaan layer OSI ke berapa?',o:['Layer 3, Network','Layer 2, Data Link','Layer 4, Transport','Layer 7, Application'],a:0,e:'Alamat IP dan keputusan routing ada di Layer 3.'},
+    {m:'s',q:'Data yang sudah diberi header TCP disebut apa?',o:['Segmen','Frame','Paket','Bit'],a:0,e:'Urutannya dari atas: data, segmen (Layer 4), paket (Layer 3), frame (Layer 2), bit (Layer 1).'},
+    {m:'s',q:'Prompt di bawah ini menandakan kamu ada di mode apa?',c:'R1(config-if)#',o:['Konfigurasi interface','Global configuration','Privileged EXEC','User EXEC'],a:0,e:'(config-if) muncul setelah perintah interface dari global config.'},
+    {m:'s',q:'Perintah mana yang membuat konfigurasi tetap ada setelah router di-reload?',o:['copy running-config startup-config','copy startup-config running-config','show running-config','erase startup-config'],a:0,e:'running-config ada di RAM dan hilang saat reload. Salin ke startup-config di NVRAM supaya tersimpan.'},
+    {m:'s',q:'Port tujuan standar untuk HTTPS adalah?',o:['TCP 443','TCP 80','TCP 22','UDP 53'],a:0,e:'HTTP 80, HTTPS 443, SSH 22, DNS 53.'},
+    {m:'s',q:'Segmen nomor 3 hilang di jalan. Protokol mana yang akan mengirim ulang segmen itu?',o:['TCP','UDP','IP','ARP'],a:0,e:'TCP memakai ACK dan nomor urut, jadi segmen yang tidak di-ACK dikirim ulang. UDP tidak peduli.'},
+    {m:'s',q:'Kenapa SSH lebih disarankan daripada Telnet untuk mengelola router dari jauh?',o:['SSH mengenkripsi sesi, Telnet mengirim semuanya sebagai teks biasa termasuk password','SSH lebih cepat karena memakai UDP','Telnet tidak bisa dipakai ke router Cisco','SSH tidak butuh alamat IP'],a:0,e:'Isi sesi Telnet, termasuk password, bisa dibaca siapa pun yang menyadap jalurnya.'},
+    {m:'s',q:'Di mode global configuration kamu ingin menjalankan show ip interface brief. Apa yang diketik?',o:['do show ip interface brief','show ip interface brief','exec show ip interface brief','end show ip interface brief'],a:0,e:'Perintah EXEC bisa dijalankan dari mode konfigurasi dengan awalan do.'},
+    {m:'s',q:'Laptop membuka dua tab ke server web yang sama. Apa yang membedakan kedua sesi itu?',o:['Port sumber acak yang berbeda di sisi laptop','Port tujuan yang berbeda di server','Alamat IP laptop yang berbeda','Tidak ada, keduanya sesi yang sama'],a:0,e:'Port tujuan sama-sama 443. Tiap sesi dapat port sumber ephemeral sendiri, jadi balasan bisa dipisahkan.'},
+    {m:'n',q:'Berapa alamat host yang bisa dipakai di subnet /27?',o:['30','32','62','14'],a:0,e:'/27 menyisakan 5 bit host: 2^5 = 32, dikurangi network dan broadcast jadi 30.'},
+    {m:'n',q:'Network address dari host ini adalah?',c:'172.16.45.130/26',o:['172.16.45.128','172.16.45.64','172.16.45.130','172.16.45.192'],a:0,e:'/26 berarti blok 64 di oktet 4: 0, 64, 128, 192. Angka 130 ada di blok 128.'},
+    {m:'n',q:'Broadcast address dari host ini adalah?',c:'10.4.77.9/20',o:['10.4.79.255','10.4.77.255','10.4.95.255','10.4.64.255'],a:0,e:'/20 berarti blok 16 di oktet 3: 64 sampai 79. Broadcast-nya 10.4.79.255.'},
+    {m:'n',q:'Prefix /22 kalau ditulis sebagai subnet mask desimal?',o:['255.255.252.0','255.255.248.0','255.255.254.0','255.255.255.252'],a:0,e:'22 bit = 8 + 8 + 6. Enam bit 1 di oktet 3 bernilai 252.'},
+    {m:'n',q:'Alamat mana yang termasuk IP private?',o:['172.20.5.9','172.32.0.1','192.169.1.1','11.0.0.1'],a:0,e:'Rentang private: 10.0.0.0/8, 172.16.0.0 sampai 172.31.255.255, dan 192.168.0.0/16.'},
+    {m:'n',q:'Satu LAN butuh 50 host. Prefix mana yang paling hemat tapi masih cukup?',o:['/26','/27','/25','/24'],a:0,e:'/27 cuma 30 host. /26 memberi 62 host, cukup untuk 50.'},
+    {m:'n',q:'Host 192.168.10.70/27 mengirim ke 192.168.10.98. Apakah tujuannya satu subnet?',o:['Tidak, 98 ada di subnet .96','Ya, keduanya di subnet .64','Ya, karena oktet 1 sampai 3 sama','Tidak bisa ditentukan tanpa gateway'],a:0,e:'/27 berarti blok 32: .64 sampai .95, lalu .96 sampai .127. Jadi beda subnet.'},
+    {m:'n',q:'Alamat 224.0.0.5 termasuk kelas apa?',o:['Kelas D (multicast)','Kelas C','Kelas E','Kelas B'],a:0,e:'Oktet pertama 224 sampai 239 adalah kelas D, dipakai untuk multicast.'},
+    {m:'n',q:'10.0.0.0/8 dipecah memakai mask /16. Berapa subnet yang terbentuk?',o:['256','255','16','65536'],a:0,e:'Pindah dari /8 ke /16 meminjam 8 bit: 2^8 = 256 subnet.'},
+    {m:'f',q:'Switch menerima frame dengan MAC tujuan yang belum ada di MAC address table. Apa yang dilakukan?',o:['Mengirim frame ke semua port kecuali port asal','Membuang frame','Mengirim balik ke port asal','Menunggu ARP reply dulu'],a:0,e:'Itu unknown unicast, jadi di-flood. Setelah tujuan membalas, switch mempelajari lokasinya.'},
+    {m:'f',q:'Switch mengisi MAC address table dari informasi apa?',o:['MAC sumber pada frame yang masuk','MAC tujuan pada frame yang masuk','Alamat IP sumber','Pesan CDP dari tetangga'],a:0,e:'Switch mencatat MAC sumber beserta port tempat frame itu masuk.'},
+    {m:'f',q:'Switch 24 port, semua port terpakai, tanpa VLAN tambahan. Berapa collision domain dan broadcast domain?',o:['24 collision domain, 1 broadcast domain','1 collision domain, 24 broadcast domain','24 dan 24','1 dan 1'],a:0,e:'Tiap port switch adalah collision domain sendiri, tapi broadcast tetap sampai ke semua port.'},
+    {m:'f',q:'Router dengan 3 interface aktif membentuk berapa broadcast domain?',o:['3','1','6','0'],a:0,e:'Router tidak meneruskan broadcast, jadi tiap interface adalah broadcast domain sendiri.'},
+    {m:'f',q:'Berapa panjang sebuah MAC address?',o:['48 bit, ditulis 12 digit heksadesimal','32 bit, ditulis 4 oktet desimal','64 bit','128 bit'],a:0,e:'32 bit itu IPv4, 128 bit itu IPv6. MAC address 48 bit.'},
+    {m:'f',q:'Perangkat mana yang bekerja di Layer 1 dan meneruskan sinyal ke semua port tanpa membaca alamat?',o:['Hub','Switch','Router','Access point'],a:0,e:'Hub tidak mengerti MAC address, jadi semua port berbagi satu collision domain.'},
+    {m:'f',q:'Field mana di frame Ethernet yang dipakai untuk mendeteksi frame rusak?',o:['FCS','Preamble','Type','MAC sumber'],a:0,e:'Frame Check Sequence dihitung ulang oleh penerima. Kalau tidak cocok, frame dibuang.'},
+    {m:'f',q:'Tanpa auto-MDIX, kabel apa untuk menghubungkan PC ke switch?',o:['Straight-through','Crossover','Rollover','Serial'],a:0,e:'Perangkat beda jenis (PC ke switch) memakai straight-through. Rollover untuk console.'},
+    {m:'p',q:'PC 10.1.1.5/24 mau mengirim ke 10.1.2.9. ARP request-nya mencari MAC milik siapa?',o:['Default gateway','10.1.2.9','Server DNS','Switch'],a:0,e:'Tujuan ada di subnet lain, jadi frame pertama ditujukan ke router (default gateway).'},
+    {m:'p',q:'Paket melewati router tanpa NAT. Apa yang berubah di paket itu?',o:['MAC sumber dan tujuan berubah, IP sumber dan tujuan tetap','IP sumber dan tujuan berubah, MAC tetap','Semuanya berubah','Tidak ada yang berubah'],a:0,e:'Header Ethernet dibuat ulang di tiap hop. Header IP tetap dari ujung ke ujung (selain TTL).'},
+    {m:'p',q:'ARP request dikirim dengan cara apa?',o:['Broadcast ke FFFF.FFFF.FFFF, balasannya unicast','Unicast ke MAC tujuan','Multicast ke router','Broadcast, balasannya juga broadcast'],a:0,e:'Pengirim belum tahu MAC tujuan, jadi bertanya ke semua. Yang punya IP itu menjawab langsung.'},
+    {m:'p',q:'Apa tugas DNS?',o:['Mengubah nama host menjadi alamat IP','Mengubah alamat IP menjadi MAC address','Memberi alamat IP otomatis','Mencari jalur terbaik'],a:0,e:'IP ke MAC itu tugas ARP, alamat otomatis itu DHCP.'},
+    {m:'p',q:'Perintah agar router Cisco memakai server DNS 10.9.9.9?',o:['ip name-server 10.9.9.9','ip dns server 10.9.9.9','ip domain-lookup 10.9.9.9','dns-server 10.9.9.9'],a:0,e:'ip name-server menentukan ke mana router bertanya. ip dns server justru menjadikan router sebagai server DNS.'},
+    {m:'p',q:'Kamu salah ketik di router lalu muncul baris ini. Artinya?',c:'Translating "shwo"...domain server (255.255.255.255)',o:['Router mengira itu nama host dan mencarinya lewat DNS broadcast','Router sedang mengunduh perintah baru','Interface router mati','Router berhasil menemukan host shwo'],a:0,e:'Kata tunggal yang tidak dikenal dianggap nama host untuk telnet. Tanpa ip name-server, pencarian di-broadcast.'},
+    {m:'p',q:'Header mana yang dibuat ulang oleh setiap router di sepanjang jalan?',o:['Header Ethernet (Layer 2)','Header IP (Layer 3)','Header TCP (Layer 4)','Data aplikasi'],a:0,e:'Tiap link punya frame sendiri, jadi router membungkus ulang paket dengan MAC yang baru.'},
+    {m:'p',q:'Router punya entri ARP untuk next hop. Apa gunanya saat meneruskan paket?',o:['Untuk mengisi MAC tujuan di frame yang keluar','Untuk menentukan alamat IP tujuan','Untuk memilih port TCP','Untuk menerjemahkan nama host'],a:0,e:'Routing table memberi IP next hop, ARP cache memberi MAC-nya.'}
+  ]}};
+  var MODNAME={s:'Stack Quest',n:'Subnet Quest',f:'Frame Quest',p:'Packet Quest'};
   nodes.forEach(function(b){var k=b.getAttribute('data-sec'); valid[k]=true; order.push(k);
     title[k]=b.querySelector('.t').textContent; worldOf[k]=b.closest('.world').getAttribute('data-week');});
   var o=read(KEY); if(o&&o.done&&typeof o.done==='object') order.forEach(function(k){ if(o.done[k]===true) done[k]=true; });
-  function save(){try{localStorage.setItem(KEY,JSON.stringify({done:done}));}catch(e){}}
+  if(o&&o.beaten&&typeof o.beaten==='object') Object.keys(BOSSQ).forEach(function(w){ if(o.beaten[w]===true) beaten[w]=true; });
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({done:done,beaten:beaten}));}catch(e){}}
+  function isDead(w){return hpOf(w).hp===0&&(!BOSSQ[w]||beaten[w]===true);}
+  function isReady(w){return !!BOSSQ[w]&&hpOf(w).hp===0&&beaten[w]!==true;}
   function secsOf(w){return order.filter(function(k){return w==='final'||worldOf[k]===w;});}
   function bossName(w){var el=document.querySelector('.boss-btn[data-boss="'+w+'"] .boss-name'); return el?el.textContent:'Boss';}
   function hpOf(w){var s=secsOf(w), r=s.filter(function(k){return !done[k];}).length; return {hp:r,max:s.length};}
   function nextSec(){for(var i=0;i<order.length;i++){ if(!done[order[i]]) return order[i]; } return null;}
+  /* Langkah berikutnya: level pertama yang belum selesai, kecuali ada boss berkuis yang sudah siap dilawan sebelum level itu. */
+  function nextStep(){for(var i=0;i<order.length;i++){var k=order[i];
+      if(!done[k]) return {sec:k};
+      var nxt=order[i+1]; if((!nxt||worldOf[nxt]!==worldOf[k])&&isReady(worldOf[k])) return {boss:worldOf[k]};}
+    return null;}
   var NS='http://www.w3.org/2000/svg';
   function drawRoads(){
     [].slice.call(document.querySelectorAll('.worlds .lvmap')).forEach(function(m){
@@ -153,21 +209,21 @@
       svg.replaceChildren.apply(svg,nodesSvg);
     });
   }
-  function render(){var total=0, beaten=0;
+  function render(){var total=0, beatenN=0;
     nodes.forEach(function(b){var k=b.getAttribute('data-sec'), on=!!done[k]; b.parentNode.classList.toggle('is-done',on);
       b.querySelector('.st').textContent=on?', selesai':', belum selesai'; if(on) total++;});
     [].slice.call(document.querySelectorAll('.worlds .world')).forEach(function(w){var id=w.getAttribute('data-week'), h=hpOf(id);
       var cnt=w.querySelector('.cnt'); if(cnt) cnt.textContent=String(h.max-h.hp);
-      var bb=w.querySelector('.boss-btn'), li=bb.parentNode, dead=h.hp===0; li.classList.toggle('defeated',dead); w.classList.toggle('complete',dead); if(dead) beaten++;
+      var bb=w.querySelector('.boss-btn'), li=bb.parentNode, dead=isDead(id), ready=isReady(id); li.classList.toggle('defeated',dead); li.classList.toggle('ready',ready); w.classList.toggle('complete',dead); if(dead) beatenN++;
       bb.querySelector('.hp-bar i').style.width=(h.max?h.hp/h.max*100:0)+'%';
-      bb.querySelector('.hp-t').textContent=dead?'HP 0, kalah':'HP '+h.hp+'/'+h.max;
-      bb.querySelector('.bst').textContent=dead?', sudah dikalahkan':', HP '+h.hp+' dari '+h.max;});
+      bb.querySelector('.hp-t').textContent=dead?'HP 0, kalah':ready?'Siap dilawan':'HP '+h.hp+'/'+h.max;
+      bb.querySelector('.bst').textContent=dead?', sudah dikalahkan':ready?', siap dilawan dengan kuis':', HP '+h.hp+' dari '+h.max;});
     var n=order.length; document.getElementById('rmText').textContent=total+' dari '+n+' level selesai';
     document.getElementById('rmFill').style.width=(n?total/n*100:0)+'%'; document.getElementById('rmBar').setAttribute('aria-valuenow',String(total));
-    document.getElementById('hudLv').textContent=String(total); document.getElementById('hudBoss').textContent=String(beaten);
-    var nx=nextSec(), you=document.getElementById('you'), target;
-    document.getElementById('hudNext').textContent=nx?('Level '+nx+' · '+title[nx]):'Semua level selesai. Tinggal bos terakhir: ujiannya.';
-    target=nx?document.querySelector('.lvl[data-sec="'+nx+'"]'):document.querySelector('.boss-btn[data-boss="final"]').parentNode;
+    document.getElementById('hudLv').textContent=String(total); document.getElementById('hudBoss').textContent=String(beatenN);
+    var st=nextStep(), you=document.getElementById('you'), target;
+    document.getElementById('hudNext').textContent=!st?'Semua level selesai. Tinggal bos terakhir: ujiannya.':st.boss?(bossName(st.boss)+' siap dilawan'):('Level '+st.sec+' · '+title[st.sec]);
+    target=st&&st.sec?document.querySelector('.lvl[data-sec="'+st.sec+'"]'):document.querySelector('.boss-btn[data-boss="'+(st?st.boss:'final')+'"]').parentNode;
     if(target&&you.parentNode!==target) target.insertBefore(you,target.firstChild); you.hidden=false;
     drawRoads();
   }
@@ -179,25 +235,70 @@
   function openBoss(b){var w=b.getAttribute('data-boss'), info=document.getElementById('boss-'+w); if(!info) return;
     current=null; opener=b; var c=info.cloneNode(true); c.removeAttribute('id'); c.hidden=false;
     var h=c.querySelector('h3'); if(h) h.id='rmPanelTitle'; var st=hpOf(w), p=document.createElement('p'); p.className='hp-line';
-    p.textContent=st.hp===0?'Sudah kalah. Semua level di dunia ini selesai.':'HP '+st.hp+' dari '+st.max+'. Selesaikan level berikut untuk mengalahkannya:'; c.appendChild(p);
+    var Q=BOSSQ[w];
+    p.textContent=isDead(w)?(Q?'Sudah kalah. Kamu memenangkan duelnya.':'Sudah kalah. Semua level di dunia ini selesai.')
+      :st.hp===0?'Semua level di dunia ini selesai. Sekarang kalahkan dia di duel kuis.'
+      :'HP '+st.hp+' dari '+st.max+'. Selesaikan level berikut untuk melemahkannya:'; c.appendChild(p);
+    if(Q&&st.hp>0){var r=document.createElement('p'); r.className='bq-rule'; r.textContent='Setelah HP-nya habis, bos ini masih harus dikalahkan lewat duel kuis '+Q.need+' jawaban benar sebelum '+Q.lives+' kali salah.'; c.appendChild(r);}
+    if(Q&&st.hp===0){var bq=document.createElement('div'); bq.className='bq'; c.appendChild(bq); duelIntro(bq,w);}
     if(st.hp>0){var ul=document.createElement('ul'); ul.className='todo';
       secsOf(w).filter(function(k){return !done[k];}).forEach(function(k){var li=document.createElement('li'), bt=document.createElement('button');
         bt.type='button'; bt.className='todo-btn'; bt.textContent='Level '+k+' · '+title[k];
         bt.addEventListener('click',function(){openSec(document.querySelector('.node[data-sec="'+k+'"]'));}); li.appendChild(bt); ul.appendChild(li);});
       c.appendChild(ul);}
     body.replaceChildren(c); lbl.hidden=true; msg.textContent=''; show();}
+  /* Duel kuis boss. Semua teks lewat textContent. */
+  function el(tag,cls,text){var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n;}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t;} return a;}
+  function pickQs(Q){var out=[]; Object.keys(Q.take).forEach(function(m){
+      out=out.concat(shuffle(Q.bank.filter(function(x){return x.m===m;})).slice(0,Q.take[m]));}); return shuffle(out);}
+  function pips(n,on,cls,label){var w=el('span','pips '+cls); w.setAttribute('role','img'); w.setAttribute('aria-label',label);
+    for(var i=0;i<n;i++){var d=el('i'); if(i<on) d.className='on'; w.appendChild(d);} return w;}
+  function duelIntro(box,w){var Q=BOSSQ[w], nm=bossName(w);
+    var t=el('p','bq-rule',beaten[w]?'Mau duel lagi untuk latihan? Hasilnya tidak mengubah apa pun.':'Duel: '+Q.need+' jawaban benar menjatuhkan '+nm+'. Salah '+Q.lives+' kali, kamu kalah ronde ini dan bisa mencoba lagi. Soalnya diambil acak dari Stack, Subnet, Frame, dan Packet Quest.');
+    var go=el('button','btn primary bq-go',beaten[w]?'Duel lagi':'Mulai duel'); go.type='button';
+    go.addEventListener('click',function(){duel(box,w);}); box.replaceChildren(t,go);}
+  function duel(box,w){var Q=BOSSQ[w], nm=bossName(w), qs=pickQs(Q), i=0, hit=0, miss=0, practice=beaten[w]===true;
+    var head=el('div','bq-head'), qn=el('p','bq-n'), qt=el('p','bq-q'), code=el('code','bq-c'), opts=el('div','bq-opts'), fb=el('p','bq-fb'), nx=el('button','btn primary','');
+    qt.tabIndex=-1; fb.setAttribute('aria-live','polite'); nx.type='button'; nx.hidden=true;
+    function bars(){var a=el('p','bq-bar'), b=el('p','bq-bar');
+      a.append(el('span','bq-k',nm),pips(Q.need,Q.need-hit,'boss','Pertahanan '+nm+' '+(Q.need-hit)+' dari '+Q.need));
+      b.append(el('span','bq-k','Nyawa kamu'),pips(Q.lives,Q.lives-miss,'life','Nyawa '+(Q.lives-miss)+' dari '+Q.lives));
+      head.replaceChildren(a,b);}
+    function ask(){var q=qs[i]; bars(); qn.textContent='Soal '+(i+1)+' · dari '+MODNAME[q.m]; qt.textContent=q.q;
+      code.textContent=q.c||''; code.hidden=!q.c; fb.textContent=''; fb.className='bq-fb'; nx.hidden=true;
+      var order=shuffle(q.o.map(function(_,k){return k;}));
+      opts.replaceChildren.apply(opts,order.map(function(k){var b=el('button','btn bq-o',q.o[k]); b.type='button';
+        b.addEventListener('click',function(){answer(k,b);}); return b;}));
+      qt.focus();}
+    function answer(k,btn){var q=qs[i], ok=k===q.a;
+      [].slice.call(opts.children).forEach(function(b){b.disabled=true;}); btn.classList.add(ok?'right':'wrong');
+      if(!ok) [].slice.call(opts.children).forEach(function(b){ if(b.textContent===q.o[q.a]) b.classList.add('right'); });
+      if(ok) hit++; else miss++; bars();
+      fb.className='bq-fb '+(ok?'ok':'bad'); fb.replaceChildren(el('b',null,ok?'Kena! ':'Meleset. '),document.createTextNode(q.e));
+      box.classList.remove('shake'); void box.offsetWidth; if(ok) box.classList.add('shake');
+      var won=hit>=Q.need, lost=miss>=Q.lives;
+      nx.textContent=won||lost?'Lihat hasil':'Soal berikutnya'; nx.hidden=false; nx.focus();
+      nx.onclick=function(){ if(won||lost) end(won); else {i++; ask();} };}
+    function end(won){var p=el('p','bq-end '+(won?'ok':'bad')), again=el('button','btn','Duel lagi'); again.type='button';
+      again.addEventListener('click',function(){duel(box,w);});
+      if(won){ if(!practice){beaten[w]=true; save(); render(); msg.textContent=nm+' kalah! Dunia '+w+' selesai.';}
+        p.textContent=practice?'Menang lagi, '+hit+' benar dan '+miss+' salah.':nm+' jatuh. '+hit+' benar, '+miss+' salah. Dunia '+w+' resmi selesai.';}
+      else p.textContent=nm+' bertahan ronde ini ('+hit+' benar, '+miss+' salah). Ulangi materi yang meleset, lalu coba lagi.';
+      box.replaceChildren(p,again); again.focus();}
+    box.replaceChildren(head,qn,qt,code,opts,fb,nx); ask();}
   function closePanel(){ if(dlg.open){ if(typeof dlg.close==='function') dlg.close(); else dlg.removeAttribute('open'); } }
   nodes.forEach(function(b){b.addEventListener('click',function(){openSec(b);});});
   bossBtns.forEach(function(b){b.addEventListener('click',function(){openBoss(b);});});
-  document.getElementById('hudGo').addEventListener('click',function(){var nx=nextSec(), b=nx?document.querySelector('.node[data-sec="'+nx+'"]'):document.querySelector('.boss-btn[data-boss="final"]');
-    b.scrollIntoView({block:'center'}); if(nx) openSec(b); else openBoss(b);});
+  document.getElementById('hudGo').addEventListener('click',function(){var st=nextStep(), b=st&&st.sec?document.querySelector('.node[data-sec="'+st.sec+'"]'):document.querySelector('.boss-btn[data-boss="'+(st?st.boss:'final')+'"]');
+    b.scrollIntoView({block:'center'}); if(st&&st.sec) openSec(b); else openBoss(b);});
   document.getElementById('rmClose').addEventListener('click',closePanel);
   dlg.addEventListener('click',function(ev){ if(ev.target===dlg) closePanel(); });
   dlg.addEventListener('close',function(){ current=null; if(opener&&document.contains(opener)) opener.focus(); });
   box.addEventListener('change',function(){ if(!current) return; var k=current, w=worldOf[k];
     if(box.checked) done[k]=true; else delete done[k]; save(); render();
     var st=hpOf(w), nm=bossName(w);
-    msg.textContent=box.checked?(st.hp===0?nm+' kalah! Dunia '+w+' selesai.':'Serangan kena. HP '+nm+' tinggal '+st.hp+' dari '+st.max+'.')
+    msg.textContent=box.checked?(st.hp===0?(BOSSQ[w]&&!beaten[w]?'HP '+nm+' habis. Buka panelnya dan menangkan duel kuis untuk menyelesaikan Dunia '+w+'.':nm+' kalah! Dunia '+w+' selesai.'):'Serangan kena. HP '+nm+' tinggal '+st.hp+' dari '+st.max+'.')
                                :'Tanda dibatalkan. HP '+nm+' naik lagi jadi '+st.hp+'.';});
   if(typeof ResizeObserver==='function'){ var t=null; new ResizeObserver(function(){ clearTimeout(t); t=setTimeout(drawRoads,60); }).observe(document.querySelector('.worlds')); }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawRoads);
